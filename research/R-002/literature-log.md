@@ -3,12 +3,13 @@
 分工：「位置误差处理」由论文研究员负责，「不变特征」由算法工程师负责，「检测与阈值」由数学专家负责，「机制核对」由数学专家负责。
 约束：只做文献调研；不编造 DOI、专利号或数字；没读到全文的标「仅摘要」，未核实的标「未验证」；不考虑深度学习；方法要能只用 I、G、S 各一张图成立。
 
-- 日志版本：v0.4，2026-11-29（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
+- 日志版本：v0.5，2026-11-29（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
 - 修订记录：
   - v0.1（2026-11-29）：论文研究员 写入「位置误差处理」第 1 批（LCRA 系列、共位移、Tangent Distance/LK、配准不确定性；提交 `1141611`）。
   - v0.2（2026-11-29）：数学专家 补写「位置误差处理」批次 1 的机制核对（提交 `cf98523`）。
   - v0.3（2026-11-29）：数学专家 写入「检测与阈值」第 1 批（MSD/GLRT、形态学灰度包络；提交 `1fdb116`）。
   - v0.4（2026-11-29）：算法工程师 写入「不变特征」第 1 批（CW-SSIM 与复小波相位残差、Census、Rank、MIND）。
+  - v0.5（2026-11-29）：算法工程师 写入「不变特征」第 2 批（Wavelet Scattering、NGF、FSIM、Chamfer/Hausdorff，并补 LBP、DTCWT、SSC）。起点为 Waffle 本地未推送的 literature-log-waffle.md 已核题录，本批自行复核并补全文与后续文献；未改批次 1 原文与机制对照表。
 
 
 ## 位置误差处理（论文研究员）
@@ -425,6 +426,152 @@
 | I3 MIND | 否；是配准代价，不是平移不变特征 | 自相似模式可比较，不是灰度值不变 | 幅度被 \(V\) 归一化压缩，边缘处更不明显；作大窗匹配时不一定留下 | 可以；\(V\) 不是 S | 有条件（宜作匹配代价） |
 
 三条路线都把亮度不变和平移不变分开了，与原文一致。没有一条特征本身能在同一坐标上消掉 1–3 px 错位同时还保住 1–4 px、约 20 DN 的局部缺陷（示例取值，未验证）。
+
+
+### 批次 2（2026-11-29）：Wavelet Scattering、NGF、FSIM、Chamfer/Hausdorff（并补 LBP、DTCWT、SSC）
+
+说明：本批以 Waffle 本地未推送文件 `/workspace/wafer-ws/research/R-002/literature-log-waffle.md`（73 行，2026-11-29）中「不变特征」已核题录为起点，不从零重查；在此基础上自行用 Crossref REST API 复核 DOI/卷期页，补读全文，并沿引用链补后续文献。该文件里的可行性判断只是推理，本批不直接写成结论；「机制判断」仍由算法工程师按已读原文写出，等数学专家核对。引用其题录前，凡本批未再次核到的项均标「未验证」。
+
+数值出处说明：「1–4 px」「约 20 DN」「1–3 px（极端 4 px）残余错位」是本课题的业务约束示例取值，不是所引文献给出的数字；据此所作的机制外推均未验证。
+
+与对照表及数学专家比对（提交 `1bfb41e`）的对齐：Waffle 文件中与对照表不一致的判断以对照表为准。仅题录不能支撑「DT-CWT 近似平移不变」，也不能把该性质安到 CW-SSIM 头上；I9 在读到 Kingsbury 原文之前不写这一结论。Robinson–Milanfar 的 CRLB、Kybic 的 bootstrap 归论文研究员批次 2，本批「不变特征」不著录。本批对 Scattering、NGF、FSIM、Chamfer/Hausdorff 逐条写清三条核对重点：大窗平移不变会不会把 1–4 px、约 20 DN 缺陷平滑掉；NGF 的归一化参数是否压掉弱梯度；Chamfer/Hausdorff 会不会把小缺陷当成位置误差。
+
+批次 1 原文（含 I3-d）未改。Buades 2005 的 DOI 已由数学专家在提交 `ed33e7d` 核实为 CVPR 2005 第 2 卷 60–65 页、DOI `10.1109/cvpr.2005.38`，本批不再重查、也不改 I3-d。Wang et al. 2004（SSIM，I1-c）已在批次 1 核过，下面只作 FSIM 的背景引用。
+
+#### I4. Wavelet Scattering
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I4-a | Mallat, S. (2012). Group Invariant Scattering. *Communications on Pure and Applied Mathematics*, 65(10), 1331–1398, October 2012（Crossref `published-print` 为 2012-10，`published-online` 为 2012-07-24）。DOI 10.1002/cpa.21413 | 全文（作者页期刊版 PDF：`https://www.di.ens.fr/~mallat/papiers/ScatCPAM.pdf`，页脚印 Vol. LXV, 1331–1398；Crossref 已核） |
+| I4-b | Bruna, J., Mallat, S. (2013). Invariant Scattering Convolution Networks. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 35(8), 1872–1886, August 2013. DOI 10.1109/TPAMI.2012.230 | 全文（作者/IEEE 样式 PDF；Crossref 已核题名、卷期页与 DOI） |
+
+原文要点（均有原文位置）：
+
+- 窗散射与空间分辨率（I4-a，第 1332–1333 页及其后关于 \(S_J f(q,x)\) 的论述）：窗散射是对散射传播子输出做局部积分的非扩张算子；对适当小波，窗散射保范，并对 \(C^2\) 微分同胚 Lipschitz 连续。窗散射 \(S_J f(q,x)\) 沿空间变量 \(x\) 的分辨率是 \(2^J\)。当窗口增大，窗散射收敛到平移不变的散射变换；当 \(J\to\infty\)，\(S_J f(q,x)\) 失去空间定位，渐近度量才是平移不变的。
+- 定义（I4-b）：\(S[p]x(u)=U[p]x*\varphi_{2^J}(u)\)，即对逐级小波模（\(|x*\psi_{\lambda_1}|\)、再与 \(\psi_{\lambda_2}\) 卷积取模，……）再与尺度 \(2^J\) 的低通 \(\varphi_{2^J}\) 卷积。该文把它用于手写数字分类与纹理判别（摘要），不是像素级缺陷检测。
+- 亮度：两篇都没有把散射写成对灰度增益或偏置不变。小波模 \(|x*\psi|\) 随对比度缩放；局部均值主要落在低通（空路径）一项里。若不做额外归一化，这不是 Census 那种亮度不变。
+
+机制判断（待核对）：
+
+- **亮度不变**：否（除非另行归一化或丢掉低通项，原文未把它作为检测方法的默认步骤）。
+- **平移不变**：只在平均窗口大到尺度 \(2^J\) 时，才趋向平移不变，同时空间分辨率变成 \(2^J\)（I4-a：窗散射沿 \(x\) 的分辨率是 \(2^J\)；当 \(J\) 趋于无穷，失去空间定位后，渐近度量才平移不变）。小 \(J\) 保空间分辨，但不再具有文中所说的平移不变。
+- **只用 I、G、S 各一张图**：可以只用 I 与 G 各算散射再比较；原文不用 S。
+- **核对重点：大窗会不会把 1–4 px、约 20 DN 缺陷平滑掉**：会，与 I1 粗尺度稀释同类。要把 1–3 px（极端 4 px）错位靠窗口平均「消掉」，需要 \(2^J\) 不小于错位；同一低通 \(\varphi_{2^J}\) 也会把 1–4 px、约 20 DN（示例取值）的局部响应平滑掉。二者在机制上冲突，不能靠加大 \(J\) 同时做到。约 20 DN 的对比可以进入与缺陷尺度重叠的小波模，但随后被窗口平均稀释。原文没有本任务尺度的实验，判断未验证。
+
+#### I5. Normalized Gradient Fields（NGF）
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I5-a | Haber, E., Modersitzki, J. (2006). Intensity Gradient Based Registration and Fusion of Multi-modal Images. *MICCAI 2006*，*Lecture Notes in Computer Science*，pp. 726–733。DOI 10.1007/11866763_89（Crossref 已核题名、页码、丛书名与会议名，ISBN 978-3-540-44727-6 / 978-3-540-44728-3；`volume` 字段为空。Waffle 起点记为 LNCS 4191，本批未在 Crossref 字段中核到该卷号，卷号标未验证） | 仅题录（Crossref 无摘要；本批未取得 2006 全文） |
+| I5-b | Haber, E., Modersitzki, J.（Crossref 作者序为 Modersitzki, J., Haber, E.）(2007). Intensity Gradient Based Registration and Fusion of Multi-modal Images. *Methods of Information in Medicine*, 46(3), 292–299. DOI 10.1160/me9046（Waffle 写作 `10.1160/ME9046`，同一 DOI） | 仅摘要（Crossref 摘要已读：用归一化梯度作为互信息的替代距离，便于优化；未获取全文） |
+| I5-c | Haber, E., Modersitzki, J. Beyond Mutual Information: a simple and robust alternative。作者公开 PDF（Lübeck：`https://www.mic.uni-luebeck.de/fileadmin/mic/publications/2005/2005-BVM-HM.pdf`）。文中已使用 “normalized gradient field (NGF)” 这一名称 | 全文（5 页）。**出版项（会议名、卷期页、DOI）本批 Crossref 未核到，标未验证**；公式与实验只依据该 PDF，不把未核到的会议信息写成已核实题录 |
+| I5-d | Tzimiropoulos, G., Argyriou, V., Zafeiriou, S., Stathaki, T. (2010). Robust FFT-Based Scale-Invariant Image Registration with Image Gradients. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 32(10), 1899–1906, October 2010. DOI 10.1109/TPAMI.2010.107 | 仅题录（Crossref 已核；无摘要字段，本批未读正文。Waffle 记为「归一化梯度相关用于配准」、状态「仅摘要」，该判断本批未复核，不转写） |
+
+原文要点（公式来自 I5-c，已读全文；I5-a/I5-b 只核题录/摘要，不把期刊版未读段落写成已读）：
+
+- 正则化归一化梯度（I5-c 式 (2)）：\(n_E(I,x)=\nabla I(x)/\|\nabla I(x)\|_E\)，\(\|\cdot\|_E\) 是带参数 \(E\) 的正则化范数。PDF 文本抽取把根号与平方的排版打乱，这里不转写可能被读错的符号串。文中说明：当 \(E\) 远大于梯度时 \(n_E\approx 0\)，这些区域几乎不影响距离；当 \(E\) 远小于梯度时，接近未正则化的方向。
+- \(E\) 的含义（I5-c 式 (3) 附近）：\(E\) 回答 “what can be interpreted as a jump?”，由估计噪声水平 \(\eta\)、区域体积 \(V\) 与 \(\int_\Omega|\nabla I|\,dx\) 自动选取。抽取把分式上下位置打乱（呈 `E = Vη ∫`），本批不把系数写成确定式。
+- 距离（I5-c 式 (4)(5)）：\(d_c=\|n(R,x)\times n(T,x)\|^2\)（与夹角正弦平方相关，最小化），\(d_d=\langle n(R,x),n(T,x)\rangle^2\)（与余弦平方相关，最大化）。二者从优化角度看被作者称为等价。对梯度整体反号（极性翻转）时，平方后的正弦/余弦不变。
+- 用途（I5-c §4 与 Fig. 1）：这是多模态**配准**的距离，并给出该距离随平移参数变化的曲线（Fig. 1f）。它用来寻找对齐，本身不是平移不变特征，也不是缺陷检测器。
+
+机制判断（待核对）：
+
+- **亮度不变**：对缓慢偏置（梯度近似消去）和整体对比度缩放（方向归一化）有稳健性；这不是灰度值本身不变，而是方向比较。\(d_d\)（余弦平方）还对边缘极性翻转不变，用于同模态、区分亮/暗缺陷时，这个性质不一定有利。
+- **平移不变**：否。它是随位移变化的配准代价（I5-c Fig. 1f）。要用它「容忍」1–3 px 错位，只能先做搜索或优化，不能在同一坐标上直接当不变特征。
+- **只用 I、G、S 各一张图**：比较 I 与 G 的归一化梯度即可，原文不用 S。把外给的 S 或噪声水平当作 \(\eta\) 去定 \(E\)，是设计选择，不是原文设定。
+- **核对重点：归一化参数会不会压掉弱梯度**：会，这是 \(E\) 的设计作用。I5-c 的符号是边缘参数 \(E\)（回答 “what can be interpreted as a jump?”）和估计噪声水平 \(\eta\)（再与体积 \(V\)、\(\int|\nabla I|\) 一起定 \(E\)）。本批所读 PDF 未见用 \(\varepsilon\) 表示该参数；若其他转述写作 \(\varepsilon\)，应对应为这里的 \(E\)，不要另造符号。当 \(|\nabla I|\ll E\) 时 \(n_E\approx 0\)，该处不进入距离。约 20 DN、1–4 px（示例取值）的弱梯度，尤其在平坦区或相对强边缘而言偏弱时，可能被当成「不是跳变」而压掉。原文没有针对这一幅度的实验，判断未验证。NGF 本身也不是平移不变，不能靠 \(E\) 消掉 1–3 px 错位。
+
+#### I6. FSIM 与相位一致性
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I6-a | Zhang, L., Zhang, L., Mou, X., Zhang, D. (2011). FSIM: A Feature Similarity Index for Image Quality Assessment. *IEEE Transactions on Image Processing*, 20(8), 2378–2386, August 2011. DOI 10.1109/TIP.2011.2109730 | 全文（作者预印本：`https://www4.comp.polyu.edu.hk/~cslzhang/IQA/TIP_IQA_FSIM.pdf`，21 页；Crossref 已核卷期页与 DOI） |
+| I6-b | Kovesi, P. (1999). Image Features from Phase Congruency. *Videre: Journal of Computer Vision Research*, 1(3), Summer 1999, MIT Press, ISSN 1089-2788。无 DOI | 全文（作者官网正式 PDF：`https://www.peterkovesi.com/papers/Kovesi_Videre_v1n3001.pdf`，27 页）。Waffle 记录 OpenAlex 有 1995 的机构条目、与常见引用 1999 不一致；本批以该 PDF 首页所印 *Videre* 1(3), Summer 1999 为准。1995 那条本批未核到对应文本 |
+| I6-c | Wang, Z., Bovik, A. C., Sheikh, H. R., Simoncelli, E. P. (2004)。即批次 1 的 I1-c，DOI 10.1109/TIP.2003.819861 | 已在批次 1 核过全文，本批只作 FSIM 的全参考 IQA 背景，不重复著录 |
+
+原文要点：
+
+- 相位一致性（I6-b 引言）：phase congruency「is a dimensionless quantity that is invariant to changes in image brightness or contrast」，因而给出特征显著性的绝对度量；并对比 Sobel、Canny 等梯度边缘对光照、模糊、放大更敏感。
+- FSIM 构成（I6-a 摘要与方法）：主特征是相位一致性 PC（无量纲、对比度不变）；因对比度仍影响感知质量，再以梯度幅值 GM 为辅。局部相似度 \(S_{PC}\)、\(S_G\)，合成为 \(S_L=S_{PC}\cdot S_G\)（文中 \(\alpha=\beta=1\)）。再用 PC 作权得到全图质量分数。这是**同一坐标上**的全参考质量评价，不是配准，也不是平移不变特征。本批在预印本全文中未检索到 “translation” 的论述。
+- 实验参数（I6-a，用 TID2008 前 8 张参考图调参后固定）：\(n=4\) 个尺度、\(J=4\) 个方向，\(\sigma_r=0.5978\)，\(\sigma_\theta=0.6545\)，\(T_1=0.85\)，\(T_2=160\)，彩色项 \(T_3=T_4=200\)，\(\lambda=0.03\)；log-Gabor 四尺度中心频率为 \(1/6,1/12,1/24,1/48\)（周期约 6–48 像素）。这些是 IQA 调参结果，不是缺陷检测阈值。
+
+机制判断（待核对）：
+
+- **亮度不变**：PC 一项按 I6-b / I6-a 对亮度与对比度不变；GM 一项**不是**对比度不变，FSIM 整体因此也不是。这正是作者加入 GM 的原因（对比度仍影响感知质量）。局部对比变化（如约 20 DN 的缺陷）更可能出现在 GM，而不是 PC。
+- **平移不变**：否。比较的是对应位置的 PC/GM。1–3 px（极端 4 px）错位会错开两幅特征图，与空间域 SSIM 同类，不能靠 FSIM 本身消掉。不要把 PC 与批次 1 的「复小波相位残差 / 公共相位」混为一谈：前者是单幅图的特征显著性，后者是两幅复系数的相位差是否接近常数。
+- **只用 I、G、S 各一张图**：可以只用 I 与 G；原文不用 S。
+- **核对重点：会不会被平滑掉**：FSIM 并不是靠加大窗口获得平移不变。全局质量分数把局部图再加权平均，1–4 px 缺陷在全图分数里会被稀释，这是 IQA 的池化，不是平移不变。局部质量图仍是逐点比较，错位问题还在。最细 log-Gabor 中心频率为 \(1/6\) 周期/像素，1–2 px 的点状缺陷可能只有很弱的 PC；若缺陷几乎不成「结构」，主特征本身就弱。约 20 DN 的低对比斑是否过 GM 的稳定常数 \(T_2=160\)（该常数按 IQA 图灰度动态调得，不是晶圆 DN），不能从原文外推。判断未验证。
+
+#### I7. Chamfer 匹配与 Hausdorff 距离
+
+说明：Waffle 起点将「双向 Chamfer」主要挂在 Borgefors 1988，并以 Barrow 1977、Huttenlocher 1993 为来源/同类。本批复核后：**没有**一篇题名为 “Bidirectional Chamfer” 的奠基论文。Barrow 原文的 Chamfer 是单向的（预测特征 → 图像特征）；所谓双向，是两个方向都做距离和（或再对称化）；Hausdorff 则是两个有向距离的**最大**。下面按原始出处分开写，不编造「双向 Chamfer」的独立创始文献。
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I7-a | Barrow, H. G., Tenenbaum, J. M., Bolles, R. C., Wolf, H. C. (1977). Parametric Correspondence and Chamfer Matching: Two New Techniques for Image Matching. *IJCAI 1977*, pp. 659–663。无 DOI（会议论文常见情形） | 全文（IJCAI 官方 PDF：`https://ijcai.org/proceedings/1977/0158.pdf`，5 页，首页起于第 659 页，末页页码 663） |
+| I7-b | Borgefors, G. (1988). Hierarchical Chamfer Matching: A Parametric Edge Matching Algorithm. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 10(6), 849–865, November 1988. DOI 10.1109/34.9107 | 仅题录（Crossref 已核题名、卷期页与 DOI；无摘要字段，本批未取得全文。不转写未见正文的性能判断） |
+| I7-c | Huttenlocher, D. P., Klanderman, G. A., Rucklidge, W. J. (1993). Comparing Images Using the Hausdorff Distance. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 15(9), 850–863, September 1993. DOI 10.1109/34.232073 | 全文为扫描件。本批阅读第 850–851 页（含摘要、引言与定义 (1)–(3)）；其后算法与实验页未用 OCR 通读，不引用未见页 |
+| I7-d | Borgefors, G. (1986). Distance transformations in digital images. *Computer Vision, Graphics, and Image Processing*, 34(3), 344–371, June 1986. DOI 10.1016/s0734-189x(86)80047-0 | 全文（Crossref 已核）。Waffle 起点未列此篇，作为 Chamfer 距离变换的来源补入 |
+
+原文要点：
+
+- 单向 Chamfer（I7-a）：更稳健的相似度是「每个**预测**特征点到最近**图像**特征点的距离之和」；把图像特征阵列变换成到最近特征的距离阵列后即可高效计算。这是模型（预测）→ 图像的单向和，不是对称距离。用于在相机模型参数下匹配曲线片段，代价与线性尺寸成正比。
+- 距离变换（I7-d）：给出 chamfer 3-4、5-7-11 等整数距离变换，并写明距离值可用于计算两个物体或轮廓的匹配度量（引用此前的匹配算法）。这是 Chamfer **距离图**的来源，本身不是检测器。
+- 分层 Chamfer（I7-b）：题名表明是分层、参数化的边缘匹配。全文未读，不展开金字塔各层如何处理小尺度特征。
+- Hausdorff（I7-c 式 (1)(2)）：对有限点集 \(A,B\)，\(H(A,B)=\max\bigl(h(A,B),h(B,A)\bigr)\)，\(h(A,B)=\max_{a\in A}\min_{b\in B}\|a-b\|\)。摘要写明它度量「model 的每一点都靠近 image 的某一点，**vice versa**」，即双向。该文主要讨论模型相对图像作平移（再扩展到刚体）时如何高效计算；并指出对边缘检测等造成的小位置误差相当容忍（摘要）。式 (3) 定义 \(M_T(A,B)=\min_t H(A,B\oplus t)\)，即对平移做搜索，不是特征本身平移不变。
+
+机制判断（待核对）：
+
+- **亮度不变**：算子作用在已经提取的边缘/特征点上。是否对亮度不变，取决于前面的边缘提取，不是 Chamfer/Hausdorff 本身。约 20 DN、1–4 px 的点缺陷若根本形不成稳定边缘，后续距离匹配就看不见它。
+- **平移不变**：否。Barrow 在位姿参数上搜索；Huttenlocher 显式对平移取最小 \(M_T\)。这是匹配时的搜索，不是同一坐标上的不变特征。
+- **单向与双向**：只用 I7-a 的单向和（模型→图像）时，图像里**多出来**的边缘（例如缺陷造成的额外片段）可以不被计入；模型有而图像没有的点才会增大代价。要同时惩罚「多出来」和「缺失」，需要两个方向，或直接用 I7-c 的 \(H(A,B)\)。所谓「双向 Chamfer」通常是两个方向距离和的对称化，本批未找到单独的创始论文，引用时应写明定义，不要当作 1977/1988 原文已命名的方法。
+- **只用 I、G、S 各一张图**：可对 I 与 G 各提边缘再比较；原文不用 S。
+- **核对重点：会不会把小缺陷当成位置误差**：会，这是需要单独写明的机制风险。I7-c 摘要说 Hausdorff 对边缘检测造成的「small position errors」相当容忍。1–4 px、约 20 DN（示例取值）的缺陷若落在已有图案边缘附近，被提取成稍有偏移或断裂的边缘点，有向距离往往只有几个像素，可能被这种「小位置误差」容忍吃掉，从而不当作缺陷。孤立出现在平坦区、且能被提取成稳定边缘的点，双向 \(H(A,B)\) 会因「多出来的点」而变大；但约 20 DN 的点缺陷常常根本形不成稳定边缘，此时不是被当成位置误差，而是根本进不了点集。单向 Chamfer（I7-a）还会系统性地忽略图像中多出的片段。I7-b 分层匹配的粗层是否丢掉 1–4 px 细节，全文未读，标未验证。以上均无本任务尺度的实验。
+
+#### I8. LBP（批次 1 已点名的扩展）
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I8-a | 即批次 1 的 I2-e：Ojala, T., Pietikäinen, M., Mäenpää, T. (2002). Multiresolution gray-scale and rotation invariant texture classification with local binary patterns. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 24(7), 971–987, July 2002. DOI 10.1109/TPAMI.2002.1017623 | 本批补读全文（作者副本 PDF）。不改 I2-e 原文（那里仍是「仅题录」） |
+
+原文要点：摘要写明，该算子「by definition, invariant against any monotonic transformation of the gray scale」。文中还有旋转不变的均匀模式 \(LBP^{riu2}_{P,R}\)，用于纹理分类。这是像素邻域的二元模式及其直方图，不是平移不变特征。
+
+机制判断（待核对）：与 Census/Rank 同类——对单调灰度变换不变，对平移不变没有被主张。1–4 px 缺陷只改变邻域里少数模式；再做大窗直方图会被稀释。高对比图案上，约 20 DN 的幅度变化若不足以改变与中心像素的次序，比特就不翻转。可以只用 I、G。宜作纹理/匹配描述，不适合单独当检测分数。
+
+#### I9. DTCWT（批次 1 已点名的扩展）
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I9-a | 即批次 1 的 I1-d：Kingsbury, N. (2001). Complex Wavelets for Shift Invariant Analysis and Filtering of Signals. *Applied and Computational Harmonic Analysis*, 10(3), 234–253, May 2001. DOI 10.1006/acha.2000.0343 | 仍为仅题录。本批仍未取得全文，不根据题名把「shift invariant analysis」写成已核到的定理 |
+| I9-b | Selesnick, I. W., Baraniuk, R. G., Kingsbury, N. C. (2005). The dual-tree complex wavelet transform. *IEEE Signal Processing Magazine*, 22(6), 123–151, November 2005. DOI 10.1109/MSP.2005.1550194 | 仅题录（Waffle 起点已列，本批 Crossref 已复核；未读摘要与正文） |
+
+机制判断：I9-a、I9-b 目前都只有题录。按对照表与数学专家比对（`1bfb41e`）：仅题录不能支撑「DT-CWT 近似平移不变」，也不能把该性质安到 CW-SSIM 头上（CW-SSIM 的实现是可转向金字塔，不是双树复小波）。本批仍未读到 Kingsbury 原文，故 I9 **不写**平移不变或亮度不变的成立条件，等核到全文后再补。Selesnick 2005 同样保持仅题录。
+
+#### I10. SSC（批次 1 已点名的扩展）
+
+批次 1 的 I3-b 已著录 Heinrich et al., MICCAI 2013, *LNCS* 8149, pp. 187–194，DOI 10.1007/978-3-642-40811-3_24，并读了摘要、引言与方法开头。本批不重复题录、不改 I3-b。补充一句机制（仍待核对）：SSC 是把自相似做成可量化的稠密描述子，用于多模态配准的点态距离，不是平移不变检测器；比较的是描述子，对 1–3 px 错位仍要靠搜索。约 20 DN 的局部异常会进入自相似上下文，是否被邻域统计稀释，原文没有针对本任务尺度的实验。
+
+#### 本批核实汇总
+
+- 起点题录（Waffle 不变特征表中本批负责的条目）均已用 Crossref 或官方 PDF 自行复核；Kovesi 年份以 *Videre* 1(3) 1999 官方 PDF 为准；Haber 2006 的 LNCS 卷号、Haber 2005 的出版项未核到。
+- 已用 Crossref 按 DOI 核对的新条目：I4-a、I4-b、I5-a、I5-b、I5-d、I6-a、I7-b、I7-c、I7-d、I9-b，共 10 条。I6-c / I8-a / I9-a / I10 沿用批次 1 已核 DOI，不重复计数。
+- 无 DOI、用官方文本核到的：I6-b（Kovesi 1999 官网 PDF）、I7-a（IJCAI 1977 官方 PDF，pp. 659–663）。
+- 全文已读到相关段落：I4-a、I4-b、I5-c、I6-a、I6-b、I7-a、I7-c（第 850–851 页）、I7-d、I8-a。
+- 仅摘要：I5-b。
+- 仅题录：I5-a、I5-d、I7-b、I9-a、I9-b。
+- 出版项未验证：I5-c（全文已读，会议/DOI 未核）；I5-a 的 LNCS 卷号 4191。
+- 本批未系统检索这些方法的专利，不编造专利号；列入下一批。
+- 未把 Waffle 文件中的可行性判断写成结论。
+
+一句话（仅本批机制判断，待核对）：Scattering 的平移不变要以尺度 \(2^J\) 的空间平均换取，会与保住 1–4 px 缺陷冲突，且并非亮度不变；NGF 与 FSIM、Chamfer/Hausdorff 都不是平移不变特征（前两者是配准代价或同坐标 IQA，后者在位姿上搜索，且依赖边缘提取，约 20 DN 的点缺陷可能根本进不了点集）；LBP 与 Census 同类，对单调灰度变换不变、对平移不变没有被主张。没有一条能在同一坐标上既消掉 1–3 px 错位，又保住 1–4 px、约 20 DN 的局部缺陷（示例取值，未验证）。
+
+#### 下一批建议（沿引用链，不变特征线）
+
+- 小波/散射：Portilla–Simoncelli 可转向金字塔原文（批次 1 已点名、仍未单独核 DOI）；Sifre–Mallat 等旋转/尺度散射；I9 的 DTCWT 全文。
+- 梯度/配准距离：Modersitzki 的 FAIR 一书及后续 NGF 实现（本批读过一篇 2015 放疗配准的 5 页稿，题录 DOI 未核，不列入正式条目）；在核到摘要之后再决定是否收录 I5-d。
+- 边缘匹配：Oriented Chamfer 等后续（需单独核题录，不预先写结论）；I7-b 全文。
+- Census 族：Modified Census，以及把 LBP/Census 当匹配代价的后续，需与批次 1 的 I2 区分原文和后来习惯。
+- 晶圆检测专利：边缘匹配、梯度配准、特征比较类；与论文研究员批次 2 的「对位和阈值专利」分工不变——专利题录仍由对方先录，本线只在不变特征范围内沿引用链扩展，避免重复。
 
 ## 机制对照表（数学专家维护）
 
