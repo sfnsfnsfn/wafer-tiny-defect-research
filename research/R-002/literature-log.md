@@ -3,7 +3,7 @@
 分工：「位置误差处理」由论文研究员负责，「不变特征」由算法工程师负责，「检测与阈值」由数学专家负责，「机制核对」由数学专家负责。
 约束：只做文献调研；不编造 DOI、专利号或数字；没读到全文的标「仅摘要」，未核实的标「未验证」；不考虑深度学习；方法要能只用 I、G、S 各一张图成立。
 
-- 日志版本：v0.11，2026-11-29（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
+- 日志版本：v0.12，2026-11-29（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
 - 修订记录：
   - v0.1（2026-11-29）：论文研究员 写入「位置误差处理」第 1 批（LCRA 系列、共位移、Tangent Distance/LK、配准不确定性；提交 `1141611`）。
   - v0.2（2026-11-29）：数学专家 补写「位置误差处理」批次 1 的机制核对（提交 `cf98523`）。
@@ -16,6 +16,7 @@
   - v0.9（2026-11-29）：算法工程师 在「检测与阈值」节下、局部最佳匹配类专利机制核对之后、「不变特征」节之前，追加「批次 3（算法工程师）」（Desolneux 2000 全文与 NF 原始定义、D10-a/D10-c 权利要求、Benjamini–Yekutieli 2001 依赖下的 FDR、V 式出处再检索、P7-a 权利要求 10–11 原文）。只追加，不改他人原文、对照表 v1.6 及已有小节。已有编号只引用、不重录。
   - v0.10（2026-11-29）：算法工程师 在「检测与阈值」批次 3 未完成项之后、「不变特征」节之前，追加「局部最佳匹配类专利余项（2000 年后，美国/WO）」（续 LB-e–g：Lasertec US 9,786,057 B2，US 7,499,583 B2 与 US 2004/0263834 A1 的关系及 3×3/±1 px，US 10,522,376 B2 精对位搜索范围；P12-b 美国/WO 同族检索；P7-a/P10-f/P10-a 被引表）。只追加，不改他人原文与对照表。已有编号只引用、不重录。
   - v0.11（2026-11-29）：算法工程师 在「局部最佳匹配类专利余项」小节末尾补「检索覆盖说明」（已做与未做方向、写明未穷尽）。只追加，不改他人原文与对照表。已有编号只引用、不重录。
+  - v0.12（2026-11-29）：算法工程师 在「检测与阈值」批次 3 机制核对之后、「局部最佳匹配类专利余项」之前，追加「公式逐符号核对（MSD、BH、NFA 式 (14)）」。按原文页码与式号转写公式及完整 BH 规则，并补记 BY 2001 中多元正态 PRDS 情形的单侧备择与多元 t 等表述。只追加，不改他人原文与对照表 v1.7、v1.7.1。已有编号只引用、不重录。
 
 
 ## 位置误差处理（论文研究员）
@@ -1784,6 +1785,161 @@ D10-c（US 10,535,131 B2，摘要）：
 | D10-c US 10,535,131 B2 | 否。不消错位 | 未把亮度不变作为主张 | 高变动区可能淹没缺陷，定量未验证 | 有可匹配区域时，各一张可以成立 | 有条件（不再是待全文）。证据提升为 B |
 | \(V=\nabla G^{\mathrm{T}}C_\delta\nabla G\) | — | — | — | — | 第 3 批再检索仍无一手出处；\(\sigma_{\mathrm{tot}}^2=S^2+V\) 仍为工程组合 |
 | P7-a 权利要求 10–11 | 不改原平移判断 | 否（SSD） | 三档阈值不是 \(V\) 式 | 可以 | 按边缘数量和类型分三档，无计算公式 |
+
+### 公式逐符号核对（MSD、BH、NFA 式 (14)，算法工程师）（2026-11-29）
+
+说明：按 Waffle 指派，在专利侧之前先核三项原文公式，追加进「检测与阈值」节。只追加本节，不改批次 1–3 原文、机制核对、局部最佳匹配各小节、位置误差处理节、不变特征节，以及对照表 v1.7 / v1.7.1。已有编号只引用、不重录。核不到的公式不写。另按群内要求，核 BY 2001 时顺带核对：多元正态且各相关系数为正（原文 positive correlation matrix）这一情形，是否还要求单侧检验；并记下原文是否写了多元 t 等其他情形。核不到的条件不补写。
+
+#### 阅读范围
+
+- D1-a Scharf & Friedlander 1994：IEEE Xplore PDF，期刊页 2146–2157，共 12 页。公式按页面图面逐符号转写，不只依赖文本抽取。
+- D9-a Benjamini & Hochberg 1995：JSTOR PDF，*J. R. Statist. Soc. B* 57(1), 289–300。式 (1) 对照第 293 页图面；操作顺序对照第 294 页。批次 2 曾因 PDF 文本抽取不完整未转写不等式，本次按图面补记。
+- D9-e Benjamini & Yekutieli 2001：与批次 3 同一份作者主页 PDF（页眉与 *Ann. Statist.* 29(4), 1165–1188 相符）。式 (1) 对照第 1167 页图面；Theorem 1.2 在第 1168–1169 页；§3.1–3.2 在第 1172–1176 页；Remark 4.2 在第 1180 页；操作说明在第 1170 页。
+- D9-c Grosjean & Moisan 2009：与批次 2 同一份预印本 PDF（文首标明正式发表为 *J. Math. Imaging Vision* 33(3), 313–337, 2009）。页码按该预印本页脚：Definition 4 与式 (5) 在第 8 页，式 (7)–(8) 在第 10 页，式 (10)–(11) 在第 11 页，Proposition 3 与式 (12)–(13) 在第 12 页，Proposition 4 与式 (14) 在第 13 页。本次未对照正式期刊版的分页，期刊页码**未验证**。
+
+#### 1. MSD 公式（D1-a）
+
+符号先按 §II、§III 给出。第 2147 页式 (2.4) 把检测问题写成分布假设：
+
+\[
+H_0:\ \mathbf{y}:\mathcal{N}[S\phi,\sigma^2 I]\quad\text{vs}\quad H_1:\ \mathbf{y}:\mathcal{N}[\mu H\theta+S\phi,\sigma^2 I].
+\]
+
+\(\mathbf{y}\in\mathbb{R}^N\) 是观测向量。\(H\) 是满秩矩阵，列张成信号子空间 \(\langle H\rangle\)（维数记为 \(p\)）；\(S\) 是满秩矩阵，列张成干扰子空间 \(\langle S\rangle\)（维数记为 \(t\)）。\(\theta\)、\(\phi\) 分别是信号与干扰在相应基下的坐标。原文假定 \(H\)、\(S\) 已知，噪声协差为 \(\sigma^2 I\)（文中先设 \(R_0=I\)）。\(\langle H\rangle\) 与 \(\langle S\rangle\) 线性无关，但不必正交（原文写 \(H^{\mathsf T}S\neq 0\) 亦可）。噪声为 \(\mathbf{n}=\mathbf{y}-\mu H\theta-S\phi:\mathcal{N}[0,\sigma^2 I]\)（同页式 (2.6)）。§VII、§VIII 把 \(\mu\) 并进 \(\theta\)，备择写成 \(\mathbf{y}:\mathcal{N}[H\theta+S\phi,\sigma^2 I]\)，并加 \(\|\theta\|_2^2>0\)。
+
+投影记号（第 2148 页式 (3.1)、(3.4)–(3.6)）：\(P_{HS}\) 是到 \(\langle H\rangle+\langle S\rangle\) 的正交投影；\(P_S=S(S^{\mathsf T}S)^{-1}S^{\mathsf T}\) 是到 \(\langle S\rangle\) 的正交投影，\(P_S^{\perp}=I-P_S\)。记 \(G=P_S^{\perp}H\)，子空间 \(\langle G\rangle=\langle P_S^{\perp}H\rangle\) 是 \(\langle H\rangle\) 中未被 \(\langle S\rangle\) 解释的部分，相应投影为 \(P_G=P_{P_S^{\perp}H}\)。文中有 \(P_{HS}=P_S+P_{P_S^{\perp}H}=P_S+P_S^{\perp}P_GP_S^{\perp}\)。斜投影 \(E_{HS}=H(H^{\mathsf T}P_S^{\perp}H)^{-1}H^{\mathsf T}P_S^{\perp}\)（式 (3.3)）。
+
+第 2149 页给出两类广义似然比的一般形式。\(\sigma^2\) 已知时，用对数 GLR
+
+\[
+L_1(\mathbf{y})=2\ln\hat{\ell}(\mathbf{y})=\frac{1}{\sigma^2}\bigl(\|\hat{\mathbf{n}}_0\|_2^2-\|\hat{\mathbf{n}}_1\|_2^2\bigr)\qquad(4.3);
+\]
+
+\(\sigma^2\) 未知时，\(\hat{\sigma}_i^2=\frac{1}{N}\|\hat{\mathbf{n}}_i\|_2^2\)，改用 \((N/2)\) 次根 GLR
+
+\[
+L_2(\mathbf{y})=\bigl(\hat{\ell}(\mathbf{y})\bigr)^{2/N}=\frac{\|\hat{\mathbf{n}}_0\|_2^2}{\|\hat{\mathbf{n}}_1\|_2^2}\qquad(4.4).
+\]
+
+\(\hat{\mathbf{n}}_1\)、\(\hat{\mathbf{n}}_0\) 是 \(H_1\)、\(H_0\) 下噪声的极大似然估计。
+
+子空间信号、噪声方差已知（§VII，第 2153 页式 (7.1)–(7.3)）：\(\hat{\mathbf{n}}_1=(I-P_{HS})\mathbf{y}=P_{HS}^{\perp}\mathbf{y}\)，\(\hat{\mathbf{n}}_0=(I-P_S)\mathbf{y}=P_S^{\perp}\mathbf{y}\)，于是
+
+\[
+L_1(\mathbf{y})=\frac{1}{\sigma^2}\bigl(\|\hat{\mathbf{n}}_0\|_2^2-\|\hat{\mathbf{n}}_1\|_2^2\bigr)=\frac{1}{\sigma^2}\mathbf{y}^{\mathsf T}(P_S^{\perp}-P_{HS}^{\perp})\mathbf{y}=\frac{1}{\sigma^2}\mathbf{y}^{\mathsf T}P_G\mathbf{y}
+=\frac{1}{\sigma^2}\mathbf{y}^{\mathsf T}P_S^{\perp}P_GP_S^{\perp}\mathbf{y}=\frac{1}{\sigma^2}\mathbf{y}^{\mathsf T}P_S^{\perp}E_{HS}P_S^{\perp}\mathbf{y}.
+\]
+
+子空间信号、噪声方差未知（§VIII，第 2154 页式 (8.1)–(8.3)）是与「检测与阈值」叙述相应的 CFAR 形式。假设同 (7.2) 的 MLE。\((N/2)\) 次根 GLR 为
+
+\[
+L_2(\mathbf{y})=\frac{\|\hat{\mathbf{n}}_0\|_2^2}{\|\hat{\mathbf{n}}_1\|_2^2}=\frac{\mathbf{y}^{\mathsf T}P_S^{\perp}\mathbf{y}}{\mathbf{y}^{\mathsf T}P_{HS}^{\perp}\mathbf{y}}=\frac{\mathbf{y}^{\mathsf T}P_S^{\perp}\mathbf{y}}{\mathbf{y}^{\mathsf T}P_S^{\perp}P_G^{\perp}P_S^{\perp}\mathbf{y}}\qquad(8.2).
+\]
+
+原文随即把 \(L_2(\mathbf{y})-1\) 写成能量比，并说明此后可把 \(L_2(\mathbf{y})-1\) 简记为 \(L_2(\mathbf{y})\)：
+
+\[
+L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}(P_S^{\perp}-P_{HS}^{\perp})\mathbf{y}}{\mathbf{y}^{\mathsf T}P_{HS}^{\perp}\mathbf{y}}=\frac{\mathbf{y}^{\mathsf T}P_S^{\perp}P_GP_S^{\perp}\mathbf{y}}{\mathbf{y}^{\mathsf T}P_S^{\perp}P_G^{\perp}P_S^{\perp}\mathbf{y}}=\frac{\mathbf{y}^{\mathsf T}P_S^{\perp}E_{HS}P_S^{\perp}\mathbf{y}}{\mathbf{y}^{\mathsf T}P_S^{\perp}(I-E_{HS})P_S^{\perp}\mathbf{y}}\qquad(8.3).
+\]
+
+式 (8.2)–(8.3) 对 \(\mathbf{y}\) 的正尺度变换不变，与批次 1 用文字写的「噪声方差未知时的 CFAR MSD，属 cosine-squared / 不变检验」一致。分子是消掉 \(\langle S\rangle\) 之后落在 \(\langle G\rangle\) 上的能量，分母是同一正交补里的剩余能量。以上符号均可在第 2147–2148、2153–2154 页对上，没有需要标「未验证」的缺口。
+
+#### 2. BH 不等式与完整规则（D9-a、D9-e）
+
+两篇都已对照页面图面，可以转写完整规则。不要只写不等式。规则不是「从最小的 \(p\) 值起逐个比较、第一个不满足就停」：阈值随 \(i\) 增大，必须取满足不等式的**最大** \(i\)。
+
+**D9-a，第 293 页 §3.1 The Procedure，式 (1)。** 检验 \(H_1,\ldots,H_m\)，相应 \(p\) 值为 \(P_1,\ldots,P_m\)。令 \(P_{(1)}\le P_{(2)}\le\cdots\le P_{(m)}\) 为升序 \(p\) 值，\(H_{(i)}\) 是与 \(P_{(i)}\) 对应的原假设。程序为：
+
+令 \(k\) 为满足 \(P_{(i)}\le (i/m)q^{*}\) 的最大 \(i\)；然后拒绝全部 \(H_{(i)}\)，\(i=1,2,\ldots,k\)。（式 (1)）
+
+名义水平在这篇里记为 \(q^{*}\)。Theorem 1（同页）证明：在独立检验统计量及任意假的原假设配置下，上述程序把 FDR 控制在 \(q^{*}\)。
+
+第 294 页把这一程序与 Hochberg 程序都称为 step-down procedures，并写操作顺序：先把 \(P_{(m)}\) 与 \(\alpha\) 比较，若更小则拒绝全部假设；若 \(p_{(m)}>\alpha\)，再向更小的 \(p\) 值推进，直到有一个满足条件；若一直未提前停止，最后把 \(P_{(1)}\) 与 \(\alpha/m\) 比较。
+
+**D9-e，第 1167 页，The Benjamini Hochberg Procedure，式 (1)。** 令 \(p_{(1)}\le p_{(2)}\le\cdots\le p_{(m)}\) 为升序的观测 \(p\) 值。定义
+
+\[
+k=\max\bigl\{i:\ p_{(i)}\le (i/m)q\bigr\},
+\]
+
+并拒绝 \(H^{0}_{(1)}\cdots H^{0}_{(k)}\)。若这样的 \(i\) 不存在，则不拒绝任何假设。
+
+这篇把名义水平记为 \(q\)，不用 \(q^{*}\)。前面一句写：当检验统计量独立时，该程序把 FDR 控制在 \(q\cdot m_0/m\le q\)。
+
+第 1170 页的操作说明是：从**最大的** \(p\) 值看到最小的，把每个 \(p_{(i)}\) 与 \(i\) 倍的 \(q/m\) 比较，在前者第一次小于后者时停下，并拒绝所有更小 \(p\) 值所对应的假设。第 1171 页则把式 (1) 称为 a step-up procedure。两篇对 step-down / step-up 的叫法不一致，这里只按原文各记一处，不另作统一。
+
+要点：按最大 \(i\)（或从大到小看到第一个满足不等式的 \(i\)）决定 \(k\)，再拒绝最前面的 \(k\) 个；与「从小到大逐个比、第一次不满足就停」不是同一规则。
+
+#### 3. NFA 式 (14) 的符号（D9-c）
+
+式 (14) 出自 D9-c Grosjean & Moisan 2009 预印本第 13 页 Proposition 4（Model 2，相对局部上下文的对比），不是 D9-d Ehret 2019，也不是 D9-b 的 NF。批次 2 已抄过式 (14) 本身，但未按页码写 \(m_1\)、\(m_2\)、\(s_i\)、\(\Phi^{c}\) 的定义。本次按预印本补记如下。
+
+预备（预印本第 10–12 页）。素朴模型（第 10 页式 (7)）为 \((H_0):\ U=\mu+\sigma N_k\)，其中 \(\mu\)、\(\sigma\) 是给定实参数，\(N_k\) 是 Definition 2 的有色噪声。线性局部测量（式 (8)）为 \(m(x,y)=(u*s)(x,y)\)，\(s\) 是测量核。第 11 页式 (10)–(11)：\(M=\mu+\sigma\langle N,\varphi\rangle\)，其中 \(\varphi=s*k\)，且 \(M\sim\mathcal{N}(\mu,\sigma^2\|\varphi\|^2)\)。\(k\) 是生成 \(N_k\) 的噪声核。
+
+\(\Phi^{c}\)（第 12 页式 (12)）是标准正态的上侧尾：
+
+\[
+\Phi^{c}(x)=\frac{1}{\sqrt{2\pi}}\int_{x}^{+\infty}e^{-t^{2}/2}\,\mathrm{d}t=P\bigl(X\ge x\bigm|X\sim\mathcal{N}(0,1)\bigr),
+\]
+
+原文称为 the tail of the Normal distribution。
+
+Proposition 3（第 12 页）先给出无上下文的 NFA：\(m(x,y)=(u*s)(x,y)\)，\(\varphi=s*k\)，
+
+\[
+\mathrm{NFA}_1\bigl((x,y),m(x,y)\bigr)=|T|\cdot\Phi^{c}\!\left(\frac{m(x,y)-\mu}{\sigma\|\varphi\|}\right),
+\]
+
+随后改记为 \(\mathrm{NFA}_1(\sigma,\mu,m)=|T|\cdot\Phi^{c}((m-\mu)/(\sigma\|\varphi\|))\)（式 (13)）。\(|T|\) 是集合 \(T\) 的大小，即被测位置的个数；\(T\) 一般是整幅图像网格或适当子网格。
+
+Proposition 4、式 (14)（第 13 页）原文为：令 \(s_1\)、\(s_2\) 为两个测量核。对素朴模型 (7)，与测量 \(m_i(x,y)=(u*s_i)(x,y)\)（\(i=1,2\)，\((x,y)\in T\)）相应的虚警数为
+
+\[
+\mathrm{NFA}_2(\sigma,m_1,m_2)=\mathrm{NFA}_1(\sigma,m_1-m_2)=|T|\cdot\Phi^{c}\!\left(\frac{m_1-m_2}{\sigma\|\varphi_1-\varphi_2\|}\right),
+\]
+
+条件是 \(\varphi_1=s_1*k\) 与 \(\varphi_2=s_2*k\) 在 \(L^{2}\) 意义下不相同。
+
+各符号含义（均有页码，不需猜测）：
+
+- \(m_1\)、\(m_2\)：在同一位置 \((x,y)\) 上的两个测量，\(m_i=u*s_i\)。§3.7（第 12–13 页）把 \(m_1\) 称为 principal measurement，典型取法是以 \((x,y)\) 为中心的圆盘平均灰度；\(m_2\) 是 context measure。\(m_1-m_2\) 是相对局部上下文的对比。
+- \(s_i\)：相应的测量核（measurement kernel）。Definition 5 在预印本第 11 页，要求 \(s\in L^{1}(\mathbb{R}^{2})\cap L^{2}(\mathbb{R}^{2})\) 并满足偶性等条件；式 (14) 只需两个满足该定义的核。
+- \(\varphi_i=s_i*k\)：测量核与素朴模型噪声核 \(k\) 的卷积，见式 (10) 与式 (14) 的 proviso。
+- \(\Phi^{c}\)：标准正态上侧尾，定义即式 (12)。
+- \(\sigma\)：素朴模型 (7) 的尺度参数；\(\mu\) 是其均值，在 Model 2 的对比 \(m_1-m_2\) 中被消去。
+- \(|T|\)：被测位置个数，因此该 NFA 已含多重检验。
+
+以上符号都在预印本第 10–13 页对得上，不标「未验证」。正式期刊版的对应页码未核。
+
+#### 4. BY 2001：多元正态 PRDS 情形是否要求单侧；多元 t 等其他情形
+
+只转写原文措辞与页码，不补原文没有写成普遍条件的推断。批次 3 在 D9-e 条下曾按摘要用语转写「多元正态且相关矩阵为正相关（positive correlation matrix）以及多元 t」，该句不改；下面按 §3.1 正文补记更细的表述。
+
+**摘要（第 1165 页）原文：** “This condition for positive dependency is general enough to cover many problems of practical interest, including the comparisons of many treatments with a single control, multivariate normal test statistics with positive correlation matrix and multivariate t.” 这一句把 “multivariate normal test statistics with positive correlation matrix” 和 “multivariate t” 并列为本条件可覆盖的情形，**没有**在同一句里写 one-sided 或 two-sided。
+
+**Theorem 1.2（第 1168–1169 页）**只以 PRDS 为条件：若检验统计量的联合分布在「对应真原假设的那一子集」上满足 PRDS，则 Benjamini–Hochberg 程序把 FDR 控制在不超过 \((m_0/m)q\) 的水平。定理表述本身不限定单侧或双侧。
+
+**§3.1 Case 1（第 1172–1173 页），标题为 Multivariate normal test statistics。** 原文先写：Consider \(X\sim\mathcal{N}(\mu,\Sigma)\) a vector of test statistics each testing the hypothesis \(\mu_i=0\) against the alternative \(\mu_i>0\)，for \(i=1,\ldots,m\)。对 \(i\in I_0\)（真原假设的集合），\(\mu_i=0\)；否则 \(\mu_i>0\)。然后：Assume that for each \(i\in I_0\)，and for each \(j\neq i\)，\(\Sigma_{ij}\ge 0\)，then the distribution of \(X\) is PRDS over \(I_0\)。
+
+据此，这一条多元正态充分条件在正文里把各分量的检验写成 \(\mu_i=0\) 对 \(\mu_i>0\)，即右侧单侧备择；协方差条件是：对每个真原假设下标 \(i\in I_0\) 及每个 \(j\neq i\)，\(\Sigma_{ij}\ge 0\)（非负，不是摘要里的 “positive” 一词，也不要求假原假设之间的相关系数非负）。紧接着的 Note（第 1173 页）原文为：The intercorrelations among the test statistics corresponding to the false null hypotheses need not be nonnegative。
+
+Case 1 同一段没有讨论双侧备择 \(\mu_i\neq 0\)、且不取绝对值的多元正态是否仍为 PRDS。这一未写明的情形此处不补条件，也不标已排除。
+
+**§3.1 还写了其他情形，不只是正态与 t：**
+
+- Case 2（第 1173 页）：潜变量模型（unidimensional latent variable；以及 \(U\) 为 MTP2 时的 latent MTP2），可在任意子集上为 PRDS。
+- Corollary 3.3（第 1174 页）：若 \(Y\) 为多元正态且在 \(\mu_i=0\) 的子集 \(I_0\) 上为 PRDS，\(S^{2}\) 为独立的 \(\chi^{2}_{\nu}\)，则 \(X=Y/S\) 在 \(I_0\) 上为 PRDS。
+- Case 3（第 1174 页），标题为 Absolute values of multivariate normal and t。原文：consider two-sided tests: \(\mu_i=0\) against the alternative \(\mu_i\neq 0\)。Test statistics are multivariate t, obtained by dividing \(Y\) by an independent (pooled) chi-square distributed estimator \(S>0\)。随后给出若干充分条件（例如 \(\Sigma=I\) 从而分量独立；或 \(\Sigma\neq I\) 时文献中的 MTP2 条件，但原文写其只在全部 \(\mu_i=0\) 时成立，并称这是少见的「全部原假设为真、FDR 等于 FWE」的例子；以及真原假设那一部分与非真部分相互独立等）。不把这些条件写成已核到的像素模型。
+- Case 4（第 1174–1175 页），标题为 Studentized multivariate normal。把 Case 1 的多元正态再按 Case 3 那样用 \(S\) 学生化。原文写：Because the direction of monotonicity of \(Y_i/S\) in \(S\) changes as the sign of \(Y_i\) changes, \(Y/S\) is not PRDS。但若检验水平 \(q<1/2\)，把 Benjamini–Hochberg 程序用于 \(Y/S\) 仍给出 FDR 控制。第 1180 页 Remark 4.2 原文：This remark is used to establish that Theorem 1.2 holds for one-sided multivariate t and \(q<1/2\), even though the distribution is not PRDS。
+
+**§3.2 应用中与单侧、双侧有关的句子：**
+
+- Problem 1（第 1175 页）：These (usually) one-sided correlated t-tests fall under Case 4, and thus Theorem 1.2 applies.
+- Problem 2（第 1175 页）：The distributional model is that of (usually) two-sided correlated t-tests, which thus fall under Case 3.
+- Problem 3（第 1175 页）：using one-sided tests。……\((Y_i-Y_0)/c_i\) is multivariate normal with \(\rho_{ij}>0\), hence PRDS, thus according to Case 4, \(X\) is PRDS on the set of true null hypotheses。这里相关条件写的是 \(\rho_{ij}>0\)。
+- Problem 4（第 1176 页）原文：“Then, using the results of Cases 1, 2 and 4 above, Theorem 1.2 applies for the one-sided tests, be they normal tests or t-tests. The situation with two-sided tests is more complicated, as Case 3 requires a stronger assumption.”
+
+小结（仍只限于原文已写的内容）：摘要用 “positive correlation matrix” 与 “multivariate t” 概括可覆盖的情形，该句未写单侧。§3.1 Case 1 在把多元正态写成 PRDS 的充分条件时，采用的是右侧单侧备择 \(\mu_i>0\)，以及「对每个真原假设 \(i\) 与其余分量 \(\Sigma_{ij}\ge 0\)」。多元 t 在摘要、Corollary 3.3、Case 3（双侧、绝对值）和 Case 4 / Remark 4.2（单侧学生化，且 \(q<1/2\) 时即令 \(Y/S\) 本身不是 PRDS 仍可控制）中都有。第 1176 页写明：单侧的正态或 t 检验可引用 Case 1、2、4；双侧「更复杂」，Case 3 要求更强的假设。晶圆差值图上的像素检验是否满足 PRDS，以及应视为单侧还是双侧，仍**未验证**，不在此处补条件。
 
 ### 局部最佳匹配类专利余项（2000 年后，美国/WO，算法工程师）（2026-11-29）
 
