@@ -8,6 +8,13 @@
 
 ## 最终 HTML 文档（`html/`）
 
+以网页打开（GitHub Pages。向 `main` 推送后，Actions 将 `html/` 发布为站点根目录）：
+
+- 站点首页：<https://sfnsfnsfn.github.io/wafer-tiny-defect-research/>
+- R-001：<https://sfnsfnsfn.github.io/wafer-tiny-defect-research/r001-reference-comparison-detection.html>
+
+仓库内文件路径仍见下表。
+
 | 文件 | 摘要 | 来源 |
 |---|---|---|
 | [r001-reference-comparison-detection.html](html/r001-reference-comparison-detection.html) | 《超小晶圆缺陷的参考图比较检测：I + G + S → mask 的错位容忍统计检验》。独立审稿 v2 结论为“通过”。 | 资料组 R-001，2026-11-29 |
