@@ -2493,6 +2493,134 @@ Case 1 同一段没有讨论双侧备择 \(\mu_i\neq 0\)、且不取绝对值的
 
 本批已读全文的路线都把亮度不变和平移不变分开了，与原文一致。三处上一轮机制提醒均被相应原文支持，没有被反驳；对 1–4 px、约 20 DN 的外推仍是未验证的机制推理。没有一条特征本身能在同一坐标上消掉 1–3 px 错位同时还保住 1–4 px、约 20 DN 的局部缺陷（示例取值，未验证）。I5-a/d、I7-b、I9-a/b 仅题录，I7-c §III 的部分/秩 Hausdorff 未读，均不把未见页写成已核结论。
 
+### 不变特征 批次 3（论文侧，论文研究员）（2026-11-29）
+
+说明：本批只做论文侧，不著录专利（专利归算法工程师）。不改批次 1、2 的原文条目，也不改对照表。补读已有条目时沿用原编号，写作「I9-a 补读」等形式。新文献按现有 I 编号续编，并注明是新编号。亮度不变与平移不变分开写。每个方法单独回答：在 1–3 px（极端 4 px）残余错位下，这种不变性会不会把 1–4 px 的缺陷一起抹掉；原文没有讨论的，写「原文未讨论」，不把推断写成原文结论；需要推断时单独标「推断、未验证」。不考虑深度学习。全文 PDF 放在 `research/R-002/sources/`（被 .gitignore 忽略）。DOI 均在本批用 Crossref REST 当场核对；打不开全文的不编造页码或公式。低优先的 I5 出版项、Modersitzki FAIR、Sifre–Mallat 本批不做。
+
+#### I9. DTCWT 补读
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I9-a 补读（即 I1-d） | Kingsbury, N. (2001). Complex Wavelets for Shift Invariant Analysis and Filtering of Signals. *Applied and Computational Harmonic Analysis*, 10(3), 234–253, May 2001. DOI 10.1006/acha.2000.0343（Crossref 已再核题名、卷期页） | 本批仍未取得可分页引用的全文 PDF。尝试过剑桥信号组页面、Wayback、CiteSeerX、ScienceDirect 的 pdf 链（返回 403 登录页）及 Semantic Scholar 标出的 bronze 链，均未得到 PDF。不根据题名或二手转述把「shift invariant analysis」写成已核定理。I9-b 把它列为文献 [57]，但不能代替本篇全文。 |
+| I9-b 补读 | Selesnick, I. W., Baraniuk, R. G., Kingsbury, N. C. (2005). The dual-tree complex wavelet transform. *IEEE Signal Processing Magazine*, 22(6), 123–151, November 2005. DOI 10.1109/MSP.2005.1550194（Crossref 已再核） | 全文（作者课上副本 PDF，29 页，页码印作 123–151，与 Crossref 一致）：`https://www.math.ucdavis.edu/~saito/data/summer08/selesnick-baraniuk-kinsbury-cwt.pdf` |
+
+原文要点（均出自 I9-b 已读全文；I9-a 不展开）：
+
+- 开篇与摘要性表述：双树复小波变换（文中写作 dual-tree CWT）是对实离散小波变换的增强，「nearly shift invariant」，并在二维及更高维具有方向选择性；冗余因子为 \(2^d\)（第 123 页）。后文也使用 “near shift invariance” “almost shift invariant” “approximately … shift invariant” 等说法，原文从头到尾把平移不变写成近似性质，而不是严格定理。
+- 与完全平移不变的对比：第 125–126 页写傅里叶变换的幅度是 perfectly shift invariant；双树方案在紧支撑条件下「只是 approximately」具备幅度/相位与平移方面的性质，并「substantially reduced aliasing」。
+- 定量例子，都是一维离散时间信号，不是晶圆图。Fig. 2：两个冲激 \(x(n)=\delta(n-60)\) 与 \(x(n)=\delta(n-64)\)，即平移 **4 个样本**；在固定尺度 \(j\) 上，实 DWT（Daubechies 长度 14）的能量为 0.046226 与 0.084775，双树 CWT 系数幅度的能量为 0.12365 与 0.12377，原文说后者「nearly constant」，与实 DWT 形成对照。Fig. 17：一个脉冲再平移 **3 个样本**，只用第 3 级小波系数重建；原文观察实 DWT 的重建随平移显著变化，而 CWT 的重建「maintains its shape」，用来说明 near shift-invariance。
+- 原文对「近平移不变」的含义：某尺度上的能量（或该尺度投影的波形）在平移后大体保持，复系数幅度给出空间–尺度–方向上的能量度量。这不是「同一坐标上的系数值不随平移改变」——包络仍随信号移动。第 139 页对二维情况同样只写 approximately shift invariant。
+
+机制判断（待核对；亮度与平移分开写）：
+
+- **亮度不变**：I9-b 全文没有把 DTCWT 主张为亮度不变或灰度单调不变的特征。它是线性复小波变换；整体增益会缩放系数。不能写成已核的亮度不变。
+- **平移不变**：I9-b 已核的是**近似**平移不变，证据包括上述 3 样本与 4 样本的一维例子，以及「尺度能量近乎恒定、单尺度重建保持形状」。这与正交 DWT 的平移敏感性相对。不能把题名里的 shift invariant analysis 写成已在 I9-a 核到的定理，也不能把该性质安到 CW-SSIM 头上（CW-SSIM 的实现仍是可转向金字塔，见下节）。
+- **只用 I、G、S 各一张图**：变换由单图计算，比较 I 与 G 的系数或幅度在机制上不需要多张原始图或良品库。原文不是缺陷检测，也未用 S。
+- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：**原文未讨论**。I9-b 没有晶圆/掩模缺陷实验，也没有把「近平移不变」表述为可以在同一坐标上消掉 1–3 px 错位、同时又保住局部缺陷。Fig. 2 的 4 样本和 Fig. 17 的 3 样本只说明尺度能量或单尺度重建对平移是否稳定。**推断、未验证**：近似平移不变指的是尺度能量/包络形态，不是同坐标特征自动消错位；若为了换稳定性而只用较粗尺度的系数，细小缺陷可能进不了那一层或被稀释，但这不是原文结论。
+
+#### 可转向金字塔出处核实（新编号 I1-g、I1-h）
+
+任务是先核实 CW-SSIM 原文（I1-a、I1-b）究竟引用了 Simoncelli & Freeman 1995、Simoncelli 等 1992，还是 Portilla–Simoncelli 2000，再读被引用的那篇的变换构造与平移性质（shiftability）。本批对照的是已核过的作者 PDF：I1-a `https://www.cns.nyu.edu/pub/lcv/wang05b.pdf`，I1-b `https://ece.uwaterloo.ca/~z70wang/publications/CW_SSIM.pdf`。
+
+核实结果（直接引文，不改 I1-a/I1-b 原文）：
+
+- I1-a 正文：「a complex version [6] of the “steerable pyramid” transform [7]（a type of redundant wavelet transform that avoids aliasing in subbands）」。参考文献 [6] 是 Portilla & Simoncelli (2000)，[7] 是 Simoncelli, Freeman, Adelson & Heeger (1992), “Shiftable multi-scale transforms,” *IEEE Trans. Information Theory*, 38, 587–607, Mar. 1992。
+- I1-b 正文：「a complex version [37] of a 6-scale, 16-orientation steerable pyramid decomposition [44]」。参考文献 [37] 同样是 Portilla & Simoncelli (2000)，[44] 同样是 Simoncelli 等 (1992)，并给出 vol. 38, no. 2, pp. 587–607, Mar. 1992。
+- 因此：CW-SSIM 把**所用实现**指向 Portilla–Simoncelli 2000 的复数版本，把**变换/可移位性出处**指向 Simoncelli 等 1992。**不是**直接引用 Simoncelli & Freeman 1995（ICIP）。1995 这篇出现在 Portilla 2000 的参考文献和 Fig. 1 图注（系统框图）里，不是 I1-a/I1-b 的参考文献条目。下面按被 CW-SSIM 直接引用的两篇写；1995 只作辨别，不把它写成 CW-SSIM 的出处。
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I1-g（新编号） | Portilla, J., Simoncelli, E. P. (2000). A Parametric Texture Model Based on Joint Statistics of Complex Wavelet Coefficients. *International Journal of Computer Vision*, 40(1), 49–71, 2000。Crossref DOI `10.1023/a:1026553619983`（2026-11-29 已核；题名、期刊、卷期一致）。Crossref 的 `page` 字段为 49–70；作者重印本首页印作 *International Journal of Computer Vision* 40(1), 49–71, 2000。页码以重印本与 Crossref 分列，不擅自取舍。 | 全文（作者重印本 PDF：`https://www.cns.nyu.edu/pub/eero/portilla99-reprint.pdf`，23 页）。重点读变换构造与平移相关表述（约第 54–56 页及 Fig. 1、Fig. 2），不是把纹理合成实验当成检测方法。 |
+| I1-h（新编号） | Simoncelli, E. P., Freeman, W. T., Adelson, E. H., Heeger, D. J. (1992). Shiftable multiscale transforms. *IEEE Transactions on Information Theory*, 38(2), 587–607, March 1992. DOI 10.1109/18.119725（Crossref 已核）。 | 全文为扫描件（Heeger 实验室 PDF：`https://www.cns.nyu.edu/labs/heegerlab/content/publications/Simoncelli-IEEE-Info92.pdf`，21 页，首页起于第 587 页）。本批用 OCR 通读摘要、shiftability 定义与结论；引句可能有识别误差，关键主张只写能与摘要、定义段互相印证的部分，不转写看不清的公式编号细节。 |
+| （辨别，非 CW-SSIM 直接引用） | Simoncelli, E. P., Freeman, W. T. (1995). The Steerable Pyramid: A Flexible Architecture for Multi-Scale Derivative Computation. *2nd IEEE ICIP*, Washington, DC, vol. III, pp. 444–447, October 1995。无 DOI（会议论文常见情形）。 | 全文 4 页作者稿（`https://www.cns.nyu.edu/pub/eero/simoncelli95b.pdf`）已读，仅用于确认它是金字塔的实现架构短文，且自身引用了 I1-h。不新列正式条目号，以免被当成 I1-a/I1-b 的出处。 |
+
+原文要点：
+
+- I1-g 第 54–56 页：作者要可逆、空间局部、定向、约一个倍频程带宽的多尺度分解；正交小波「suffers from a lack of translation-invariance」，并引用 Simoncelli 等 1992，认为这会在纹理合成中造成 artifacts。于是采用 “steerable pyramid”（同时引用 1992 与 1995），并写该变换是紧框架，另有 translation-invariance 和 rotation-invariance。基函数可解释为某低通核的方向导数。本文把原先的可转向金字塔扩展为复数「解析」滤波器（实部/虚部为偶/奇对称对）。实现上递归把图像分成一组定向子带和低通残余；Fourier 域滤波器是极坐标可分离的，并给出 \(L(r,\theta)\)、\(H(r)\)、\(G_k(\theta)\)。文中例子为 \(K=4\) 个方向、\(N=4\) 层，共 18 个子带。与正交小波不同，其低通 \(L\) 满足 Nyquist，子采样「does not produce aliasing artifacts」。Fig. 1 的系统框图注为 Simoncelli and Freeman (1995)。
+- I1-h 摘要与定义段：正交小波的一个主要缺点是缺乏 translation invariance，「the content of wavelet subbands is unstable under translations of the input signal」。作者把一种平移性质形式化为 **shiftability**；在空间域，它对应于没有混叠（aliasing），成立条件由采样定理给出。shiftability 也可推广到方向和尺度；并讨论在多个域上同时成立的 jointly shiftable 变换。文中实现了位置–尺度联合可移位的一维变换，以及位置–方向联合可移位的二维变换。要得到 shiftability，必须放松小波的临界采样/正交条件。结论段把二维例子称为 steerable pyramid 一类表示。这里的 shiftability 是「可用插值从已有系数得到平移后的系数」，不是「固定坐标上的系数值不变」。
+
+机制判断（待核对）：
+
+- **亮度不变**：两篇都没有把可转向金字塔主张为亮度不变或灰度单调不变。I1-g 是线性过完备复变换上的纹理统计模型；整体增益会缩放系数。I1-a 对 CW-SSIM 曾说明局部线性增益在复小波域表现为系数的常数倍乘，那是 CW-SSIM 指标的性质，不要回写成本节两篇变换论文的原文主张。
+- **平移不变**：I1-h 已核的是 shiftability（无混叠、可插值），用来克服正交小波子带内容随平移不稳。I1-g 把这一性质写成 translation-invariance，并作为选用该金字塔的理由；构造上强调低通满足 Nyquist、子采样不引入混叠。这与 DTCWT 的「尺度能量近似不变」不是同一句已核表述，也不自动等于「同一坐标比较可消掉 1–3 px 错位」。
+- **只用 I、G、S 各一张图**：变换由单图计算，比较 I 与 G 不需要多张原始图。原文是表示/纹理合成，未用 S。
+- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：**原文未讨论**。两篇都没有缺陷检测实验，也没有在 1–3 px 残余错位下检查 1–4 px 结构是否被抹掉。**推断、未验证**：shiftability / 无混叠改善的是子带在平移下的可预测性；若后续像 CW-SSIM 那样在多层、多方向和局部窗上汇总相似度，粗尺度与大窗仍可能稀释局部异常，但这是适配到本任务的推断，不是 I1-g/I1-h 的原文结论。
+
+#### I7-b、I7-c 补读
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I7-b 补读 | Borgefors, G. (1988). Hierarchical Chamfer Matching: A Parametric Edge Matching Algorithm. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 10(6), 849–865, November 1988. DOI 10.1109/34.9107（Crossref 已再核题名、卷期页；无 `abstract` 字段） | 本批仍未取得全文。尝试过芝加哥课程镜像、作者页推测路径等，HTTP 未能取回 PDF。本批也没有打开到可核查的摘要页，故**不转写摘要内容**，保持仅题录，不根据题名写金字塔各层如何处理 1–4 px 细节。 |
+| I7-c 补读 | Huttenlocher, D. P., Klanderman, G. A., Rucklidge, W. J. (1993). Comparing Images Using the Hausdorff Distance. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 15(9), 850–863, September 1993. DOI 10.1109/34.232073（Crossref 已再核） | 全文为扫描件（Cornell 作者页 PDF：`https://www.cs.cornell.edu/~dph/papers/HKR-TPAMI-93.pdf`，14 页）。批次 2 已读第 850–851 页（摘要、引言、定义 (1)–(3)）。本批补读第 852–854 页的 **§III Comparing Portions of Shapes**（部分/秩 Hausdorff）。公式按 OCR 与前后文互相印证后转写；式 (5) 的下标左右顺序在扫描件上不够清楚，不写成已逐符号核死。 |
+
+I7-c §III 原文要点（第 852–854 页）：
+
+- 动机是遮挡或传感器未检出完整物体时，仍要能比较形状的**一部分**，因此扩展 Hausdorff 定义，使可以比较两个点集的部分（第 852–853 页）。
+- **有向部分距离**（§III.A Partial Distances Based on Ranking）：先按「到另一集合最近点的距离」给模型点排序，再取第 \(K\) 个，而不是取最大的那个。式 (4) 写作
+  \[
+  h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\|a-b\|,
+  \]
+  其中 \(K^{\mathrm{th}}\) 表示该组距离里第 \(K\) 个（OCR 对算子符号略糊，定义句与「rather than the largest ranked one」一致）。实际计算时常先给定分数 \(0<f_1\le 1\)，取 \(K=\lfloor f_1 q\rfloor\)（\(q=|B|\)）。当 \(K=q\) 时回到普通有向 Hausdorff。原文强调：不必预先指定模型的哪一部分，算法会自动选出与图像最接近的 \(K\) 个模型点。
+- **双向部分距离**：第 853 页定义为两个有向部分距离的最大，称为 partial bidirectional Hausdorff “distance”，式 (5)。后文 Claim 1、2 使用带两个整数参数的 \(H_{K,L}(A,B)\)，并讨论大小与 \(K\)、\(L\) 有关的子集。OCR 未能把式 (5) 的下标左右顺序核死，引用时写「两个有向部分距离的最大」，不擅自固定下标次序。原文写明该函数一般不满足度量的全部性质（三角不等式在最小化子集不同时可能不成立）。
+- 第 854 页之后转入网格点上的最小 Hausdorff，不再属于本批补读的 §III 定义范围。
+
+机制判断（待核对；只补充 §III，不改 I7-a 已写内容）：
+
+- **亮度不变、平移不变、只用 I、G、S**：与批次 2 已写一致。算子作用在已提取的点集上；是否对亮度不变取决于边缘提取。平移靠 \(M_T\) 或在平移上搜索，不是特征本身平移不变。可对 I、G 各提边缘再比较，原文不用 S。
+- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：批次 2 已核的完整 Hausdorff，原文摘要说对边缘检测造成的 small position errors 相当容忍；**部分/秩形式会不会把缺陷抹掉，原文未讨论**（原文例子是遮挡和部分可见，不是晶圆缺陷）。**推断、未验证**：\(h_K\) 和双向部分距离在设计上会丢掉排序最差的那一部分点；若 1–4 px 缺陷只在图像里增加少量孤立边缘点，而这些点落在被丢掉的秩里，它们可以不进入距离——这是从「忽略一部分最差点」推出的机制风险，不是原文实验。
+
+#### Census 与自相似补缺
+
+| 编号 | 出处 | 阅读 |
+|---|---|---|
+| I2-f（新编号） | Fröba, B., Ernst, A. (2004). Face detection with the modified census transform. *Sixth IEEE International Conference on Automatic Face and Gesture Recognition, 2004. Proceedings.*, pp. 91–96. DOI 10.1109/AFGR.2004.1301514（Crossref 已核题名、会议、页码与 DOI；`issued` 年份为 2004）。与 I2-a（Zabih & Woodfill 1994 的原始 Census）不是同一篇，摘要写明是对 Zabih and Woodfill 工作的 modified / enhanced 版本。 | 仅核题录，并读到 DOI/IEEE 条目上的摘要（未取得全文 PDF；CiteSeerX 与作者机构推测路径未取回文件）。**不转写未见正文的改造公式**（例如是否把中心像素改成邻域均值、比特数如何变化），这些标未验证。 |
+| I3-c 补读 | Shechtman, E., Irani, M. (2007). Matching Local Self-Similarities across Images and Videos. *2007 IEEE Conference on Computer Vision and Pattern Recognition*, pp. 1–8, June 2007. DOI 10.1109/CVPR.2007.383198（Crossref 已再核；`issued` 为 2007-06，`page` 为 1–8） | 全文（Weizmann 作者 PDF，8 页：`https://www.wisdom.weizmann.ac.il/~vision/VideoAnalysis/Demos/SelfSimilarities/SelfSimilarities_ShechtmanIrani07.pdf`）。该副本无 IEEE 页眉页码，阅读范围按作者稿章节：摘要、§1–§4，重点是 §3.1 描述子定义；检测实验只作任务背景，不把检出率写成与本任务有关的数字。 |
+| I3-d 补读 | Buades, A., Coll, B., Morel, J.-M. (2005). A Non-Local Algorithm for Image Denoising. *2005 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR'05)*，vol. 2, pp. 60–65。DOI 10.1109/CVPR.2005.38（https://doi.org/10.1109/CVPR.2005.38）。Crossref 已再核题名与页码；`issued` 仍为空，年份以会议名称及数学专家在批次 1 机制核对里已核的著录为准。这正是 I3-a 参考文献列出、数学专家已区分于同年 SIAM 长文（DOI 10.1137/040616024）的那一篇。 | 全文（课程副本 PDF，6 页：`https://web.stanford.edu/class/ee367/reading/NLM.pdf`）。该副本无 IEEE 页眉，页码不能按 60–65 逐页对应；阅读范围按作者稿的摘要与 §1–§5（含 NL-means 定义与实验参数）。不把 SIAM 长文的未读段落写进来。 |
+
+I2-f 摘要已核要点（仅摘要，不是全文）：照明变化是物体识别的困难；作者提出 illumination invariant 的局部结构特征，并给出 Modified Census Transform，「enhances the original work of Zabih and Woodfill」，同时声称指出了原方法的若干不足并由修改版克服。后半是人脸检测的四级分类器，与本任务无关，不展开。
+
+- **亮度不变（仅摘要）**：摘要主张 illumination invariant / 只保留物体结构以便匹配。具体对何种光照模型不变、与 I2-a 的符号比较有何差别，全文未读，标未验证。
+- **平移不变**：摘要未主张平移不变。
+- **只用 I、G、S 各一张图**：描述子由单图计算，比较 I 与 G 在机制上可以；原文是人脸检测，未用 S。
+- **1–3 px 残余错位下会不会抹掉 1–4 px 缺陷**：**原文未讨论**（已读范围仅摘要，且原文任务是人脸检测）。不把 Census 族的一般推断写进本条。
+
+I3-c 原文要点（§3.1）：
+
+- 对每个像素 \(q\)，用中心在 \(q\) 的图像块（文中 typically \(5\times 5\)）与更大的周围区域（typically 半径 40 像素）做颜色 SSD（CIE L*a*b*），得到距离面 \(\mathrm{SSD}_q(x,y)\)，再变成相关面（式 (1)）
+  \[
+  S_q(x,y)=\exp\Bigl(-\frac{\mathrm{SSD}_q(x,y)}{\max(\mathrm{var}_{\mathrm{noise}},\mathrm{var}_{\mathrm{auto}}(q))}\Bigr).
+  \]
+  \(\mathrm{var}_{\mathrm{noise}}\) 是常数，对应可接受的 photometric variations（原文列举 color、illumination 或噪声）；\(\mathrm{var}_{\mathrm{auto}}(q)\) 考虑块的对比与结构，实现上取 \(q\) 周围半径 1 的邻域内、相对中心块的差的最大方差。
+- 将 \(S_q\) 转到以 \(q\) 为中心的对数极坐标，分成 80 个箱（20 个角、4 个径向间隔），每箱取最大相关值，再把这 80 维向量线性拉伸到 \([0,1]\)，「in order to be invariant to the differences in pattern and color distribution of different patches and their surrounding image regions」。
+- 匹配时在两图上稠密计算描述子（实现上每隔 5 个像素），再在整体上寻找几何布局相似的描述子集合，「up to small local shifts」。对数极坐标箱随半径变大，用来容纳局部仿射变形（小的尺度、方向、剪切变化）。
+
+机制判断（待核对）：
+
+- **亮度不变**：不是灰度值不变，也不是 Census 那种符号比较。原文用 Lab 颜色的 SSD，再用 \(\mathrm{var}_{\mathrm{noise}}\) 和最后的 \([0,1]\) 拉伸去容忍一定的照明/颜色分布差异。这是「跨图比较的是局部自相似布局」的主张，与「对任意单调灰度变换不变」不是同一句话。
+- **平移不变**：**不是**同一坐标上的平移不变特征。描述子绑在像素位置上；消化几何差异靠对数极坐标分箱和匹配时的 small local shifts，是搜索/容差，不是特征本身消掉 1–3 px 错位。
+- **只用 I、G、S 各一张图**：描述子由单图计算，比较 I 与 G 即可。原文是目标检测/检索/动作检测，未用 S。
+- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：**原文未讨论**。周围区域半径 40 像素、\(5\times 5\) 块，都远大于本任务的 1–4 px 缺陷尺度，但原文没有在残余错位下做缺陷保留实验。**推断、未验证**：1–4 px 的局部异常会进入中心块及邻近相关面；随后在 80 箱取最大、再做集合匹配时，既可能被布局描述保留，也可能被大范围统计或「small local shifts」的容差稀释，原文没有给出本任务尺度的答案。
+
+I3-d 原文要点：
+
+- 任务是去噪，不是匹配或检测。NL-means 把像素 \(i\) 估计为图像中（或搜索窗内）所有像素的加权平均，权由中心在 \(i\) 与 \(j\) 的灰度邻域的加权欧氏距离决定，\(w(i,j)\propto\exp(-\|v(N_i)-v(N_j)\|_{2,a}^2/h^2)\)。
+- 实验参数（§5）：搜索窗 \(21\times 21\)，相似邻域 \(N_i\) 为 \(7\times 7\)；文中还写 7×7 已显示够大，并把 \(h\) 取为 \(10\sigma\)（\(\sigma\) 为所加噪声标准差）。这是该文实验设定，不是一般定理。
+- 原文关心「去噪不要毁掉原图的细结构和纹理」，为此定义 method noise（原图与去噪结果之差）。在其实验中，作者认为 NL-means 的 method noise 没有明显的几何结构，并以此对照局部平滑滤波。这是去噪保边/保纹理的观察，不是缺陷检测结论。
+
+机制判断（待核对）：
+
+- **亮度不变**：否。权直接依赖灰度邻域的欧氏距离；原文没有再对增益或偏置做归一化，也没有主张对单调灰度变换不变。
+- **平移不变**：否。这不是平移不变特征。搜索窗是在**同一幅图**里找相似块来做平均，不是用来吸收 I 与 G 之间的 1–3 px 残余错位。
+- **只用 I、G、S 各一张图**：算法本身在单图上运行。若把自相似权搬到 I–G 比较（如 MIND 所引），机制上仍只需各一张图；这是后来的用法，不是本文实验。原文未用 S。
+- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：**原文未讨论**。原文甚至不是在两幅图之间做检测。它讨论的是单图去噪会不会去掉细结构。**推断、未验证**：若只把 NL-means 的自相似权当作跨图描述（MIND 的引用方式），\(7\times 7\) 块会把 1–4 px 异常写进距离；再经搜索窗平均或归一化后是否还能当作缺陷留下，本文没有实验。不能把「method noise 里看不出几何结构」改写成「缺陷会被保住」或「缺陷会被抹掉」。
+
+#### 本批核实汇总
+
+- 全文已读到相关段落：I9-b；I1-a/I1-b 的参考文献核实；I1-g；I1-h（扫描件+OCR）；I7-c §III（第 852–854 页）；I3-c（作者稿 §1–§4，重点 §3.1）；I3-d（作者稿 §1–§5）。1995 年 ICIP 短文已读，仅作出处辨别。
+- 仍未取得全文：I9-a（Kingsbury 2001）、I7-b（Borgefors 1988）、I2-f（Modified Census，仅摘要）。这三项不把未见页写成已核公式或定量结论。
+- 本批不做：I5 出版项、Modersitzki FAIR、Sifre–Mallat；专利侧全部条目。
+- 仍须分开写的两点：CW-SSIM 的实现是 Portilla 2000 的复数可转向金字塔，变换出处是 Simoncelli 等 1992，不是 Kingsbury 的 DTCWT，也不是 1995 年那篇被 CW-SSIM 直接引用。DTCWT 的近似平移不变现在有 I9-b 全文支撑，但仍不能安到 CW-SSIM 头上。
+
 ## 机制对照表（数学专家维护）
 
 本表是总览方案总表底稿，只汇总已核对批次的结论。「1–4 px」「约 20 DN」「1–3 px 错位」是业务约束下的示例取值，不是文献数字；「被吞」为定性机制判断，未验证。单元格只转写各节机制核对与小结表，不新增结论。版本 **v1.7.1**：在 v1.7 上只把 D4 行 D2-c 的阅读状态同步为「仅摘要」（依据「位置误差处理」节「阅读范围补读（P2-c、D2-b、D2-c）」，OpenAlex 摘要），结论与等级不变。此前 v1.7：在 v1.6 上新增检测与阈值批次 3（D9-b、D9-e，更新 D10-a/c、D6、P7-a 权利要求 10–11）、位置误差批次 6（P12-a–e）、局部最佳匹配专利余项 LB-e–g，以及位置误差批次 7（P13-a）。P12-b、P13-a 补进 P1；P2 仍为 C。更正 P6-a：两级搜索是原文 §2.2–2.3 的旧方法，不是新方法的搜索范围。此前 v1.6：P11-a–c 与 LB-a–d。
