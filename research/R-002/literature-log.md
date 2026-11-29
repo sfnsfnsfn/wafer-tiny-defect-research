@@ -2534,7 +2534,7 @@ Case 1 同一段没有讨论双侧备择 \(\mu_i\neq 0\)、且不取绝对值的
 
 | 编号 | 出处 | 阅读 |
 |---|---|---|
-| I1-g（新编号） | Portilla, J., Simoncelli, E. P. (2000). A Parametric Texture Model Based on Joint Statistics of Complex Wavelet Coefficients. *International Journal of Computer Vision*, 40(1), 49–71, 2000。Crossref DOI `10.1023/a:1026553619983`（2026-11-29 已核；题名、期刊、卷期一致）。Crossref 的 `page` 字段为 49–70；作者重印本首页印作 *International Journal of Computer Vision* 40(1), 49–71, 2000。页码以重印本与 Crossref 分列，不擅自取舍。 | 全文（作者重印本 PDF：`https://www.cns.nyu.edu/pub/eero/portilla99-reprint.pdf`，23 页）。重点读变换构造与平移相关表述（约第 54–56 页及 Fig. 1、Fig. 2），不是把纹理合成实验当成检测方法。 |
+| I1-g（新编号） | Portilla, J., Simoncelli, E. P. (2000). A Parametric Texture Model Based on Joint Statistics of Complex Wavelet Coefficients. *International Journal of Computer Vision*, 40(1), 49–70, 2000。Crossref DOI `10.1023/a:1026553619983`（2026-11-29 已核题名、期刊、卷期；2026-11-30 再核页码）。**期刊著录页码定为 49–70。**依据：Crossref `page` 为 49–70；OpenAlex biblio `last_page` 为 70；同卷同期下一篇 Schrater & Kersten（DOI `10.1023/a:1026557704054`）的 Crossref/OpenAlex 起始页为 71，与 49–70 衔接，若取 49–71 会与之重叠。作者重印本（A4，23 页，`https://www.cns.nyu.edu/pub/eero/portilla99-reprint.pdf`）首页页眉印作 49–71，末页印作 71，这是重印本的印法，不采用为期刊著录。Springer 出版社页面本次未能打开（返回 Client Challenge，不是 404）。 | 全文（作者重印本 PDF，23 页）。重点读变换构造与平移相关表述（约第 54–56 页及 Fig. 1、Fig. 2；页码以重印本页眉为准，不改已读段落的页码），不是把纹理合成实验当成检测方法。 |
 | I1-h（新编号） | Simoncelli, E. P., Freeman, W. T., Adelson, E. H., Heeger, D. J. (1992). Shiftable multiscale transforms. *IEEE Transactions on Information Theory*, 38(2), 587–607, March 1992. DOI 10.1109/18.119725（Crossref 已核）。 | 全文为扫描件（Heeger 实验室 PDF：`https://www.cns.nyu.edu/labs/heegerlab/content/publications/Simoncelli-IEEE-Info92.pdf`，21 页，首页起于第 587 页）。本批用 OCR 通读摘要、shiftability 定义与结论；引句可能有识别误差，关键主张只写能与摘要、定义段互相印证的部分，不转写看不清的公式编号细节。 |
 | （辨别，非 CW-SSIM 直接引用） | Simoncelli, E. P., Freeman, W. T. (1995). The Steerable Pyramid: A Flexible Architecture for Multi-Scale Derivative Computation. *2nd IEEE ICIP*, Washington, DC, vol. III, pp. 444–447, October 1995。无 DOI（会议论文常见情形）。 | 全文 4 页作者稿（`https://www.cns.nyu.edu/pub/eero/simoncelli95b.pdf`）已读，仅用于确认它是金字塔的实现架构短文，且自身引用了 I1-h。不新列正式条目号，以免被当成 I1-a/I1-b 的出处。 |
 
@@ -2646,6 +2646,8 @@ H_{LK}(A,B)=\max\bigl(h_L(A,B),\,h_K(B,A)\bigr).
 - **I9-a（Kingsbury 2001）：仍为仅题录。** 本轮再试剑桥信号组页面（HTTP 500、空文件）、CiteSeerX 文献号 10.1.1.61.2446（未返回 PDF）、Wayback CDX（无可用 200 记录）、Semantic Scholar API（404）。不根据题名或检索摘要片段把近似平移不变写成已在本篇核到的定理。I9-b 全文不能代替本篇。
 - **I7-b（Borgefors 1988）：仍为仅题录。** 本轮再试芝加哥课程镜像（HTTPS 无响应 / HTTP 500）、作者页 `https://user.it.uu.se/~gbo21123/publications.html`（题录存在，无 PDF 链接）、doi.org/10.1109/34.9107（未能打开可核查的摘要页）。Crossref 无 `abstract` 字段。不转写未见页面上的摘要或金字塔各层细节。
 - **I2-f（Fröba & Ernst 2004）：仍为仅摘要。** 本轮未取到公开全文 PDF。摘要仍以先前已打开的 DOI/IEEE 条目为准，不把 2006 年 Küblbeck–Ernst 的后续期刊文当成这一篇的全文。改造公式仍不转写。
+
+**3. I1-g 页码取舍（2026-11-30 修订）。** 期刊著录定为 49–70，重印本页眉的 49–71 注明来源后不再并列为正选。上面 I1-g 行已按此改写。已读段落里的「第 54–56 页」仍指重印本页眉，不改。
 
 #### 机制核对（数学专家，对应不变特征批次 3 论文侧）
 
