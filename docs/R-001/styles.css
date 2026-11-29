@@ -163,10 +163,10 @@ blockquote { color: var(--sd-text-muted); border-left: 3px solid var(--sd-border
   pre { white-space: pre-wrap; word-break: break-all; }
 }
 
-/* R-001：Mermaid 节点内文字不继承正文两端对齐，避免中文节点字距被拉开 */
+/* Mermaid 节点内文字不继承正文两端对齐，避免中文节点字距被拉开 */
 foreignObject p, foreignObject div, foreignObject span { text-align: center; text-justify: auto; }
 
-/* R-001：伪代码行较长，在列表框内自动折行，避免横向滚动（只影响显示，不改源码文本） */
+/* 伪代码行较长，在列表框内自动折行，避免横向滚动（只影响显示，不改源码文本） */
 div.listing pre, div.listing pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ---- 窄屏（≤ 600px）：略缩小行间公式，公式编号改为跟随公式排列，避免与公式重叠（review-v1 S5） ---- */
