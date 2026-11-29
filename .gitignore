@@ -2,3 +2,9 @@ research/*/sources/*.pdf
 research/*/sources/*.txt
 research/*/sources/*.html
 research/*/*.bak_*
+
+# main 只放通过独立审稿的最终 HTML；调研过程材料在 research-workspace 分支
+research/
+requests/
+reviews/
+docs/R-*/
