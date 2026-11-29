@@ -232,3 +232,176 @@ L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\b
 | 第 612 行 | 工作说明 | 非转写 |
 
 没有「未核实」的条目：上表各条所引原句和原式均已对照该 PDF 的页面图面。
+
+## Simoncelli / Selesnick / Huttenlocher / Kybic（论文研究员整理）
+
+本小节版本：v0.1（2026-11-30，北京时间 UTC+8）。只整理独立审稿专家未对照原文的四处。行号按 `8b33877`（与 `6a44709` 相同）：四处正文行号和原句与 `6a44709` 逐行一致，`8b33877` 只改了第 356 行（不在本节范围内）。完整提交号分别为 `8b33877fc7730aafe77a3aeb9bbf06f2deafde9f`、`6a447090faeabc30b7450d499d8a2951d651d4c1`。
+
+摘录均来自本次打开的原文，英文原句逐字照录；省略处用 […] 。判断用语：转写与原文一致 / 有差异 / 未核实。正文对晶圆场景的应用与外推，若不构成对原文的转写，另行说明，不记成「未核实」。本节所引原句、原式和图注均已对照页面图面，没有需要标「未核实」的条目。不改草稿、bib、literature-log，也不改本文件中「Scharf–Friedlander 1994（算法工程师整理）」一节及文件头。
+
+### 1. Simoncelli 1992 年文的引文（第 193、195 行）
+
+bib key：`simoncelli1992shiftable`。
+
+正文原句（第 193 行摘录）：
+
+> 1992 年文第 588 页写道（扫描件 OCR，逐字未核）：「We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system.」 原文随后说能得到的只是较弱的性质：输入平移时，子带内的信息留在该子带内，充要条件是 Nyquist 准则。
+
+第 195 行证据等级处再次写「Simoncelli 等第 588 页」。
+
+原文出处：E. P. Simoncelli, W. T. Freeman, E. H. Adelson, and D. J. Heeger, “Shiftable Multiscale Transforms,” *IEEE Transactions on Information Theory*, vol. 38, no. 2, pp. 587–607, Mar. 1992, DOI `10.1109/18.119725`。本次打开的是仓库中的 IEEE 扫描件 `research/R-002/sources/simoncelli1992-shiftable.pdf`（21 页，无文字层）。第 1 页页眉为 587，第 2 页页眉为 588。引文在**第 587 页右栏**，第 I 节 Introduction，紧接对 Fig. 1 平移例子的讨论之后。
+
+原文英文原句（第 587 页右栏，逐字照录）：
+
+> We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system. It is, however, possible to achieve a weaker form of translation invariance in the sense that all the information represented within a subband remains in that subband as the input signal is translated. A necessary and sufficient condition for this is just the Nyquist criterion. Since critically sampled subband transforms (such as wavelet transforms) typically violate the Nyquist criterion, the information moves from one band to another under translation.
+
+出处对照：
+
+- 正文写法：第 193、195 行均作「第 588 页」。
+- 原文实际位置：上述引句及随后关于 weaker form / Nyquist criterion 的三句，均在第 587 页右栏。第 588 页左栏是 Fig. 1（Effect of translation on the wavelet representation）及续写讨论，右栏转入第 II 节 Background；该页没有上述引句。
+
+判断：**有差异。** 所引英文第一句与原文逐字一致；「随后较弱性质 / 信息留在该子带 / 充要条件是 Nyquist 准则」与紧随其后的三句一致。差异只在页码：正文写第 588 页，原文在第 587 页右栏。正文已自注「扫描件 OCR，逐字未核」；本次按页眉核对后，句文无误，页码应改为 587。
+
+### 2. Selesnick 等 2005 年文的 Fig. 2（第 270、273 行）
+
+bib key：`selesnick2005dual`。
+
+正文原句（第 270 行摘录）：
+
+> 原文 Fig. 2 用两个相距 4 个样本的一维冲激，在固定尺度上，双树变换系数幅度的能量为 0.12365 与 0.12377，实小波变换为 0.046226 与 0.084775。这说明的是能量对平移不敏感，不是同一坐标上的系数不变：[…] 原文第 144 页说近似平移不变可以量化，但所用度量出自 Kingsbury 2001 年文，该文仅题录，这一定量结论为 C。
+
+第 273 行把 Fig. 2 列为 A 级证据。
+
+原文出处：I. W. Selesnick, R. G. Baraniuk, and N. C. Kingsbury, “The Dual-Tree Complex Wavelet Transform,” *IEEE Signal Processing Magazine*, vol. 22, no. 6, pp. 123–151, Nov. 2005, DOI `10.1109/MSP.2005.1550194`。本次打开的是仓库中的 PDF `research/R-002/sources/selesnick2005-dtcwt.pdf`（29 页，页脚印作 123–151）。Fig. 2 在第 125 页（标作 [FIG2]）；近似平移不变可量化的论述在第 144 页。
+
+原文摘录：
+
+第 125 页 [FIG2] 图注（逐字照录）：
+
+> [FIG2] The wavelet coefficients of a signal x(n) are very sensitive to translations of the signal. For two impulse signals x(n) = δ(n − 60) and x(n) = δ(n − 64) (a), we plot the wavelet coefficients d(j, n) at a fixed scale j (b) and (c). (b) shows the real coefficients computed using the conventional real discrete wavelet transform (DWT, with Daubechies length-14 filters). (c) shows the magnitude of the complex coefficients computed using the dual-tree complex discrete wavelet transform (CWT with length-14 filters from [58]). For the dual-tree CWT the total energy at scale j is nearly constant, in contrast to the real DWT.
+
+同一图中坐标轴上方印出的能量标注（逐字照录）：左列 `d(0,n), Real DWT, Energy = 0.046226` 与 `|d(0,n)|, Complex WT, Energy = 0.12365`；右列 `d(0,n), Real DWT, Energy = 0.084775` 与 `|d(0,n)|, Complex WT, Energy = 0.12377`。两个冲激位于 n = 60 与 n = 64，相距 4 个样本。
+
+第 144 页关于量化的原句（逐字照录）：
+
+> The near shift-invariance of the dual-tree CWT can be quantified. The measure of shift dependence defined in (5) of [57] is based on the ratio of the energy of the aliased components of the transfer function through a given subband to the energy of the unaliased components.
+
+文末参考文献 [57]（逐字照录）：
+
+> [57] N.G. Kingsbury, “Complex wavelets for shift invariant analysis and filtering of signals,” Appl. Comput. Harmon. Anal., vol. 10, no. 3, pp. 234–253, May 2001.
+
+判断：**转写与原文一致。** 四个能量数字、两个冲激相距 4 个样本、固定尺度，以及「双树在该尺度上总能量近乎不变、实小波则否」，均与 Fig. 2 及图注相符。正文据此说明「这是能量对平移不敏感，不是同一坐标上的系数不变」，与图注强调 translations 会改变系数、但 dual-tree CWT 的 total energy at scale j is nearly constant 相符，没有把 Fig. 2 说成同坐标系数不变。第 144 页「可以量化」及度量出自 Kingsbury 2001（即 [57]）也与原文一致。图号（Fig. 2）和页码（第 144 页）与原文一致。
+
+### 3. Huttenlocher 等 1993 年文的式 (5)（第 249–255、257 行）
+
+bib key：`huttenlocher1993comparing`。
+
+正文原句（第 249、255 行摘录）：
+
+> 部分 / 秩 Hausdorff（Huttenlocher 等 §III，第 852–854 页，扫描件）：原文动机是遮挡或部分可见。记 \(A\) 为图像点集，\(B\) 为模型点集，\(q=|B|\)。有向部分距离（第 853 页式 (4)）为 \(h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\lVert a-b\rVert\)，[…] 实际按分数 \(0\le f_1\le 1\) 取 \(K=\lfloor f_1 q\rfloor\)，[…] 双向部分距离为第 853 页式 (5)：\(H_{LK}(A,B)=\max\bigl(h_L(A,B),\ h_K(B,A)\bigr)\) […] 原文写明它一般不满足度量的全部性质，只在 \(A\)、\(B\) 中大小分别为 \(L\)、\(K\) 的子集之间成立。[…] 原文第 853 页写明该距离「automatically selects the \(K\) “best matching” points of \(B\)」[…]
+
+第 257 行证据等级写「部分 / 秩定义、式 (5) 与自动选出 \(K\) 个最佳匹配点 A（第 852–854 页）」。
+
+原文出处：D. P. Huttenlocher, G. A. Klanderman, and W. J. Rucklidge, “Comparing Images Using the Hausdorff Distance,” *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 15, no. 9, pp. 850–863, Sept. 1993, DOI `10.1109/34.232073`。本次打开的是仓库中的 IEEE 扫描件 `research/R-002/sources/huttenlocher1993-hausdorff.pdf`（14 页，无文字层）。式 (4)、式 (5) 及 “best matching” 定义句均在第 853 页左栏，§III.A。
+
+原文摘录（第 853 页左栏，逐字照录；公式按原图转写）：
+
+第 852 页右栏末，第 III 节标题与动机：
+
+> III. COMPARING PORTIONS OF SHAPES
+>
+> In many machine vision and pattern recognition applications, it is important to be able to identify instances of a model that are only partly visible (either due to occlusion or to failure of the sensing device to detect the entire object). Thus, we wish to extend the definition of the Hausdorff distance to allow for the comparison of portions of two shapes.
+
+第 853 页左栏，有向部分距离，式 (4)：
+
+> Thus, a natural definition of “distance” for \(K\) of the \(q\) model points (\(1 \le K \le q\)) is given by taking the \(K\)th ranked point of \(B\) (rather than the largest ranked one)
+>
+> \(h_K(B, A)=K^{th}_{b\in B}\min_{a\in A}\|a-b\|\),  (4)
+>
+> where \(K^{th}_{b\in B}\) denotes the \(K\)th ranked value in the set of distances (one corresponding to each element of \(B\)), that is, […] The \(K\)th ranked such value \(d\) tells us that \(K\) of the model points \(B\) are each within a distance \(d\) of some image point (and when \(K=q\), all the points are considered, and the value is simply the directed Hausdorff distance \(h(B, A)\)). This definition of the distance has the nice property that it automatically selects the \(K\) “best matching” points of \(B\) because it identifies the subset of the model of size \(K\) that minimizes the directed Hausdorff distance.
+
+分数与下取整（紧随其后）：
+
+> In general, in order to compute the partial directed “distance” \(h_K(B, A)\), we specify some fraction \(0\le f_1\le 1\) of the points of \(B\) that are to be considered. […] The \(K\)th ranked such value, which is given by (4), then gives the partial “distance,” where \(K=\lfloor f_1 q\rfloor\).
+
+双向部分距离，式 (5)，及度量性质：
+
+> The partial bidirectional Hausdorff “distance” is now naturally defined as
+>
+> \(H_{LK}(A, B)=\max(h_L(A, B), h_K(B, A))\).  (5)
+>
+> This function clearly does not obey metric properties; however, it does obey weaker conditions that provide for intuitively reasonable behavior. These conditions are, in effect, that metric properties are obeyed between given subsets of \(A\) and \(B\) (of size \(L\) and \(K\), respectively).
+
+原文在本节开头把 \(B\) 称作 model set、\(A\) 称作 image set，与正文「\(A\) 为图像点集，\(B\) 为模型点集」一致。原文 “automatically selects” 为斜体。
+
+出处对照：
+
+- 正文写法：式 (4)、式 (5) 和 “best matching” 原句标「第 853 页」；把 §III 写成「第 852–854 页」。
+- 原文实际位置：式 (4)、式 (5)、“best matching” 原句和度量性质句均在第 853 页左栏，与正文一致。§III 标题 “III. COMPARING PORTIONS OF SHAPES” 及遮挡 / 部分可见的动机在第 852 页右栏末。§III 终于第 853 页右栏；该栏末已开始第 IV 节 “THE MINIMUM HAUSDORFF DISTANCE FOR GRID POINTS”，第 854 页属于第 IV 节（栅格距离变换，式 (6)、(7)），不是部分距离的定义页。
+
+判断：**式 (4)、式 (5) 及所引原句与原文一致；节的页码范围有差异。** 公式符号、下标顺序 \(H_{LK}\)（中间无逗号）、\(K=\lfloor f_1 q\rfloor\)，以及 “best matching” 原句、度量性质只在大小为 \(L\)、\(K\) 的子集之间成立，均与第 853 页原图一致。差异只在：正文把 §III 写成「第 852–854 页」，原文 §III 为第 852 页右栏末至第 853 页，第 854 页已是第 IV 节。正文把「推到 1–4 px 缺陷上的被吞」标为 B、未验证，并写明原文例子是遮挡、没有缺陷实验，那是应用外推，不是转写。
+
+### 4. Kybic 2010 年文的引述（第 320、322、324、434 行）
+
+bib key：`kybic2010bootstrap`。
+
+正文原句（摘录）：
+
+第 320 行：
+
+> 原文引言写明：「只能估计所返回变换的变差，不能估计偏差。」位移均方 \(\varepsilon^2=\operatorname{tr} C_{\hat\theta}\) 等于几何均方误差，前提是估计量无偏。
+
+第 322 行：
+
+> 原文还指出，\(9\times 9\) 窗口的结果很噪，\(41\times 41\) 窗口空间分辨率下降，因此把局部 \(C_\delta\) 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计 [@kybic2010bootstrap]。
+
+第 324 行：
+
+> 原文实验写过偏差在其实验中均可忽略，那是原文实验观察，不能当作本任务锐利边缘、1–3 px 错位上偏差可忽略的保证。
+
+第 434 行：
+
+> 按已核对的 Kybic 2010 年文结论，不能把块级、只含方差的 \(C^{\mathrm{boot}}\) 直接当作逐点 \(C_\delta\) 代入 [@kybic2010bootstrap]。
+
+原文出处：J. Kybic, “Bootstrap Resampling for Image Registration Uncertainty Estimation Without Ground Truth,” *IEEE Transactions on Image Processing*, vol. 19, no. 1, pp. 64–73, Jan. 2010, DOI `10.1109/TIP.2009.2030955`。本次打开的是 CTU 授权的 IEEE Xplore PDF（10 页，页眉为该刊卷期，页脚作 “Authorized licensed use limited to: CZECH TECHNICAL UNIVERSITY. Downloaded on December 22, 2009 at 07:47 from IEEE Xplore.”）。引言局限在第 64 页；式 (5)–(7) 及无偏前提在第 65 页 §I-B；窗口大小在第 71 页 §III-D。
+
+原文摘录：
+
+第 64 页，引言（只靠两张图、无真值，以及两条局限）：
+
+> This paper presents a general method to estimate the uncertainty of area based (or pixel based, as opposed to landmark or feature based) image registration algorithms on a particular pair of images. […] The key feature of our approach is that the uncertainty is estimated from the input images only, under very weak assumptions about the registration problem—no ground truth and no explicit model for the transformation, the noise, or the images is needed.
+>
+> There are two main limitations. (i) Only the variability of the returned transformation can be estimated, not the bias. Fortunately, the bias of image registration algorithms is often quite small, as can be seen experimentally (Section III-A).
+
+第 65 页 §I-B，式 (5)–(7) 与无偏前提（公式按原图转写）：
+
+> In particular, we shall evaluate the covariance matrix
+>
+> \(\mathbf{C}_{\hat{\theta}}=\mathrm{E}\bigl[(\hat{\theta}-\bar{\theta})(\hat{\theta}-\bar{\theta})^{T}\bigr]\) with \(\bar{\theta}=\mathrm{E}[\hat{\theta}]\)  (5)
+>
+> and a mean displacement variance
+>
+> \(\varepsilon^{2}=\mathrm{E}\bigl[\operatorname{mean}_{\mathbf{x}\in\Omega}\|T_{\hat{\theta}}(\mathbf{x})-T_{\bar{\theta}}(\mathbf{x})\|^{2}\bigr].\)  (6)
+>
+> For \(T(\mathbf{x})=\mathbf{x}+\boldsymbol{\theta}\), the expression simplifies to
+>
+> \(\varepsilon^{2}=\operatorname{tr}\mathbf{C}_{\hat{\theta}}.\)  (7)
+>
+> The mean displacement variance \(\varepsilon^{2}\) is equal to the mean squared geometric error (MSE) provided that the estimator (4) is unbiased, \(\bar{\theta}=\theta^{*}\).
+
+第 71 页 §III-D（窗口大小；逐字照录）：
+
+> Window size is an important parameter: for too small windows the results are noisy [results with \(9\times 9\) window are shown in Fig. 5(c)], for large windows the spatial resolution is decreased [\(41\times 41\) window in Fig. 5(d)].
+
+判断：**所引原句与原文一致；有一处推论外延需标明，不是出处错误。** 「只能估计所返回变换的变差，不能估计偏差」对应第 64 页原句 (i)，用「变差」对译 variability，意思一致。\(\varepsilon^{2}=\operatorname{tr} C_{\hat\theta}\) 等于几何均方误差须以估计量无偏为前提，与第 65 页式 (7) 后的原句一致（原文无偏条件写为 \(\bar{\theta}=\theta^{*}\)）。\(9\times 9\) 窗口结果很噪、\(41\times 41\) 窗口空间分辨率下降，与第 71 页原句一致。「偏差在其实验中均可忽略」对应第 64 页 “often quite small, as can be seen experimentally (Section III-A)”，正文已标明这是原文实验观察。第 322 行后半「因此把局部 \(C_\delta\) 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计」，以及第 434 行「不能把块级、只含方差的 \(C^{\mathrm{boot}}\) 直接当作逐点 \(C_\delta\) 代入」，是正文据此作出的推论；原文只讨论窗口过小则 “the results are noisy”、过大则 “the spatial resolution is decreased”，并写 bootstrap 能标出 a range of usable window sizes，**没有出现「1–4 px」或「宜按块估计」这两句。** 第 320 行对方法的概述（对窗口像素有放回地重采样并重复配准、用样本协方差作为 \(C^{\mathrm{boot}}\)）与原文 §II-A 的做法相符，不是对某一句的逐字转写。
+
+### 小结（本小节）
+
+| 正文位置（`8b33877`，与 `6a44709` 相同） | 原文位置 | 判断 |
+| :--- | :--- | :--- |
+| 第 193、195 行，Simoncelli 1992 年文引句 | 第 587 页右栏（正文写第 588 页） | 有差异：句文一致，页码应为 587 |
+| 第 270、273 行，Selesnick 等 Fig. 2 与第 144 页 | 第 125 页 Fig. 2；第 144 页；[57] 为 Kingsbury 2001 | 转写与原文一致 |
+| 第 249–255、257 行，Huttenlocher 等式 (4)、(5) | 式 (4)、(5) 在第 853 页左栏；§III 始于第 852 页右栏末、终于第 853 页；第 854 页已是第 IV 节 | 式 (4)、(5) 与所引原句一致；§III 写成「第 852–854 页」范围略宽 |
+| 第 320、322、324、434 行，Kybic 2010 年文引述 | 第 64 页引言；第 65 页式 (5)–(7)；第 71 页 §III-D | 所引原句一致；「1–4 px / 宜按块估计」和「不能当作逐点 \(C_\delta\)」是正文推论，不是原句 |
+
+没有「未核实」的条目：上表各条所引原句、原式和图注均已对照本次打开的 PDF 页面图面。
