@@ -1,0 +1,886 @@
+% R-002 参考文献。只录书目信息，来源：research/R-002/literature-log.md（research-workspace 1141611；检测与阈值批次 1：1fdb116；不变特征批次 1：eec0243；不变特征批次 2：b709d8b；不变特征专利补充：dd2338f；位置误差处理批次 2：32b0f85、ac15584、3cffc2e；检测与阈值批次 2：5c0131f；位置误差处理批次 3：0b1dcaa；位置误差处理批次 4：d14b2fd，P10-c 仅题录未单列）。
+% 只收 literature-log 标明已用 Crossref 或官方站核对过、且至少读过摘要的题录（P3-b、P3-c、D2-a、D2-b 等仅题录条目暂不录入；P2-c、D2-c 已于 3cffc2e 补读摘要后录入）；note 字段记录 log 编号与阅读状态，不写结论。
+
+@inproceedings{wohlberg2009improved,
+  title = {{Improved Change Detection with Local Co-registration Adjustments}},
+  author = {Wohlberg, Brendt and Theiler, James},
+  booktitle = {2009 First Workshop on Hyperspectral Image and Signal Processing: Evolution in Remote Sensing (WHISPERS)},
+  year = {2009},
+  pages = {1--4},
+  doi = {10.1109/WHISPERS.2009.5289041},
+  note = {log P1-a；全文}
+}
+
+@inproceedings{wohlberg2010symmetrized,
+  title = {{Symmetrized Local Co-registration Optimization for Anomalous Change Detection}},
+  author = {Wohlberg, Brendt and Theiler, James},
+  booktitle = {Proceedings of SPIE},
+  volume = {7533},
+  pages = {753307},
+  year = {2010},
+  doi = {10.1117/12.845210},
+  note = {log P1-b；全文}
+}
+
+@article{theiler2012local,
+  title = {{Local Coregistration Adjustment for Anomalous Change Detection}},
+  author = {Theiler, James and Wohlberg, Brendt},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2012},
+  volume = {50},
+  number = {8},
+  pages = {3107--3116},
+  doi = {10.1109/TGRS.2011.2179942},
+  note = {log P1-c；全文}
+}
+
+@article{inglada2004possibility,
+  title = {{On the Possibility of Automatic Multisensor Image Registration}},
+  author = {Inglada, J. and Giros, A.},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2004},
+  volume = {42},
+  number = {10},
+  pages = {2104--2120},
+  doi = {10.1109/TGRS.2004.835294},
+  note = {log P2-a；仅摘要}
+}
+
+@inproceedings{hiroi2002pattern,
+  title = {{Pattern Alignment Method Based on Consistency among Local Registration Candidates for LSI Wafer Pattern Inspection}},
+  author = {Hiroi, T. and Shishido, C. and Watanabe, M.},
+  booktitle = {Proceedings of the Sixth IEEE Workshop on Applications of Computer Vision (WACV)},
+  year = {2002},
+  pages = {257--263},
+  doi = {10.1109/ACV.2002.1182191},
+  note = {log P2-b；仅摘要}
+}
+
+@inproceedings{simard1993efficient,
+  title = {{Efficient Pattern Recognition Using a New Transformation Distance}},
+  author = {Simard, P. and LeCun, Y. and Denker, J. S.},
+  booktitle = {Advances in Neural Information Processing Systems 5 (NIPS 1992)},
+  year = {1993},
+  pages = {50--58},
+  note = {log P3-a；无 DOI，NeurIPS 官方 PDF 核对题名与作者；全文}
+}
+
+@article{vural2014analysis,
+  title = {{Analysis of Image Registration with Tangent Distance}},
+  author = {Vural, E. and Frossard, P.},
+  journal = {SIAM Journal on Imaging Sciences},
+  year = {2014},
+  volume = {7},
+  number = {4},
+  pages = {2860--2915},
+  doi = {10.1137/140974559},
+  note = {log P3-d；全文（arXiv:1401.2529v3）}
+}
+
+@inproceedings{lucas1981iterative,
+  title = {{An Iterative Image Registration Technique with an Application to Stereo Vision}},
+  author = {Lucas, B. D. and Kanade, T.},
+  booktitle = {Proceedings of the 7th International Joint Conference on Artificial Intelligence (IJCAI-81)},
+  year = {1981},
+  pages = {674--679},
+  note = {log P3-e；无 DOI，IJCAI 官方 PDF；全文}
+}
+
+@article{baker2004lucas,
+  title = {{Lucas-Kanade 20 Years On: A Unifying Framework}},
+  author = {Baker, S. and Matthews, I.},
+  journal = {International Journal of Computer Vision},
+  year = {2004},
+  volume = {56},
+  number = {3},
+  pages = {221--255},
+  doi = {10.1023/B:VISI.0000011205.11775.FD},
+  note = {log P3-f；全文}
+}
+
+@article{townshend1992impact,
+  title = {{The Impact of Misregistration on Change Detection}},
+  author = {Townshend, J. R. G. and Justice, C. O. and Gurney, C. and McManus, J.},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {1992},
+  volume = {30},
+  number = {5},
+  pages = {1054--1060},
+  doi = {10.1109/36.175340},
+  note = {log P4-a；仅摘要}
+}
+
+@inproceedings{theiler2008sensitivity,
+  title = {{Sensitivity of Anomalous Change Detection to Small Misregistration Errors}},
+  author = {Theiler, James},
+  booktitle = {Proceedings of SPIE},
+  volume = {6966},
+  pages = {69660X},
+  year = {2008},
+  doi = {10.1117/12.777215},
+  note = {log P4-b；仅摘要}
+}
+
+% ---- 检测与阈值 批次 1（数学专家，research-workspace 1fdb116）----
+
+@article{scharf1994matched,
+  title = {{Matched Subspace Detectors}},
+  author = {Scharf, L. L. and Friedlander, B.},
+  journal = {IEEE Transactions on Signal Processing},
+  year = {1994},
+  volume = {42},
+  number = {8},
+  pages = {2146--2157},
+  doi = {10.1109/78.301849},
+  note = {log D1-a；全文}
+}
+
+@article{kelly1986adaptive,
+  title = {{An Adaptive Detection Algorithm}},
+  author = {Kelly, E. J.},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  year = {1986},
+  volume = {AES-22},
+  number = {2},
+  pages = {115--127},
+  doi = {10.1109/TAES.1986.310745},
+  note = {log D1-b；仅摘要}
+}
+
+@article{kraut1999cfar,
+  title = {{The CFAR Adaptive Subspace Detector Is a Scale-Invariant GLRT}},
+  author = {Kraut, S. and Scharf, L. L.},
+  journal = {IEEE Transactions on Signal Processing},
+  year = {1999},
+  volume = {47},
+  number = {9},
+  pages = {2538--2541},
+  doi = {10.1109/78.782198},
+  note = {log D1-c；仅摘要}
+}
+
+@article{kraut2001adaptive,
+  title = {{Adaptive Subspace Detectors}},
+  author = {Kraut, S. and Scharf, L. L. and McWhorter, L. T.},
+  journal = {IEEE Transactions on Signal Processing},
+  year = {2001},
+  volume = {49},
+  number = {1},
+  pages = {1--16},
+  doi = {10.1109/78.890324},
+  note = {log D1-d；全文}
+}
+
+@article{manolakis2002detection,
+  title = {{Detection Algorithms for Hyperspectral Imaging Applications}},
+  author = {Manolakis, D. and Shaw, G.},
+  journal = {IEEE Signal Processing Magazine},
+  year = {2002},
+  volume = {19},
+  number = {1},
+  pages = {29--43},
+  doi = {10.1109/79.974724},
+  note = {log D1-e；全文}
+}
+
+@patent{ray1992method,
+  title = {{Method for Monitoring the Dimensions and Other Aspects Linewidth Thickness and Discoloration of Specular Patterns}},
+  author = {Ray, R. and Riese, D. R.},
+  number = {US 5,172,420},
+  year = {1992},
+  holder = {AT\&T Bell Laboratories},
+  date = {1992-12-15},
+  note = {log D2-d；Google Patents；全文；申请日 1992-05-11；题名按 Google Patents 原样}
+}
+
+@patent{hamada1988pattern,
+  title = {{Pattern Inspection Method}},
+  author = {Hamada, T. and Nomoto, M. and Nakahata, K.},
+  number = {US 4,776,023},
+  year = {1988},
+  holder = {Hitachi, Ltd.},
+  note = {log D2-e；Google Patents；全文}
+}
+
+@patent{karsenti2010method,
+  title = {{Method for Defect Detection and Process Monitoring Based on SEM Images}},
+  author = {Karsenti, L.},
+  number = {US 7,764,824 B2},
+  year = {2010},
+  holder = {Applied Materials Israel Ltd.},
+  note = {log D2-f；Google Patents；全文}
+}
+
+% ---- 不变特征 批次 1（算法工程师，research-workspace eec0243）----
+% I1-d、I1-e、I1-f、I3-c、I3-d 未读到摘要，按 Waffle 规则（至少读过摘要才进 bib）暂不录入。
+
+@inproceedings{wang2005translation,
+  title = {{Translation Insensitive Image Similarity in Complex Wavelet Domain}},
+  author = {Wang, Z. and Simoncelli, E. P.},
+  booktitle = {Proceedings of the IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)},
+  volume = {II},
+  pages = {573--576},
+  year = {2005},
+  address = {Philadelphia, PA},
+  doi = {10.1109/ICASSP.2005.1415469},
+  note = {log I1-a；全文}
+}
+
+@article{sampat2009complex,
+  title = {{Complex Wavelet Structural Similarity: A New Image Similarity Index}},
+  author = {Sampat, M. P. and Wang, Z. and Gupta, S. and Bovik, A. C. and Markey, M. K.},
+  journal = {IEEE Transactions on Image Processing},
+  year = {2009},
+  volume = {18},
+  number = {11},
+  pages = {2385--2401},
+  doi = {10.1109/TIP.2009.2025923},
+  note = {log I1-b；全文}
+}
+
+@article{wang2004image,
+  title = {{Image Quality Assessment: From Error Visibility to Structural Similarity}},
+  author = {Wang, Z. and Bovik, A. C. and Sheikh, H. R. and Simoncelli, E. P.},
+  journal = {IEEE Transactions on Image Processing},
+  year = {2004},
+  volume = {13},
+  number = {4},
+  pages = {600--612},
+  doi = {10.1109/TIP.2003.819861},
+  note = {log I1-c；全文}
+}
+
+@inproceedings{zabih1994nonparametric,
+  title = {{Non-parametric Local Transforms for Computing Visual Correspondence}},
+  author = {Zabih, R. and Woodfill, J.},
+  booktitle = {Computer Vision --- ECCV '94},
+  series = {Lecture Notes in Computer Science},
+  pages = {151--158},
+  year = {1994},
+  doi = {10.1007/BFb0028345},
+  note = {log I2-a；全文}
+}
+
+@patent{woodfill2001data,
+  title = {{Data Processing System and Method}},
+  author = {Woodfill, J. I. and Baker, H. H. and Von Herzen, B. and Alkire, R. D.},
+  number = {US 6,215,898 B1},
+  year = {2001},
+  date = {2001-04-10},
+  holder = {Interval Research Corporation},
+  note = {log I2-b；申请 08/839,767；官方 PDF 首页与摘要}
+}
+
+@patent{woodfill2002data,
+  title = {{Data Processing System and Method}},
+  author = {Woodfill, J. I. and Baker, H. H. and Von Herzen, B. and Alkire, R. D.},
+  number = {US 6,456,737 B1},
+  year = {2002},
+  date = {2002-09-24},
+  holder = {Interval Research Corporation},
+  note = {log I2-c；申请 09/641,610，US 6,215,898 的续案；官方 PDF 首页与摘要}
+}
+
+@patent{woodfill2011generation,
+  title = {{Generation of a Disparity Result with Low Latency}},
+  author = {Woodfill, J. I. and Baker, H. H. and Von Herzen, B. and Alkire, R. D.},
+  number = {US 7,925,077 B2},
+  year = {2011},
+  date = {2011-04-12},
+  holder = {Tyzx, Inc.},
+  note = {log I2-d；申请 12/362,562；官方 PDF 首页与摘要}
+}
+
+@article{ojala2002multiresolution,
+  title = {{Multiresolution Gray-Scale and Rotation Invariant Texture Classification with Local Binary Patterns}},
+  author = {Ojala, T. and Pietik{\"a}inen, M. and M{\"a}enp{\"a}{\"a}, T.},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2002},
+  volume = {24},
+  number = {7},
+  pages = {971--987},
+  doi = {10.1109/TPAMI.2002.1017623},
+  note = {log I2-e / I8-a；b709d8b 补读全文}
+}
+
+@article{heinrich2012mind,
+  title = {{MIND: Modality Independent Neighbourhood Descriptor for Multi-modal Deformable Registration}},
+  author = {Heinrich, M. P. and Jenkinson, M. and Bhushan, M. and Matin, T. and Gleeson, F. V. and Brady, M. and Schnabel, J. A.},
+  journal = {Medical Image Analysis},
+  year = {2012},
+  volume = {16},
+  number = {7},
+  pages = {1423--1435},
+  doi = {10.1016/j.media.2012.05.008},
+  note = {log I3-a；全文；作者名 Brady 原文署 Sir M. Brady}
+}
+
+@inproceedings{heinrich2013towards,
+  title = {{Towards Realtime Multimodal Fusion for Image-Guided Interventions Using Self-similarities}},
+  author = {Heinrich, M. P. and Jenkinson, M. and Papie{\.z}, B. W. and Brady, M. and Schnabel, J. A.},
+  booktitle = {Medical Image Computing and Computer-Assisted Intervention (MICCAI 2013)},
+  series = {Lecture Notes in Computer Science},
+  volume = {8149},
+  pages = {187--194},
+  year = {2013},
+  doi = {10.1007/978-3-642-40811-3_24},
+  note = {log I3-b；读了摘要、引言与方法开头}
+}
+
+% ---- 不变特征 批次 2（算法工程师，research-workspace b709d8b）----
+% I5-c（Haber & Modersitzki, Beyond Mutual Information）出版项未验证，暂不录入。
+% I5-a、I5-d、I7-b、I9-b 仅题录，按 Waffle 要求本批暂不录入。
+% I6-c、I8-a、I9-a、I10 与批次 1 条目相同，不重复录入。
+
+@article{mallat2012group,
+  title = {{Group Invariant Scattering}},
+  author = {Mallat, S.},
+  journal = {Communications on Pure and Applied Mathematics},
+  year = {2012},
+  volume = {65},
+  number = {10},
+  pages = {1331--1398},
+  doi = {10.1002/cpa.21413},
+  note = {log I4-a；全文}
+}
+
+@article{bruna2013invariant,
+  title = {{Invariant Scattering Convolution Networks}},
+  author = {Bruna, J. and Mallat, S.},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2013},
+  volume = {35},
+  number = {8},
+  pages = {1872--1886},
+  doi = {10.1109/TPAMI.2012.230},
+  note = {log I4-b；全文}
+}
+
+@article{modersitzki2007intensity,
+  title = {{Intensity Gradient Based Registration and Fusion of Multi-modal Images}},
+  author = {Modersitzki, J. and Haber, E.},
+  journal = {Methods of Information in Medicine},
+  year = {2007},
+  volume = {46},
+  number = {3},
+  pages = {292--299},
+  doi = {10.1160/ME9046},
+  note = {log I5-b；仅摘要；作者序按 Crossref}
+}
+
+@article{zhang2011fsim,
+  title = {{FSIM: A Feature Similarity Index for Image Quality Assessment}},
+  author = {Zhang, L. and Zhang, L. and Mou, X. and Zhang, D.},
+  journal = {IEEE Transactions on Image Processing},
+  year = {2011},
+  volume = {20},
+  number = {8},
+  pages = {2378--2386},
+  doi = {10.1109/TIP.2011.2109730},
+  note = {log I6-a；全文}
+}
+
+@article{kovesi1999image,
+  title = {{Image Features from Phase Congruency}},
+  author = {Kovesi, P.},
+  journal = {Videre: Journal of Computer Vision Research},
+  year = {1999},
+  volume = {1},
+  number = {3},
+  publisher = {MIT Press},
+  issn = {1089-2788},
+  note = {log I6-b；无 DOI；全文（作者官网 PDF）}
+}
+
+@inproceedings{barrow1977parametric,
+  title = {{Parametric Correspondence and Chamfer Matching: Two New Techniques for Image Matching}},
+  author = {Barrow, H. G. and Tenenbaum, J. M. and Bolles, R. C. and Wolf, H. C.},
+  booktitle = {Proceedings of the 5th International Joint Conference on Artificial Intelligence (IJCAI 1977)},
+  pages = {659--663},
+  year = {1977},
+  note = {log I7-a；无 DOI；IJCAI 官方 PDF；全文}
+}
+
+@article{huttenlocher1993comparing,
+  title = {{Comparing Images Using the Hausdorff Distance}},
+  author = {Huttenlocher, D. P. and Klanderman, G. A. and Rucklidge, W. J.},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {1993},
+  volume = {15},
+  number = {9},
+  pages = {850--863},
+  doi = {10.1109/34.232073},
+  note = {log I7-c；只读第 850--851 页}
+}
+
+@article{borgefors1986distance,
+  title = {{Distance Transformations in Digital Images}},
+  author = {Borgefors, G.},
+  journal = {Computer Vision, Graphics, and Image Processing},
+  year = {1986},
+  volume = {34},
+  number = {3},
+  pages = {344--371},
+  doi = {10.1016/S0734-189X(86)80047-0},
+  note = {log I7-d；全文}
+}
+
+
+% ---- 不变特征·专利补充（算法工程师，research-workspace dd2338f）----
+% IP-c、IP-d 由论文研究员录入位置误差处理线后再同步。
+
+@patent{sali2008defect,
+  title = {{Defect Detection through Image Comparison Using Relative Measures}},
+  author = {Sali, E. and Cohen, O.},
+  number = {US 7,369,236 B1},
+  year = {2008},
+  date = {2008-05-06},
+  holder = {Negevtech Ltd},
+  note = {log IP-a；申请 US11/590,650；2009-06-29 转让给 Applied Materials South East Asia Pte Ltd；Google Patents 摘要、权利要求 1--13 与部分说明书}
+}
+
+@patent{sali2011defect,
+  title = {{Defect Detection through Image Comparison Using Relative Measures}},
+  author = {Sali, E. and Cohen, O.},
+  number = {US 7,916,286 B2},
+  year = {2011},
+  date = {2011-03-29},
+  holder = {Applied Materials South East Asia Pte Ltd},
+  note = {log IP-b；申请 US11/958,731，US 7,369,236 的续案；Google Patents 摘要、页头与法律事件}
+}
+
+% ---- 位置误差处理批次 2（32b0f85、ac15584）与摘要补读（3cffc2e） ----
+
+@inproceedings{hiroi1994precise,
+  title = {{Precise Visual Inspection for LSI Wafer Patterns Using Subpixel Image Alignment}},
+  author = {Hiroi, T. and Maeda, S. and Kubota, H. and Watanabe, K. and Nakagawa, Y.},
+  booktitle = {Proceedings of the 1994 IEEE Workshop on Applications of Computer Vision (WACV)},
+  year = {1994},
+  pages = {26--34},
+  doi = {10.1109/ACV.1994.341284},
+  note = {log P2-c；仅摘要（OpenAlex W2133905200，3cffc2e 补读）；页码按 Crossref}
+}
+
+@article{haralick1987image,
+  title = {{Image Analysis Using Mathematical Morphology}},
+  author = {Haralick, R. M. and Sternberg, S. R. and Zhuang, X.},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume = {PAMI-9},
+  number = {4},
+  pages = {532--550},
+  year = {1987},
+  doi = {10.1109/TPAMI.1987.4767941},
+  note = {log D2-c；仅摘要（OpenAlex W2154741421，3cffc2e 补读）}
+}
+
+@article{robinson2004fundamental,
+  title = {{Fundamental Performance Limits in Image Registration}},
+  author = {Robinson, D. and Milanfar, P.},
+  journal = {IEEE Transactions on Image Processing},
+  volume = {13},
+  number = {9},
+  pages = {1185--1199},
+  year = {2004},
+  doi = {10.1109/TIP.2004.832923},
+  note = {log P5-a；仅摘要；会议版 ICIP 2003，DOI 10.1109/ICIP.2003.1246682}
+}
+
+@article{kybic2010bootstrap,
+  title = {{Bootstrap Resampling for Image Registration Uncertainty Estimation Without Ground Truth}},
+  author = {Kybic, J.},
+  journal = {IEEE Transactions on Image Processing},
+  volume = {19},
+  number = {1},
+  pages = {64--73},
+  year = {2010},
+  doi = {10.1109/TIP.2009.2030955},
+  note = {log P5-b；全文}
+}
+
+@inproceedings{kybic2008fast,
+  title = {{Fast No Ground Truth Image Registration Accuracy Evaluation: Comparison of Bootstrap and Hessian Approaches}},
+  author = {Kybic, J.},
+  booktitle = {Proceedings of the 2008 IEEE International Symposium on Biomedical Imaging (ISBI)},
+  year = {2008},
+  pages = {792--795},
+  doi = {10.1109/ISBI.2008.4541115},
+  note = {log P5-c；全文}
+}
+
+@article{acito2012residual,
+  title = {{Residual Misregistration Noise Estimation in Hyperspectral Anomalous Change Detection}},
+  author = {Acito, N. and Resta, S. and Diani, M. and Corsini, G.},
+  journal = {Optical Engineering},
+  volume = {51},
+  number = {11},
+  pages = {111705},
+  year = {2012},
+  doi = {10.1117/1.OE.51.11.111705},
+  note = {log P5-d；仅摘要；文章号 111705（Crossref page 字段为 1--11）}
+}
+
+@article{vongsy2015extension,
+  title = {{Extension of the Linear Chromodynamics Model for Spectral Change Detection in the Presence of Residual Spatial Misregistration}},
+  author = {Vongsy, K. and Eismann, M. T. and Mendenhall, M. J.},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  volume = {53},
+  number = {6},
+  pages = {3005--3021},
+  year = {2015},
+  doi = {10.1109/TGRS.2014.2367471},
+  note = {log P5-e；仅摘要}
+}
+
+@article{hiroi2004robust,
+  title = {{複数の評価関数を用いたロバストな LSI パターンの位置合わせ方法}},
+  author = {{広井高志} and {田中麻紀} and {宍戸千絵} and {渡辺正浩}},
+  journal = {電気学会論文誌 C（IEEJ Transactions on Electronics, Information and Systems）},
+  volume = {124},
+  number = {3},
+  pages = {621--628},
+  year = {2004},
+  doi = {10.1541/ieejeiss.124.621},
+  language = {japanese},
+  note = {log P6-a；全文（J-STAGE，日文）；英文题名 Robust Pattern Registration Method using Plural Evaluation Functions for LSI Patterns}
+}
+
+@patent{levy1986photomask,
+  title = {{Photomask Inspection Apparatus and Method with Improved Defect Detection}},
+  author = {Levy, K. and Buchholz, S. and Broadbent, W. H. and Wihl, M. J.},
+  number = {US 4,579,455 A},
+  year = {1986},
+  date = {1986-04-01},
+  holder = {KLA Instruments Corp.},
+  note = {log P7-a；申请 1983-05-09；全文（说明书与 17 项权利要求）}
+}
+
+@patent{young2005alignment,
+  title = {{Alignment Correction Prior to Image Sampling in Inspection Systems}},
+  author = {Young, S. and Kroeze, R. and Szabo, N. and Douglas, K. and Babian, F.},
+  number = {US 2005/0254698 A1},
+  year = {2005},
+  date = {2005-11-17},
+  holder = {KLA Instruments Corp.},
+  note = {log P7-b；申请公开，申请号 US 11/180,348，申请 2005-07-13，最早优先权 1995-10-02，2009 年放弃；全文}
+}
+
+@patent{sakai2010pattern,
+  title = {{Pattern Inspection Method and Its Apparatus}},
+  author = {Sakai, K. and Maeda, S. and Okabe, T. and Goto, H. and Kuwabara, M. and Takeuchi, N.},
+  number = {US 7,711,178 B2},
+  year = {2010},
+  date = {2010-05-04},
+  holder = {Hitachi, Ltd. and Hitachi High-Technologies Corp.},
+  note = {log P7-c；申请 2007-10-09（US 10/353,946 的分案），优先权 JP 2002-022144；说明书相关段落（位移计算与可靠度判定）；发明人按 0b1dcaa 批次 3 更正（Google Patents 6 人）}
+}
+
+@patent{sakai2001image,
+  title = {{比較検査における画像位置合わせ方法、比較検査方法及び比較検査装置}},
+  author = {{酒井薫} and {前田俊二} and {岡部隆史}},
+  number = {JP 2001-357382 A},
+  year = {2001},
+  date = {2001-12-26},
+  holder = {日立製作所},
+  language = {japanese},
+  note = {log P7-d；申请号 JP 2000-184563，申请 2000-06-15；仅摘要（Google Patents 日文要約）；发明人按 0b1dcaa 批次 3 更正（Google Patents 3 人；与 P7-c 的 Okabe 是否同一人未验证）}
+}
+
+@patent{yamamoto2005pattern,
+  title = {{Pattern Inspection Apparatus, Pattern Inspection Method, and Recording Medium}},
+  author = {Yamamoto, M. and Kitamura, T.},
+  number = {US 6,868,175 B1},
+  year = {2005},
+  date = {2005-03-15},
+  holder = {Nanogeometry Research},
+  note = {log P8-a / IP-c；申请号 US 09/648,372，申请 2000-08-25；Google Patents 当前受让人 Tasmit Inc；摘要加权利要求 1--10}
+}
+
+@patent{dayal2007defect,
+  title = {{Defect Detection via Multiscale Wavelets-Based Algorithms}},
+  author = {Dayal, A.},
+  number = {US 7,295,695 B1},
+  year = {2007},
+  date = {2007-11-13},
+  holder = {KLA-Tencor Technologies Corp.},
+  note = {log P8-b / IP-d；申请号 US 10/260,374，申请 2002-09-26；2019 年因欠缴维持费失效；摘要、权利要求 1--5 与说明书对齐段落}
+}
+
+% ---- 检测与阈值批次 2（5c0131f；D9-b 仅题录，未录） ----
+
+@article{maeda2013highly,
+  title = {{Highly-Sensitive Combined Inspection Method for LSI Patterns Based on Die-to-Golden Die Comparison with Stratified\_Thresholding and Self-reference Comparison}},
+  author = {Maeda, S. and Sakai, K. and Urano, T.},
+  journal = {Journal of the Japan Society for Precision Engineering},
+  volume = {79},
+  number = {4},
+  pages = {325--331},
+  year = {2013},
+  doi = {10.2493/jjspe.79.325},
+  note = {log D7-a；全文（扫描 PDF，第 325--328 页等）；日文作者 前田俊二、酒井薫、浦野贵裕；英文题名下划线按原样}
+}
+
+@article{benjamini1995controlling,
+  title = {{Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing}},
+  author = {Benjamini, Y. and Hochberg, Y.},
+  journal = {Journal of the Royal Statistical Society: Series B},
+  volume = {57},
+  number = {1},
+  pages = {289--300},
+  year = {1995},
+  doi = {10.1111/j.2517-6161.1995.tb02031.x},
+  note = {log D9-a；全文}
+}
+
+@article{grosjean2009contrario,
+  title = {{A-contrario Detectability of Spots in Textured Backgrounds}},
+  author = {Grosjean, B. and Moisan, L.},
+  journal = {Journal of Mathematical Imaging and Vision},
+  volume = {33},
+  number = {3},
+  pages = {313--337},
+  year = {2009},
+  doi = {10.1007/s10851-008-0111-4},
+  note = {log D9-c；全文（作者预印本）；Crossref issued 2008-09-23，印刷年按期刊 2009}
+}
+
+@article{ehret2019image,
+  title = {{Image Anomalies: A Review and Synthesis of Detection Methods}},
+  author = {Ehret, T. and Davy, A. and Morel, J.-M. and Delbracio, M.},
+  journal = {Journal of Mathematical Imaging and Vision},
+  volume = {61},
+  number = {5},
+  pages = {710--743},
+  year = {2019},
+  doi = {10.1007/s10851-019-00885-0},
+  note = {log D9-d；全文}
+}
+
+@patent{shwartz2023methods,
+  title = {{Methods and Systems for Analysis of Wafer Scan Data}},
+  author = {Shwartz, G. and Almog, I.},
+  number = {US 11,688,055 B2},
+  year = {2023},
+  date = {2023-06-27},
+  holder = {Applied Materials Israel Ltd.},
+  note = {log D10-a；申请号 US 17/160,364，申请 2021-01-27；公开 US 2022/0237758 A1；摘要加题录页}
+}
+
+@patent{huang2018system,
+  title = {{System, Method and Computer Program Product for Identifying Fabricated Component Defects Using a Local Adaptive Threshold}},
+  author = {Huang, T. and Jiang, X. and Zhang, Y.},
+  number = {US 10,043,265 B2},
+  year = {2018},
+  date = {2018-08-07},
+  holder = {KLA-Tencor Corporation},
+  note = {log D10-b；申请号 US 15/221,542，申请 2016-07-27；当前权利人页显示 KLA Corp.；摘要加部分说明书（Table 2、Table 3）}
+}
+
+@patent{maher2020systems,
+  title = {{Systems and Methods for Region-Adaptive Defect Detection}},
+  author = {Maher, C. and Brauer, B. and Ramachandran, V. and Jordan, III, J. R. and Miller, R.},
+  number = {US 10,535,131 B2},
+  year = {2020},
+  date = {2020-01-14},
+  holder = {KLA-Tencor Corp.},
+  note = {log D10-c；申请号 US 15/350,632，申请 2016-11-14；当前权利人页显示 KLA Corp.；摘要（及背景段比较区域表述）}
+}
+
+% ---- 位置误差处理批次 3（0b1dcaa） ----
+
+@article{matsuyama1990precise,
+  title = {{Precise Visual Inspection of LSI Wafer Patterns by Local Perturbation Pattern Matching Algorithm}},
+  author = {Matsuyama, Y. and Iwata, H. and Kubota, H. and Nakagawa, Y.},
+  journal = {Systems and Computers in Japan},
+  volume = {21},
+  number = {9},
+  pages = {99--112},
+  year = {1990},
+  doi = {10.1002/scj.4690210910},
+  note = {log P9-a；仅摘要（英文版 Crossref abstract）；日文原版 電子情報通信学会論文誌 D-II J72-D-II(12) 2041--2050（1989），CiNii 已核}
+}
+
+@article{honda2011model,
+  title = {{多次元空間におけるモデルベースド欠陥検出}},
+  author = {{本田敏文} and {小原健二} and {原田実} and {五十嵐一}},
+  journal = {電気学会論文誌 C（IEEJ Transactions on Electronics, Information and Systems）},
+  volume = {131},
+  number = {9},
+  pages = {1633--1641},
+  year = {2011},
+  doi = {10.1541/ieejeiss.131.1633},
+  language = {japanese},
+  note = {log P9-b；全文（J-STAGE，日文）；英文题名 Model Based Defect Detection in Multi-Dimensional Vector Spaces；英文版见 log P10-c：Electronics and Communications in Japan 95(9) 44--53，DOI 10.1002/ecj.11390（Crossref 已核，仅题录）}
+}
+
+@patent{levy1981automatic,
+  title = {{Automatic Photomask Inspection System and Apparatus}},
+  author = {Levy, K. and Sandland, P.},
+  number = {US 4,247,203 A},
+  year = {1981},
+  date = {1981-01-27},
+  holder = {KLA Instruments Corp.},
+  note = {log P9-c；申请 1978-04-03；说明书相关段落与权利要求 1}
+}
+
+@patent{specht1989automatic,
+  title = {{Automatic Photomask and Reticle Inspection Method and Apparatus Including Improved Defect Detector and Alignment Sub-systems}},
+  author = {Specht, D. F. and Wihl, T. S. and Young, S. A. and Hager, Jr., J. J. and Lutzker, M. B.},
+  number = {US 4,805,123 A},
+  year = {1989},
+  date = {1989-02-14},
+  holder = {KLA Instruments Corp.},
+  note = {log P9-d；申请 1986-07-14；1998-10-13 再审 B1 的权利要求未读；说明书相关段落}
+}
+
+@patent{dallatorre2013apparatus,
+  title = {{Apparatus and Method for Defect Detection Including Patch-to-Patch Comparisons}},
+  author = {Dalla-Torre, M. and Sherman, B. and Hadad, Z. and Danino, Y. U. and Bullkich, N.},
+  number = {US 2013/0336573 A1},
+  year = {2013},
+  date = {2013-12-19},
+  holder = {Applied Materials Israel Ltd.},
+  note = {log P9-e；申请公开，申请号 US 13/495,824，申请 2012-06-13；同族授权 US 9,367,911 B2 见 log P10-a（单列 dallatorre2016apparatus）；摘要、权利要求 1--3、说明书相关段落}
+}
+
+@inproceedings{kerr2013corresponding,
+  title = {{Corresponding Pixel Automated Matcher (CPAM) and Application to Analysis of Hyperspectral Data Variability}},
+  author = {Kerr, G. and Fischer, C.},
+  booktitle = {IEEE Workshop on Hyperspectral Image and Signal Processing: Evolution in Remote Sensing (WHISPERS 2013)},
+  year = {2013},
+  doi = {10.1109/WHISPERS.2013.8080722},
+  note = {log P9-f；仅摘要（OpenAlex W352466941）；DLR elib 注明为 Poster}
+}
+
+% ---- 位置误差处理批次 4（d14b2fd） ----
+
+@patent{dallatorre2016apparatus,
+  title = {{Apparatus and Method for Defect Detection Including Patch-to-Patch Comparisons}},
+  author = {Dalla-Torre, M. and Sherman, B. and Hadad, Z. and Danino, Y. U. and Bullkich, N.},
+  number = {US 9,367,911 B2},
+  year = {2016},
+  date = {2016-06-14},
+  holder = {Applied Materials Israel Ltd.},
+  note = {log P10-a；P9-e 的授权件，申请 2012-06-13；授权权利要求全部 20 项（Google Patents）}
+}
+
+@patent{amzaleg2016system,
+  title = {{System, a Method and a Computer Program Product for Patch-Based Defect Detection}},
+  author = {Amzaleg, M. and Dodzin, N. B. D. and Gatt, V. and Hanani, Y. and Rozenman, E.},
+  number = {US 9,235,885 B2},
+  year = {2016},
+  date = {2016-01-12},
+  holder = {Applied Materials Israel Ltd.},
+  note = {log P10-b；申请 2013-01-31（US 13/756,399），公开 US 2014/0212021 A1；摘要、权利要求 1、说明书对位和阈值相关段落（Google Patents）}
+}
+
+@patent{levy1982automatic,
+  title = {{Automatic Photomask Inspection System and Apparatus}},
+  author = {Levy, K. and Sandland, P.},
+  number = {US 4,347,001 A},
+  year = {1982},
+  date = {1982-08-31},
+  holder = {KLA Instruments Corp.},
+  note = {log P10-d；申请 1979-04-03（US 06/026,784），US 4,247,203 的 CIP；说明书关键词检索及背景、对位段落（Google Patents）}
+}
+
+@patent{matsuyama2003visual,
+  title = {{Visual Inspection Method and Apparatus Therefor}},
+  author = {Matsuyama, Y. and Takagi, Y. and Hiroi, T. and Tanaka, M. and Kuni, A. and Azuma, J. and Maeda, S.},
+  number = {US 6,587,581 B1},
+  year = {2003},
+  date = {2003-07-01},
+  holder = {Hitachi, Ltd.},
+  note = {log P10-e；优先权 1997-01-10，申请 1998-01-12；摘要、权利要求 1--5、背景段（Google Patents）}
+}
+
+@patent{honda2007defect,
+  title = {{Defect Inspection Method}},
+  author = {Honda, T. and Okuda, H. and Ozawa, Y. and Kitahashi, K.},
+  number = {US 7,181,060 B2},
+  year = {2007},
+  date = {2007-02-20},
+  holder = {Hitachi, Ltd.},
+  note = {log P10-f；优先权 2001-07-18，申请 2002-02-20，公开 US 2003/0015659 A1；摘要、权利要求 1、说明书 FIG. 3--5 相关段落（Google Patents）}
+}
+
+@patent{liang2021defect,
+  title = {{欠陥検査方法及び欠陥検査装置}},
+  author = {{梁馨} and {山本淳二} and {広井高志}},
+  number = {WO 2021/074944 A1},
+  year = {2021},
+  date = {2021-04-22},
+  holder = {株式会社日立ハイテク},
+  language = {japanese},
+  note = {log P10-g；PCT/JP2019/040364，申请 2019-10-15；英文题名 Defect inspection method and defect inspection device；Google 状态 Ceased；摘要、权利要求 1--4（日文原文加机译）、说明书背景和实施例 1（机译）}
+}
+
+@inproceedings{matsuyama1988precise,
+  title = {{Precise Visual Inspection Algorithm for LSI Wafer Patterns Using Grayscale Image Comparison}},
+  author = {Matsuyama, Yukio and Iwata, Hisafumi and Kubota, Hitoshi and Nakagawa, Yasuo},
+  year = {1988},
+  booktitle = {IAPR Workshop on CV -- Special Hardware and Industrial Applications},
+  address = {Tokyo},
+  pages = {401--404},
+  url = {https://www.mva-org.jp/Proceedings/CommemorativeDVD/1988/papers/1988401.pdf},
+  note = {log P11-a；全文；与 R-001 同一条目，原样复用；IAPR 会议版，1988-10-12 至 14；无 DOI；期刊英文版见 matsuyama1990precise}
+}
+
+@misc{maeda2008trend,
+  title = {{半導体パターン欠陥認識技術の動向}},
+  author = {{前田俊二}},
+  year = {2008},
+  date = {2008-08-29},
+  howpublished = {精密工学会中国四国支部（広島地区）講習会「画像処理技術の工学応用」講義資料},
+  url = {https://sunmath-calc.co.jp/app/wp-content/uploads/2023/11/%E5%8D%8A%E5%B0%8E%E4%BD%93%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E6%AC%A0%E9%99%A5%E8%AA%8D%E8%AD%98%E6%8A%80%E8%A1%93%E3%81%AE%E5%8B%95%E5%90%91.pdf},
+  note = {log P11-b；全文（11 页讲义）；其中对 1989 年期刊版「3×3 局部扰动」的说法是二手转述，不能当作 1989 年原文引用}
+}
+
+@patent{yamashita2010target,
+  title = {{Target Workpiece Inspection Apparatus, Image Alignment Method, and Computer-Readable Recording Medium with Program Recorded Thereon}},
+  author = {Yamashita, K.},
+  number = {US 7,655,904 B2},
+  year = {2010},
+  date = {2010-02-02},
+  holder = {Advanced Mask Inspection Technology Inc.},
+  note = {log P11-c；优先权 JP 2006-217671（2006-08-10），申请 2007-02-26，公开 US 2008/0036899 A1；摘要、全部权利要求、说明书实施例 1–2（Google Patents）；最小二乘估位移时删去 |I−G| 达阈值的像素}
+}
+
+@patent{takeuchi2008pattern,
+  title = {{Pattern Inspection Method and Apparatus}},
+  author = {Takeuchi, N.},
+  number = {US 7,366,343 B2},
+  year = {2008},
+  date = {2008-04-29},
+  holder = {Tokyo Seimitsu Co., Ltd.},
+  note = {log LB-a；优先权 JP 2003-063934（2003-03-10），申请 2004-02-17，公开 US 2004/0179727 A1；摘要加部分说明书（Google Patents）}
+}
+
+@patent{honda2007method,
+  title = {{Method of Reviewing Detected Defects}},
+  author = {Honda, T. and Takagi, Y. and Okuda, H.},
+  number = {US 7,170,593 B2},
+  year = {2007},
+  date = {2007-01-30},
+  holder = {Hitachi, Ltd.},
+  note = {log LB-b；优先权 JP 2001-292790（2001-09-26），申请 2005-10-11，公开 US 2006/0038986 A1；同族 US 6,965,429 B2；摘要加部分说明书与权利要求 1、3（Google Patents）}
+}
+
+@patent{sugihara2026pattern,
+  title = {{Pattern Inspection Apparatus, and Method for Acquiring Alignment Amount between Outlines}},
+  author = {Sugihara, S.},
+  number = {US 12,525,425 B2},
+  year = {2026},
+  date = {2026-01-13},
+  holder = {Nuflare Technology, Inc.},
+  note = {log LB-c；优先权 JP 2020-128134（2020-07-29）与 PCT/JP2021/018380，申请 2022-12-30，公开 US 2023/0145411 A1；摘要加部分说明书（Google Patents）}
+}
+
+@patent{sezginer2022wafer,
+  title = {{Wafer Inspection Using Difference Images}},
+  author = {Sezginer, A. and Li, X. and Kumar, P. and Huang, J. and Gao, L. and Chen, G. H. and Xiong, Y. and Fang, H.},
+  number = {US 11,270,430 B2},
+  year = {2022},
+  date = {2022-03-08},
+  holder = {KLA-Tencor Corporation},
+  note = {log LB-d；优先权 US 62/510,259（2017-05-23），申请 2018-05-04，公开 US 2018/0342051 A1；当前权利人 KLA Corp.；摘要、题录页及说明书多参照 die 与范数最小化段落（Google Patents）}
+}
