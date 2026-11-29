@@ -11,7 +11,7 @@ abstract: |
 ::: {.callout-warning}
 ## 草稿说明
 
-本文仍是骨架稿。目前根据机制对照表 v1.7（含 v1.7.1 对 D4 行阅读状态的同步）起草了五处：LCRA / SLCRA / QFLCRA（@sec-lcra）、同位移比较（@sec-coshift）、配准不确定性传播（@sec-vshift）、检测统计量与阈值（@sec-detect，覆盖对照表中检测与阈值各行里结论为适用或有条件的方法），以及检测与阈值中不适用的做法（@sec-detect-exc）。后两处中，匹配子空间检测器的公式、BH 程序的不等式和 Grosjean 与 Moisan 式 (14) 中各符号的含义，原文逐符号核对尚未完成，暂用文字描述；方案总表和其他方法尚未填写，也尚未进入正式撰写与审稿流程；本稿推送到过程分支只供机制逐句核对，不是正式稿。LCRA / LPPM 与同位移比较两节已按机制核对意见 v1 修改。文中「1–4 px」「约 20 DN」「1–3 px（极端 4 px）残余错位」是本课题业务约束下的示例取值，不是所引文献给出的数字；「被吞」是定性机制判断，未在本任务的图像上验证。合成数值示例只用于把公式算清楚，不是实验结果。
+本文仍是骨架稿。目前根据机制对照表 v1.7（含 v1.7.1 对 D4 行阅读状态的同步）起草了五处：LCRA / SLCRA / QFLCRA（@sec-lcra）、同位移比较（@sec-coshift）、配准不确定性传播（@sec-vshift）、检测统计量与阈值（@sec-detect，覆盖对照表中检测与阈值各行里结论为适用或有条件的方法），以及检测与阈值中不适用的做法（@sec-detect-exc）。后两处中，匹配子空间检测器的公式、BH 程序的完整规则和 Grosjean 与 Moisan 式 (14) 的符号，已按文献记录 `4a42f0a` 中的原文逐符号核对转写；方案总表和其他方法尚未填写，也尚未进入正式撰写与审稿流程；本稿推送到过程分支只供机制逐句核对，不是正式稿。LCRA / LPPM 与同位移比较两节已按机制核对意见 v1 修改。文中「1–4 px」「约 20 DN」「1–3 px（极端 4 px）残余错位」是本课题业务约束下的示例取值，不是所引文献给出的数字；「被吞」是定性机制判断，未在本任务的图像上验证。合成数值示例只用于把公式算清楚，不是实验结果。
 :::
 
 ## 输入条件与问题 {#sec-problem}
@@ -200,7 +200,24 @@ $$
 
 ##### 非自适应匹配子空间检测器 {#sec-detect-msd}
 
-Scharf 与 Friedlander 的匹配子空间检测器（matched subspace detector，MSD）在已知信号子空间 $\langle H\rangle$、干扰子空间 $\langle S\rangle$ 和宽带噪声下做广义似然比检验（GLRT）：先把干扰子空间投影掉，再看剩余空间里落在信号子空间上的能量；噪声方差未知时，改用这部分能量与剩余能量之比，即 CFAR MSD [@scharf1994matched]。原文称它在相应变换群下是一致最大功效不变检验（UMP-invariant），这里的「不变」指该变换群，不是空间平移不变。文献记录没有逐符号核对原文的编号公式，本稿不转写。
+Scharf 与 Friedlander 的匹配子空间检测器（matched subspace detector，MSD）在已知信号子空间 $\langle H\rangle$、干扰子空间 $\langle S\rangle$ 和宽带噪声下做广义似然比检验（GLRT）：先把干扰子空间投影掉，再看剩余空间里落在信号子空间上的能量；噪声方差未知时，改用这部分能量与剩余能量之比，即 CFAR MSD [@scharf1994matched]。原文称它在相应变换群下是一致最大功效不变检验（UMP-invariant），这里的「不变」指该变换群，不是空间平移不变。
+
+原文式 (2.4)（第 2147 页）把检测问题写成
+
+$$
+H_0:\ \mathbf{y}\sim\mathcal{N}[\mathbf{S}\phi,\ \sigma^2 I]\qquad\text{vs}\qquad
+H_1:\ \mathbf{y}\sim\mathcal{N}[\mu\mathbf{H}\theta+\mathbf{S}\phi,\ \sigma^2 I],
+$$ {#eq-msd-hyp}
+
+其中 $\mathbf{y}\in\mathbb{R}^N$ 是观测向量；$\mathbf{H}$、$\mathbf{S}$ 是已知的满秩矩阵，列分别张成信号子空间 $\langle H\rangle$ 和干扰子空间 $\langle S\rangle$，两者线性无关但不必正交；$\theta$、$\phi$ 是信号与干扰在相应基下的坐标；噪声协方差为 $\sigma^2 I$。这里的 $\mathbf{S}$ 是干扰子空间的基矩阵，不是 Sigma 图。记 $P_S$ 为到 $\langle S\rangle$ 的正交投影、$P_S^{\perp}=I-P_S$，$P_{HS}$ 为到 $\langle H\rangle+\langle S\rangle$ 的正交投影、$P_{HS}^{\perp}=I-P_{HS}$（原文式 (3.1)、(3.4)–(3.6)，第 2148 页）。两种假设下噪声的极大似然估计为 $\hat{\mathbf{n}}_1=P_{HS}^{\perp}\mathbf{y}$、$\hat{\mathbf{n}}_0=P_S^{\perp}\mathbf{y}$（§VII，第 2153 页式 (7.1)–(7.3)）。$\sigma^2$ 已知时，对数广义似然比为 $L_1=\bigl(\lVert\hat{\mathbf{n}}_0\rVert^2-\lVert\hat{\mathbf{n}}_1\rVert^2\bigr)/\sigma^2$（式 (4.3)，第 2149 页）；$\sigma^2$ 未知时，改用式 (4.4)，其子空间形式即 CFAR 形式（§VIII，第 2154 页式 (8.2)）：
+
+$$
+L_2(\mathbf{y})=\frac{\lVert\hat{\mathbf{n}}_0\rVert^2}{\lVert\hat{\mathbf{n}}_1\rVert^2}
+=\frac{\mathbf{y}^{\mathsf T}P_S^{\perp}\mathbf{y}}{\mathbf{y}^{\mathsf T}P_{HS}^{\perp}\mathbf{y}},\qquad
+L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\bigr)\mathbf{y}}{\mathbf{y}^{\mathsf T}P_{HS}^{\perp}\mathbf{y}}.
+$$ {#eq-msd-cfar}
+
+右式是原文式 (8.3) 的第一种写法：分子是消掉 $\langle S\rangle$ 之后落在信号方向上的能量，分母是剩余能量。$L_2$ 对 $\mathbf{y}$ 的正尺度变换不变。
 
 亮度方面，CFAR MSD 对整体尺度不变，因此对全局增益不变；偏置只有把常数向量放进干扰子空间时才被吸收。平移方面，MSD 本身不是平移不变的，只有把平移或其线性近似写进 $\langle S\rangle$ 时，才对落在 $\langle S\rangle$ 里的那部分位移不变（见 @sec-detect-tangent）。只用 $I$、$G$、$S$ 可以成立：把局部窗里的 $I-G$ 当作观测，$S$ 当作已知的（通常是对角的）噪声标准差，子空间由 $G$ 构造，不需要多张 Die 图或训练样本。单独使用时它对 1–3 px（极端 4 px）残余错位没有吸收机制，锐利边缘上会直接留下错位残差。
 
@@ -292,27 +309,53 @@ $$ {#eq-sigma-tot}
 
 ##### 多重检验：BH 程序 {#sec-detect-bh}
 
-Benjamini 与 Hochberg 提出控制错误发现率（false discovery rate，FDR，即错误拒绝在全部拒绝中的期望比例），而不是族错误率 [@benjamini1995controlling]。程序是把 $m$ 个 $p$ 值升序排成 $P_{(1)}\le\cdots\le P_{(m)}$，取满足原文式 (1) 的最大 $k$，拒绝前 $k$ 个假设；Theorem 1 证明，在检验统计量相互独立、假原假设任意配置时，该程序把 FDR 控制在名义水平 $q^*$。文献记录中式 (1) 的文本抽取不完整，本稿不转写该不等式，以原文页面为准。
+Benjamini 与 Hochberg 提出控制错误发现率（false discovery rate，FDR，即错误拒绝在全部拒绝中的期望比例），而不是族错误率 [@benjamini1995controlling]。把 $m$ 个原假设 $H_1,\dots,H_m$ 的 $p$ 值升序排成 $P_{(1)}\le\cdots\le P_{(m)}$，$H_{(i)}$ 为与 $P_{(i)}$ 对应的原假设。原文第 293 页式 (1) 的规则是
+
+$$
+k=\max\Bigl\{i:\ P_{(i)}\le \frac{i}{m}\,q^{*}\Bigr\},\qquad \text{拒绝 } H_{(1)},\dots,H_{(k)},
+$$ {#eq-bh}
+
+若这样的 $i$ 不存在，则不拒绝任何假设；Benjamini 与 Yekutieli 2001 年文第 1167 页式 (1) 是同一规则，水平记作 $q$ [@benjamini2001control]。阈值 $iq^{*}/m$ 随 $i$ 增大，所以要取满足不等式的最大 $i$：做法是从最大的 $p$ 值往下看，找到第一个满足不等式的 $i$ 就停，并拒绝它以及所有更小 $p$ 值对应的假设，而不是从最小的 $p$ 值起逐个比较、第一次不满足就停^[两篇原文对这一规则的叫法不同：Benjamini 与 Hochberg 1995 年文第 294 页称之为 step-down procedure，Benjamini 与 Yekutieli 2001 年文第 1171 页称之为 step-up procedure，指的是同一规则。]。Theorem 1 证明，在检验统计量相互独立、假原假设任意配置时，该程序把 FDR 控制在名义水平 $q^*$。
+
+下面用一组示例值说明两种读法的差别。$m=5$、$q^{*}=0.05$ 以及 5 个 $p$ 值都是人为设定的示例值，不是数据。
+
+| $i$ | $P_{(i)}$ | $iq^{*}/m$ | $P_{(i)}\le iq^{*}/m$ |
+|--:|--:|--:|:--:|
+| 1 | 0.004 | 0.01 | 是 |
+| 2 | 0.025 | 0.02 | 否 |
+| 3 | 0.028 | 0.03 | 是 |
+| 4 | 0.036 | 0.04 | 是 |
+| 5 | 0.300 | 0.05 | 否 |
+
+: BH 规则的手算示例（示例值；$m=5$，$q^{*}=0.05$，阈值为 $i\times 0.01$） {#tbl-bh-demo}
+
+从 $i=5$ 往下看：$0.300>0.05$ 不满足，$i=4$ 处 $0.036\le 0.04$ 满足，于是 $k=4$，拒绝前 4 个假设，包括 $i=2$ 这个本身不满足不等式的假设。若错误地从 $i=1$ 起逐个比较、第一次不满足就停，会在 $i=2$（$0.025>0.02$）停下，只拒绝 1 个。
 
 BH 是阈值校正，本身不提供平移不变或亮度不变，也不吸收错位，只用由 $I$、$G$、$S$ 算出的 $p$ 值即可。问题在独立假设：同一边缘上的像素，以及由 $\nabla G$ 造成的错位残差，在空间上是相关的，直接把 BH 用到这些 $p$ 值上是否仍控制 FDR，取决于依赖的形式，见下段。结论为有条件。证据等级：独立假设下的定理为 A；PRDS 下的推广为 A（D9-e）；像素检验是否满足 PRDS 为 C。
 
-Benjamini 与 Yekutieli 2001 年文处理了依赖检验 [@benjamini2001control]。其 Theorem 1.2 表明：若检验统计量在对应真原假设的那一子集上满足正回归依赖（positive regression dependency on each one from a subset，PRDS），BH 原程序仍把 FDR 控制在不超过 $(m_0/m)q$，其中 $m_0$ 为真原假设个数；原文写明这一条件覆盖检验统计量服从多元正态、且各相关系数为正（原文 positive correlation matrix）的情形，也覆盖多元 t 等情形。Theorem 1.3 表明，对一般依赖，要把原程序中的 $q$ 换成更小的校正值才能保证控制，原文称这一修正偏保守。晶圆差值图上的像素检验是否满足 PRDS，未验证；不能把「像素在空间上相关」写成「因此满足 PRDS」。若不核 PRDS，有证明的选择只剩 Theorem 1.3 的保守程序。该文只约束阈值校正，不提供平移不变或亮度不变，也不消除错位。结论为有条件。证据等级：Theorem 1.2、1.3 为 A；像素检验是否满足 PRDS 为 C。
+Benjamini 与 Yekutieli 2001 年文处理了依赖检验 [@benjamini2001control]。其 Theorem 1.2 表明：若检验统计量在对应真原假设的那一子集上满足正回归依赖（positive regression dependency on each one from a subset，PRDS），BH 原程序仍把 FDR 控制在不超过 $(m_0/m)q$，其中 $m_0$ 为真原假设个数；定理本身只要求 PRDS，不限定单侧或双侧检验。原文 §3.1 Case 1 给出多元正态的一个充分条件，即右侧单侧检验，且每个真原假设与其余各统计量的相关系数非负；双侧检验需要更强的假设（Case 3）（第 1172–1174 页）。多元 t 统计量的情形原文在 Corollary 3.3、Case 3、Case 4 和 Remark 4.2 中另行讨论，这里不展开。Theorem 1.3 表明，对一般依赖，要把原程序中的 $q$ 换成更小的校正值才能保证控制，原文称这一修正偏保守。晶圆差值图上的像素检验是否满足这一条件、该按单侧还是双侧处理，未验证；不能把「像素在空间上相关」写成「因此满足 PRDS」。若不核 PRDS，有证明的选择只剩 Theorem 1.3 的保守程序。该文只约束阈值校正，不提供平移不变或亮度不变，也不消除错位。结论为有条件。证据等级：Theorem 1.2、1.3 为 A；像素检验是否满足 PRDS 为 C。
 
 ##### a contrario 检测与 NFA {#sec-detect-nfa}
 
-Grosjean 与 Moisan 用期望虚警个数（number of false alarms，NFA）而不是单次 $p$ 值定阈值 [@grosjean2009contrario]。原文 Definition 4（式 (5)）：$F(i,x)$ 称为随机变量族 $(X_i)$ 的 NFA，若对任意 $\varepsilon>0$，
+Grosjean 与 Moisan 用期望虚警个数（number of false alarms，NFA）而不是单次 $p$ 值定阈值 [@grosjean2009contrario]。原文 Definition 4（预印本第 8 页式 (5)）：$F(i,x)$ 称为随机变量族 $(X_i)$ 的 NFA，若对任意 $\varepsilon>0$，
 
 $$
 \mathbb{E}\bigl[\#\{i:\ F(i,X_i)\le\varepsilon\}\bigr]\le\varepsilon .
 $$ {#eq-nfa-def}
 
-对相对局部上下文的对比（原文 Model 2），Proposition 4 的式 (14) 为
+对相对局部上下文的对比（原文 Model 2），预印本第 13 页 Proposition 4 的式 (14) 为
 
 $$
 \mathrm{NFA}_2(\sigma,m_1,m_2)=\lvert T\rvert\cdot\Phi^{c}\!\left(\frac{m_1-m_2}{\sigma\,\lVert\varphi_1-\varphi_2\rVert}\right),\qquad \varphi_i=s_i*k,
 $$ {#eq-nfa2}
 
-其中 $\lvert T\rvert$ 是被测位置的个数，所以 NFA 已经包含多重检验；$\sigma$ 是背景模型的尺度，$\varphi_1$ 与 $\varphi_2$ 在 $L^2$ 意义下不同。其余符号（$m_1$、$m_2$、$s_i$、$k$、$\Phi^{c}$）的完整定义以原文为准，文献记录只核对到上式。
+其中 $\lvert T\rvert$ 是被测位置的个数，所以 NFA 已经包含多重检验；$\sigma$ 是背景模型的尺度，$\varphi_1$ 与 $\varphi_2$ 在 $L^2$ 意义下不同。$m_i=u*s_i$ 是同一位置上的两个线性测量，$u$ 为图像，$s_i$ 为测量核；$m_1$ 是主测量（典型取法是以该点为中心的圆盘平均灰度），$m_2$ 是上下文测量，$m_1-m_2$ 即相对局部上下文的对比。$k$ 是原文素朴模型 $U=\mu+\sigma N_k$ 中生成有色噪声 $N_k$ 的噪声核，$\varphi_i=s_i*k$ 为测量核与噪声核的卷积。$\Phi^{c}$ 是标准正态分布的上侧尾（预印本第 12 页式 (12)）：
+
+$$
+\Phi^{c}(x)=\frac{1}{\sqrt{2\pi}}\int_{x}^{+\infty}e^{-t^{2}/2}\,\mathrm{d}t .
+$$ {#eq-phic}
+
+以上页码按作者预印本的页脚；该文正式发表于 *J. Math. Imaging Vision* 33(3)，期刊版中的对应页码未验证。@eq-nfa2 与下文 Desolneux 等的 @eq-nf 不是同一式：前者是高斯尾，后者是二项尾。
 
 用 $S$ 或 $\sqrt{S^2+V_{\mathrm{shift}}}$ 填这个 $\sigma$ 属于适配，原文没有讨论配准残差。若 $C_\delta$ 只含方差、不含偏差，$\sigma$ 系统偏低，残差显得更显著，NFA 被算得过小，更容易判为显著，即虚警倾向增加；这与 @sec-detect-sigma 中「不补偏差则阈值偏低」同方向，是机制推理，未验证；文献记录另行检索后，仍未找到把这一点写成实验或定理的文献。原文摘要称，对低频纹理，在对比度给定时最显著的斑点反而是最小的那些；原文实验对象是乳腺 X 线影像和织物污渍，不是晶圆，迁到晶圆锐利边缘上未验证，不能据此写成「1–4 px 缺陷一定更容易被检出」。小而弱的约 20 DN 缺陷是否显著，取决于 $\sigma$ 和 $\lvert T\rvert$，原文没有可搬用的晶圆数字。结论为有条件。证据等级：定义与式 (14) 为 A；$\sigma$ 偏低的方向为 B。
 
