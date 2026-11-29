@@ -1,0 +1,17 @@
+== (a) Maeda 组合方式：自参考排除区 excl 对 3x3/4x4 缺陷的影响（平坦区, sigma=2, delta=0, pool3, 30 次）==
+size=1 excl=2: 净检出 0.90, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=1 excl=4: 净检出 0.87, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=1 excl=6: 净检出 0.83, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=2 excl=2: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=2 excl=4: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=2 excl=6: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=3 excl=2: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=3 excl=4: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=3 excl=6: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=4 excl=2: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.04
+size=4 excl=4: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+size=4 excl=6: 净检出 1.00, 缺陷像素中 DIFF2<3DN 的比例 0.00
+== (b) 边界带 vs 内部 的误报密度（每像素），无缺陷，sigma=2, delta=2, pool3, 30 次 ==
+R3 NFA 3x3 ±4: 边界带(宽8px) 0.0544 /px, 内部 0.0256 /px
+R4 Bonferroni: 边界带(宽8px) 0.1320 /px, 内部 0.2125 /px
+R2 QFSLCRA r=1: 边界带(宽8px) 0.0198 /px, 内部 0.0327 /px
