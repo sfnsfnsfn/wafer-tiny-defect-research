@@ -46,7 +46,7 @@
 |---|---|---|
 | P2-a | Inglada, J., Giros, A. (2004). On the possibility of automatic multisensor image registration. *IEEE TGRS* 42(10), 2104–2120. DOI 10.1109/TGRS.2004.835294（Crossref 已核） | 仅摘要（HAL 全文链接下载失败，返回的是 HTML 页面） |
 | P2-b | Hiroi, T., Shishido, C., Watanabe, M. (2002). Pattern alignment method based on consistency among local registration candidates for LSI wafer pattern inspection. *Proc. Sixth IEEE WACV*, pp. 257–263. DOI 10.1109/ACV.2002.1182191（Crossref 已核） | 仅摘要 |
-| P2-c | Hiroi, T., Maeda, S., Kubota, H., Watanabe, K., Nakagawa, Y. (1994). Precise visual inspection for LSI wafer patterns using subpixel image alignment. *Proc. IEEE WACV 1994*, pp. 26–34. DOI 10.1109/ACV.1994.341284（Crossref 已核） | 仅摘要 / 未读，待找全文 |
+| P2-c | Hiroi, T., Maeda, S., Kubota, H., Watanabe, K., Nakagawa, Y. (1994). Precise visual inspection for LSI wafer patterns using subpixel image alignment. *Proc. IEEE WACV 1994*, pp. 26–34. DOI 10.1109/ACV.1994.341284（Crossref 已核） | 仅摘要（2026-11-29 补读，来源为 OpenAlex 的 abstract_inverted_index，https://openalex.org/W2133905200；Crossref 无 abstract 字段，Semantic Scholar 注明摘要被出版方隐去）；全文未取得 |
 
 要点：
 - P1-c §IV 原文说，LCRA 与 Inglada–Giros 的“局部刚性位移”相近，区别在于后者按局部块真正估计位移，前者只做单像素调整。这是“共位移匹配”在文献中的直接对应。
@@ -337,6 +337,35 @@
   - 专利号、题名、受让人、日期都按 Google Patents 页面核对过。
   - P7-c 的发明人以 Google Patents 页面显示为准，第三方库还列有 Okabe 等人，存在不一致，所以只写“等”。
   - P7-b 背景里转述的 US 4,247,203 和 US 4,805,123 没有单独核对，**未验证**。
+
+#### 阅读范围补读（P2-c、D2-b、D2-c）
+
+2026-11-29 补读这三条的摘要。依次查了 Crossref 的 abstract 字段、OpenAlex 的 abstract_inverted_index、Semantic Scholar，以及出版社页面。D2-b、D2-c 属于数学专家的「检测与阈值」节，那里的原文不改，这里只记补读结果。
+
+| 编号 | 补读来源 | 最终阅读状态 |
+|---|---|---|
+| P2-c Hiroi et al. 1994 | OpenAlex https://openalex.org/W2133905200（abstract_inverted_index）。Crossref 无 abstract；Semantic Scholar 注明摘要被出版方隐去 | **仅摘要** |
+| D2-b Sternberg 1986 | Crossref、OpenAlex（https://openalex.org/W2913706141）、Semantic Scholar 都没有摘要。出版社页 https://www.sciencedirect.com/science/article/pii/0734189X86900046 提供首页预览（第 333 页），从页面看原文本身没有摘要，第 1 节就是引言 | **仍仅题录**（另读了出版社首页预览第 333 页） |
+| D2-c Haralick, Sternberg, Zhuang 1987 | OpenAlex https://openalex.org/W2154741421（abstract_inverted_index）。Crossref 无 abstract；Semantic Scholar 注明摘要被出版方隐去 | **仅摘要** |
+
+摘要要点：
+- **P2-c**：
+  - 为了在高速灰度图像比较中检出 0.2 µm 级缺陷，必须克服两幅图检测时不可避免的采样误差。
+  - 为此开发了亚像素图像对齐算法：推断正确的采样位置，生成两幅亚像素精度的重采样图像。
+  - 硬件是 8 通道流水线处理器，门阵列规模 8×19,000 门，工作频率 8×15 MHz。
+  - 评估结果：亚像素对齐精度不超过 0.16 像素；像素 0.25 µm 时能检出 0.18 µm 缺陷，对象为半微米 LSI 晶圆图案，检查速度 25 s/cm²。
+  - 摘要只讲全局的亚像素对齐和重采样，没有写局部共位移或中心排除。这篇能支撑“亚像素对齐后做灰度比较”，不能支撑“同位移比较”的局部机制。
+- **D2-b**：
+  - 首页引言写的是：把数学形态学从二维推广到三维，连续色调图像被看作三维曲面，用滑动的几何结构元改变它的拓扑；文中重点讲连续欧氏三维空间里的灰度形态学变换，数字近似的细节只点到为止；附录讨论数字 umbra 的着色和阴影算法。
+  - 第 2 节开头引入 umbra：沿 Z 轴向下无限延伸的实心集合，由平面坐标 (x, y) 处的高度 z 决定。
+  - 首页之后的内容（灰度膨胀和腐蚀的定义等）没有读到。
+- **D2-c**：
+  - 文章是教程性综述：在工业视觉的目标识别和缺陷识别中，形态学算子比信号处理里的卷积更有用，因为它直接和形状相关。
+  - 覆盖二值形态学和灰度形态学的膨胀、腐蚀、开运算、闭运算及其相互关系，每个概念都有示例。
+- **对总览页两个方案出处的影响**：
+  - P2-c 的摘要只能支撑“亚像素对齐 + 灰度比较”这一前提，「同位移比较」的局部共位移机制仍以 P6-a 全文为准。
+  - 「灰度包络」的出处：D2-c 摘要只能证明它覆盖灰度膨胀和腐蚀，D2-b 仍只有题录加首页预览，具体定义仍要靠全文或已核对的 D2 其他条目。
+- **可交技术文档工程师录回 bib 的**：P2-c 和 D2-c，阅读状态均为「仅摘要」。D2-b 仍是仅题录，按 Waffle 的规则暂不录。
 
 #### 批次 2 小结（待数学专家核对，不是方案总评）
 
