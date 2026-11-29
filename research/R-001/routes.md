@@ -1,6 +1,6 @@
 # R-001 S2 扩展检索：方法路线清单
 
-- 版本：v1.1（按 assessment.md §8 勘误 E3–E10 修订，见 §8 修订记录）
+- 版本：v1.2（v1.1 按 assessment.md §8 勘误 E3–E10 修订；v1.2 补 E11 与 Matsuyama 1988 bib 条目，见 §8 修订记录）
 - 日期：2026-11-29（北京时间 UTC+8）
 - 角色：论文研究员（S2）
 - 前置：G1 已通过。数学专家确认锚点为 Zontak & Cohen 2010，*Machine Vision and Applications* 21(2):129–141，doi:10.1007/s00138-008-0146-y。基线编号沿用 `anchor.md`（R1–R8、L01–L25、E1 [1]–[22]、PAT-01–20）。
@@ -303,7 +303,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 一个示例的 S/N 依次为 21/180 → 26/69 → 26/13。
   - 以上示例 S/N 中，N 是非缺陷部的最大差（p.327 Fig. 5、p.329）。
   - §4.2（p.329，正文印刷文字）：16 个亚像素缺陷，**分层门限（背景別しきい値設定法）**使最小 S/N 从 0.12 升到 2.0，检出 14/16；固定门限的传统方法只检出 3/16。这组数字属于分层门限，不属于“分层门限 + 自参考”的组合方式。
-  - p.330 Fig. 12：自参考比较示例，缺陷 S/N = 1.16，只用 golden 比较时 S/N < 0.63（图中标注，看图读出）。
+  - p.330 Fig. 12 与正文：自参考比较示例。正文印刷为 S/N = 59/94 = 0.63（Golden 比较）→ 36/31 = 1.16（自参考）；图中横幅标注为 S/N = 1.16、only golden S/N < 0.63；但 Fig. 12(f) 图注写 S/N = 35/28。原文内部不一致（E11），不影响结论，引用时以正文 36/31 = 1.16 为准并注明图注差异。
   - §4.3 大量评估（p.330）：8 英寸晶圆 5 片。相对传统 die 比较，采用 Golden 图像比较后缺陷检出数增加约 20%；非周期图案中 75–85% 的面积可做图像内自参考比较，这是自参考比 Golden 比较灵敏度更高的面积比例。两个数值都依赖缺陷种类、图案布局等，原文已注明。
 - **映射**：几乎一一对应。G = 多 die 中值，V ≈ S²（Maeda 用方差，本任务用 MAD 尺度）。
   - [工程设想] 分层门限 T(G, S) 可以直接用 S 实现，类别在（G 亮度, S）二维直方图上划分。
@@ -315,7 +315,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **全文**：有（扫描，看图阅读，无 OCR）。**等级 A**。
 
 ### A-L3 Matsuyama, Iwata, Kubota, Nakagawa 1988 与 1990
-- **1988 题录**：MVA'88 pp. 401–404，**无 DOI，未入 bib**；全文已在 `sources/`。
+- **1988 题录**：MVA'88 pp. 401–404，**无 DOI**；v1.2 起入 bib（`matsuyama1988precise`，书目据官方 PDF 核实）；全文已在 `sources/`。
 - **1990 题录**：Precise visual inspection of LSI wafer patterns by local perturbation pattern matching algorithm，*Systems and Computers in Japan* 21(9):99–112，doi:10.1002/scj.4690210910。
 - **[事实]**（1988 全文）
   - LPPM：对参考图做 ±1 px 的 8 个方向平移加灰度偏移，得到 10 幅差分图；
@@ -547,14 +547,14 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 | B7-2 | Bovolo 2009 | B | 配准噪声 | 分层依据 | 边缘集中 | 多尺度法不适用 | 有 | A |
 | B7-3 | Bruzzone 2000 | B | EM + MRF | d | 不处理 | MRF 删孤点 | 有 | A |
 
-**计数**（refs.bib 共 39 条，含锚点 Zontak 2010 和 2 件专利）：
+**计数**（v1.2 起 refs.bib 共 40 条，含锚点 Zontak 2010 和 2 件专利）：
 - 按线：
   - 锚点 1；
   - A 向后 13；
   - A 向前 7；
-  - A 横向 4 条入 bib（LCRA、Maeda、Matsuyama 1990、2 件专利共 5 条记录）；
+  - A 横向 6 条记录入 bib（LCRA、Maeda、Matsuyama 1988、Matsuyama 1990、2 件专利）；
   - B 线 13（B1 4、B3 1、B4 2、B5 1、B6 2、B7 3）。
-- 按等级（入 bib 的 39 条）：A 22（含锚点和 2 件专利），B 17，C 0。
+- 按等级（入 bib 的 40 条）：A 23（含锚点、2 件专利和 v1.2 新增的 Matsuyama 1988），B 17，C 0。`sources/refs_check.log`：PASS 40 / FAIL 0。
 
 ---
 
@@ -636,3 +636,6 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - E8：B1-3 注明式 (22) 的出处小节。
   - E9：§0 改为精确值 3.75 DN、1.87 DN。
   - E10：A-F3 补充 Ehret Table 2，并注明数据集为合成纹理而非晶圆。
+- v1.2（2026-11-29）：
+  - E11：A-L2 补注 Maeda p.330 正文（59/94 = 0.63 → 36/31 = 1.16）与 Fig. 12(f) 图注（35/28）不一致。论文研究员看 p.330 页面图像核实。
+  - `refs.bib` 新增 `matsuyama1988precise`（无 DOI，URL 指向 MVA 官方 PDF）；`refs_check.py` 增加无 DOI 条目的 URL 检查（下载 PDF、首页含题名即 PASS）。

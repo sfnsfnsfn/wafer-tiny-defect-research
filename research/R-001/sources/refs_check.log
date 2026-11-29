@@ -1,5 +1,5 @@
-# refs_check.log  生成时间 2026-11-29 14:46:59 (UTC+8)
-# 来源: /workspace/wafer-tiny-defect-research/research/R-001/refs.bib；共 39 条
+# refs_check.log  生成时间 2026-11-29 15:56:24 (UTC+8)
+# 来源: /workspace/wafer-tiny-defect-research/research/R-001/refs.bib；共 40 条
 
 PASS	zontak2010defect	doi:10.1007/s00138-008-0146-y	Crossref DOI=10.1007/s00138-008-0146-y	题名相似度=1.000	Crossref题名(原始)="Defect detection in patterned wafers using anisotropic kernels"
 PASS	hiroi1994precise	doi:10.1109/acv.1994.341284	Crossref DOI=10.1109/acv.1994.341284	题名相似度=1.000	Crossref题名(原始)="Precise visual inspection for LSI wafer patterns using subpixel image alignment"
@@ -23,6 +23,7 @@ PASS	ehret2019anomalies	doi:10.1007/s10851-019-00885-0	Crossref DOI=10.1007/s108
 PASS	mishne2013multiscale	doi:10.1109/jstsp.2012.2232279	Crossref DOI=10.1109/jstsp.2012.2232279	题名相似度=1.000	Crossref题名(原始)="Multiscale Anomaly Detection Using Diffusion Maps"
 PASS	cai2025dynamic	doi:10.1109/tim.2025.3604128	Crossref DOI=10.1109/tim.2025.3604128	题名相似度=1.000	Crossref题名(原始)="Defect Detection in Patterned Wafers Using Dynamic Local Adaptive Sensitivity Adjustment"
 PASS	theiler2012local	doi:10.1109/tgrs.2011.2179942	Crossref DOI=10.1109/tgrs.2011.2179942	题名相似度=1.000	Crossref题名(原始)="Local Coregistration Adjustment for Anomalous Change Detection"
+PASS	matsuyama1988precise	url:https://www.mva-org.jp/Proceedings/CommemorativeDVD/1988/papers/1988401.pdf	无 DOI，官方 PDF 可下载	首页含题名=True
 PASS	matsuyama1990precise	doi:10.1002/scj.4690210910	Crossref DOI=10.1002/scj.4690210910	题名相似度=1.000	Crossref题名(原始)="Precise Visual Inspection of LSI Wafer Patterns by Local Perturbation Pattern Matching Algorithm"
 PASS	maeda2013highly	doi:10.2493/jjspe.79.325	Crossref DOI=10.2493/jjspe.79.325	题名相似度=1.000	Crossref题名(原始)="Highly-Sensitive Combined Inspection Method for LSI Patterns Based on Die-to-Golden Die Comparison with Stratified_Thresholding and Self-reference Comparison"
 PASS	benjamini1995fdr	doi:10.1111/j.2517-6161.1995.tb02031.x	Crossref DOI=10.1111/j.2517-6161.1995.tb02031.x	题名相似度=1.000	Crossref题名(原始)="Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
@@ -41,6 +42,4 @@ PASS	bruzzone2000difference	doi:10.1109/36.843009	Crossref DOI=10.1109/36.843009
 PASS	kla2018us10043265b2	patent:US10043265B2	Google Patents 页面可访问	题名相似度=1.000	页面题名="System, method and computer program product for identifying fabricated component defects using a local adaptive threshold"
 PASS	amat2023us11688055b2	patent:US11688055B2	Google Patents 页面可访问	题名相似度=1.000	页面题名="Methods and systems for analysis of wafer scan data"
 
-# 汇总: PASS 39 / FAIL 0 / 共 39
-# 备注: 早先一次运行中 deshpande1999maxmedian 判 FAIL（相似度 0.912），原因是 Crossref 题名带转义的 <title> 标签；规范化改为两次反转义并去标签后重跑，结果如上。
-# 备注: maeda2013highly 的题名含 "Stratified_Thresholding"，下划线为 Crossref 原始数据，照录。
+# 汇总: PASS 40 / FAIL 0 / 共 40

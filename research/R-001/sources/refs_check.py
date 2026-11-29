@@ -39,8 +39,17 @@ for typ,key,body in ents:
             sim=difflib.SequenceMatcher(None,norm(title),norm(pt.split(' - ')[-1] if ' - ' in pt else pt)).ratio()
             st='PASS' if sim>=0.95 else 'FAIL'
             lines.append(f"{st}\t{key}\tpatent:{num}\tGoogle Patents 页面可访问\t题名相似度={sim:.3f}\t页面题名=\"{pt.strip()}\"")
+        elif field(body,'url'):
+            u=field(body,'url'); data=get(u)
+            import subprocess,tempfile
+            with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+                f.write(data); f.flush()
+                txt=subprocess.run(['pdftotext','-l','1',f.name,'-'],capture_output=True,text=True).stdout
+            hit=norm(title).replace(' ','') in norm(txt).replace(' ','')  # OCR 层字母间有空格，去空格后比对
+            st='PASS' if hit else 'FAIL'
+            lines.append(f"{st}\t{key}\turl:{u}\t无 DOI，官方 PDF 可下载\t首页含题名={hit}")
         else:
-            st='FAIL'; lines.append(f"FAIL\t{key}\t无 doi 或 number 字段")
+            st='FAIL'; lines.append(f"FAIL\t{key}\t无 doi、number 或 url 字段")
     except Exception as e:
         st='FAIL'; lines.append(f"FAIL\t{key}\t{doi or num}\t查询出错: {e}")
     ok+=st=='PASS'; fail+=st!='PASS'
