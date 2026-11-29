@@ -1,4 +1,4 @@
-# refs_check.log  生成时间 2026-11-29 15:56:24 (UTC+8)
+# refs_check.log  生成时间 2026-11-29 15:58:08 (UTC+8)
 # 来源: /workspace/wafer-tiny-defect-research/research/R-001/refs.bib；共 40 条
 
 PASS	zontak2010defect	doi:10.1007/s00138-008-0146-y	Crossref DOI=10.1007/s00138-008-0146-y	题名相似度=1.000	Crossref题名(原始)="Defect detection in patterned wafers using anisotropic kernels"
@@ -43,3 +43,10 @@ PASS	kla2018us10043265b2	patent:US10043265B2	Google Patents 页面可访问	题�
 PASS	amat2023us11688055b2	patent:US11688055B2	Google Patents 页面可访问	题名相似度=1.000	页面题名="Methods and systems for analysis of wafer scan data"
 
 # 汇总: PASS 40 / FAIL 0 / 共 40
+
+# 附注 matsuyama1988precise（无 DOI，2026-11-29 论文研究员人工核对）
+#   官方 PDF：https://www.mva-org.jp/Proceedings/CommemorativeDVD/1988/papers/1988401.pdf，共 4 页，与本地 sources/matsuyama1988_mva.pdf 为同一文件
+#   首页核对：题名 PRECISE VISUAL INSPECTION ALGORITHM FOR LSI WAFER PATTERNS USING GRAYSCALE IMAGE COMPARISON；作者 Yukio Matsuyama, Hisafumi Iwata, Hitoshi Kubota, Yasuo Nakagawa（Hitachi 生产技术研究所）；页眉 IAPR Workshop on CV - Special Hardware and Industrial Applications, OCT.12-14, 1988, Tokyo
+#   页码 401–404：取自官方存档文件编号 1988401 与 4 页篇幅，原文文字层未印页码
+#   未填字段：publisher、editor（首页与存档均未给出）
+
