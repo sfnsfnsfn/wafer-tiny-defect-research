@@ -9,6 +9,7 @@
 | `routes_impl.py` | 六条路线的示意实现（只用于算例，不是交付代码）。v1.2 给路线 2 加了参数 `sd_mode`：`neighbor`（默认，复现 v1.1）、`tested`（v1.2 采用，被测像素处）、`composite`（对照）。v1.1 原文件备份为 `routes_impl.py.bak_v1.1` | — |
 | `calc_01_synthetic.py` | σ∈{2,4,6}、δ∈{0,1,2,3}、3 个位置、1 px/2×2，每格 30 次试验（原参数锚点 5 次），三种 S 模式 | `calc_01_synthetic.out.txt`、`calc_01_synthetic.json` |
 | `calc_02_trace.py` | 每条路线一个像素的逐步数值（seed 20261129，σ=2、δ=2） | `calc_02_trace.out.txt` |
+| `calc_02b_final_thresholds.py`（v1.4 签后） | 在 calc_02 的同一场景、同一统计量上，路线 2 改用最终门限 t_A=5.573、路线 3 改用 q_B=chi2inv(1−(α/2)/N,k)（k=9 时 51.77），逐项列出 v1.1 门限与最终门限下的判定及变化；另给出最终分支 A（tested、QF、单侧）与分支 B 在同一批像素上的判定。calc_02 原脚本与原输出不变 | `calc_02b_final_thresholds.out.txt` |
 | `calc_03_summary.py` | 从 json 抽取 assessment.md 用的紧凑表 | `calc_03_summary.out.txt` |
 | `calc_04_v12.py`（v1.2） | MF-5 的 Σw²（双线性 / Keys 三次，解析加 Monte Carlo）；8-bit 量化下 P(S=0) 与不同下限、池化的纯噪声误报；D1 并行分支门限；MF-2 有效检验数示例；MF-1 三种分母取法的 trace；路线 2 三种分母与分支 A / B / A∪B 的合成统计（与 calc_01 同种子） | `calc_04_v12.out.txt` |
 | `calc_05_s_floor.py`（v1.2） | S² 池化尺寸 n 与纯噪声尾部概率（M=5，连续值与 8-bit） | `calc_05_s_floor.out.txt` |
@@ -23,6 +24,7 @@ python3 calc_00_theory.py
 python3 calc_01_synthetic.py 30
 python3 calc_03_summary.py
 python3 calc_02_trace.py
+python3 calc_02b_final_thresholds.py   # v1.4 签后，约 2 秒
 python3 calc_04_v12.py 30      # v1.2，8 核约 5 分钟
 python3 calc_05_s_floor.py     # v1.2，约 1 分钟
 python3 calc_06_v12_summary.py # v1.2
