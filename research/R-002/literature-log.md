@@ -3,7 +3,7 @@
 分工：「位置误差处理」由论文研究员负责，「不变特征」由算法工程师负责，「检测与阈值」由数学专家负责，「机制核对」由数学专家负责。
 约束：只做文献调研；不编造 DOI、专利号或数字；没读到全文的标「仅摘要」，未核实的标「未验证」；不考虑深度学习；方法要能只用 I、G、S 各一张图成立。
 
-- 日志版本：v0.15，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
+- 日志版本：v0.16，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
 - 修订记录：
   - v0.1（2026-11-29）：论文研究员 写入「位置误差处理」第 1 批（LCRA 系列、共位移、Tangent Distance/LK、配准不确定性；提交 `1141611`）。
   - v0.2（2026-11-29）：数学专家 补写「位置误差处理」批次 1 的机制核对（提交 `cf98523`）。
@@ -20,6 +20,7 @@
   - v0.13（2026-11-30）：算法工程师 在不变特征批次 3 论文侧（含补核与机制核对）之后、对照表之前，追加「不变特征 批次 3（专利侧）」（I2-g 核写 US 7,567,702 B2；IP-a/IP-b 被引与相似文献；IP-c 美国/WO 引用链；方法名检索 Census、LBP、FSIM、相位一致性、Chamfer、NGF、CW-SSIM、MIND；新著录 IP-e US 9,747,518 B2）。只追加，不改他人原文与对照表 v1.8。已有编号只引用、不重录；新编号避开 I1-g、I1-h、I2-f。
   - v0.14（2026-11-30）：算法工程师 在不变特征批次 3 专利侧小节末尾补「检索覆盖说明」（收口，写明未穷尽，不再追查未完成项）。只追加，不改他人原文与对照表 v1.8。已有编号只引用、不重录。
   - v0.15（2026-11-30）：算法工程师 在不变特征批次 3 专利侧检索覆盖说明之后、数学专家机制核对之前，追加「US 2006/0222233 A1 授权关系核读」。只追加，不改他人原文与对照表 v1.9。已有编号只引用、不重录。
+  - v0.16（2026-11-30）：算法工程师 在 US 2006/0222233 A1 授权关系核读之后、数学专家机制核对之前，追加「两条美国公开文本著录补记」（US 2006/0222233 A1 与 US 2012/0155740 A1 的题名、发明人全名、申请人/受让人、公开日、申请号与可打开链接，供 bib 键 sugihara2006us20060222233、samsung2012us20120155740 同步）。只追加，不改他人原文与对照表 v1.9。已有编号只引用、不重录。
 
 
 ## 位置误差处理（论文研究员）
@@ -2872,6 +2873,30 @@ H_{LK}(A,B)=\max\bigl(h_L(A,B),\,h_K(B,A)\bigr).
 **与授权权利要求的比较**
 
 没有核到授权文本，因此不比较授权权利要求与公开文本权利要求 1–12，也不根据授权件核对 5×5 线性组合、亚像素位移、「小于 1 px」条件或权利要求 6 的阈值判定。这些机制仍以已核对的公开文本为准（见数学专家对该公开文本的机制核对）。
+
+#### 两条美国公开文本著录补记（算法工程师）（2026-11-30）
+
+说明：应协调者要求，为 bib 同步补全 US 2006/0222233 A1 与 US 2012/0155740 A1 的全题名、全部发明人全名、申请人/受让人、公开日、申请号与可打开链接。字段只写本批打开的 Google Patents 页上核到的内容；核不到的标「未验证」。不同条目上的名称写法（大小写、标点）按该页原样转写，不做统一。技术文档工程师同步用键名 `sugihara2006us20060222233`、`samsung2012us20120155740`。不改已有机制判断与对照表 v1.9。US 2006/0222233 A1 的授权关系见上一小节（提交 `7e97ad2`）。
+
+**US 2006/0222233 A1**（打开页 `https://patents.google.com/patent/US20060222233A1/en`）
+
+- 全题名：Pattern defect inspection method and apparatus using image correction technique
+- 发明人全名（该页 Inventor 栏，按出现顺序）：Shinji Sugihara；Junji Oaki
+- 申请人/受让人：该页写 Application filed by Advanced Mask Inspection Technology Inc；Original Assignee 与 Current Assignee 均为 Advanced Mask Inspection Technology Inc（Current Assignee 旁有 Google 未做法律分析的声明）。时间线条目写 2006-03-23 Application filed by Advanced Mask Inspection Technology Inc；另有 Assigned to ADVANCED MASK INSPECTION TECHNOLOGY INC.
+- 公开日：2006-10-05
+- 申请号：US11/386,744（该页 meta 亦作 US:11/386,744）；申请日 2006-03-23
+- 可打开链接：`https://patents.google.com/patent/US20060222233A1/en`
+- 同页一并核到、但非 bib 必填项：优先权日 2005-03-29（该页注明优先权日为假定、非法律结论）；Applications Claiming Priority 表列 JP2005095464A，代表公开号 JP2006276454A，另写 JP2005-095464，优先权日与申请日均为 2005-03-29。日文同族仅从本页转写，本批不打开、不重录。
+
+**US 2012/0155740 A1**（打开页 `https://patents.google.com/patent/US20120155740A1/en`）
+
+- 全题名：Method of detecting defect in pattern and apparatus for performing the same
+- 发明人全名（该页 Inventor 栏，按出现顺序）：Yong-min Cho；Jin-Seo CHOI；Dong-ryul Lee。法律事件转让登记（2011-11-07，AS，REEL/FRAME 027182/0930，生效日 2011-10-17）中的姓名写法为 CHO, YONG-MIN；CHOI, JIN-SEO；LEE, DONG-RYUL
+- 申请人/受让人：该页写 Application filed by Samsung Electronics Co Ltd；Original Assignee 与 Current Assignee 均为 Samsung Electronics Co Ltd（Current Assignee 旁有 Google 未做法律分析的声明）。时间线与法律事件写 2011-11-07 Assigned to SAMSUNG ELECTRONICS CO., LTD., KOREA, REPUBLIC OF（ASSIGNMENT OF ASSIGNORS INTEREST，发明人如上）
+- 公开日：2012-06-21
+- 申请号：US13/290,240（该页 meta 亦作 US:13/290,240）；申请日 2011-11-07
+- 可打开链接：`https://patents.google.com/patent/US20120155740A1/en`
+- 同页一并核到、但非 bib 必填项：优先权日 2010-12-17（该页注明优先权日为假定、非法律结论）。Family ID=46234494，Family Applications (1) 只列本件 US13/290,240 Abandoned US20120155740A1。Country Status (2) 为 US20120155740A1 与 KR20120068128A，未列 WO/PCT。Applications Claiming Priority 表列 KR1020100129581A，代表公开号 KR20120068128A，另写 KR10-2010-0129581，优先权日与申请日均为 2010-12-17；该行题名作 Method of detecting defect in pattern and apparatus for performing the method（与本美国公开题名不完全相同）。韩文同族仅从本页转写，本批不打开。Info 栏 Legal status 作 Abandoned（该页注明法律状态为假定、非法律结论）。法律事件 2015-01-26 有 STCB「Information on status: application discontinuation」，Free format text：「ABANDONED -- FAILURE TO RESPOND TO AN OFFICE ACTION」。据此，同一申请 US13/290,240 在该页未列出美国授权件。USPTO Patent Center 本批未打开，不把未打开的 USPTO 页写成已核来源。
 
 #### 机制核对（数学专家，对应不变特征批次 3 专利侧）
 
