@@ -2561,7 +2561,7 @@ Case 1 同一段没有讨论双侧备择 \(\mu_i\neq 0\)、且不取绝对值的
 | I7-b 补读 | Borgefors, G. (1988). Hierarchical Chamfer Matching: A Parametric Edge Matching Algorithm. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 10(6), 849–865, November 1988. DOI 10.1109/34.9107（Crossref 已再核题名、卷期页；无 `abstract` 字段） | 本批仍未取得全文。尝试过芝加哥课程镜像、作者页推测路径等，HTTP 未能取回 PDF。本批也没有打开到可核查的摘要页，故**不转写摘要内容**，保持仅题录，不根据题名写金字塔各层如何处理 1–4 px 细节。 |
 | I7-c 补读 | Huttenlocher, D. P., Klanderman, G. A., Rucklidge, W. J. (1993). Comparing Images Using the Hausdorff Distance. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 15(9), 850–863, September 1993. DOI 10.1109/34.232073（Crossref 已再核） | 全文为扫描件（Cornell 作者页 PDF：`https://www.cs.cornell.edu/~dph/papers/HKR-TPAMI-93.pdf`，14 页）。批次 2 已读第 850–851 页（摘要、引言、定义 (1)–(3)）。本批补读第 852–854 页的 **§III Comparing Portions of Shapes**（部分/秩 Hausdorff）。公式按 OCR 与前后文互相印证后转写。**补核（2026-11-30）：** 对照第 853 页扫描件原图，式 (5) 的下标顺序已核死，见下面「补核」小节。 |
 
-I7-c §III 原文要点（第 852–854 页）：
+I7-c §III 原文要点（§III 在第 852–853 页；第 854 页已是 §IV，更正见 `48d6111` 摘录）：
 
 - 动机是遮挡或传感器未检出完整物体时，仍要能比较形状的**一部分**，因此扩展 Hausdorff 定义，使可以比较两个点集的部分（第 852–853 页）。
 - **有向部分距离**（§III.A Partial Distances Based on Ranking，第 853 页）：先按「到另一集合最近点的距离」给模型点排序，再取第 \(K\) 个，而不是取最大的那个。式 (4) 写作
