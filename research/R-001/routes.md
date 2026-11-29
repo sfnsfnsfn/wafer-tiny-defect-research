@@ -325,7 +325,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 符号一致性条件比单纯取 min 更严格：只要有一个平移方向反号就判 0，所以更抑制误报，也更易漏检；
   - 只覆盖 ±1 px，对 2–3 px 错位不足。
-- **全文**：1988 有（但无 DOI）；1990 仅摘要。**1990 等级 B**；1988 内容等级等同 A，但因无 DOI 不入 bib。
+- **全文**：1988 有（无 DOI）；1990 仅摘要。**1988 等级 A**（v1.2 起入 bib，`matsuyama1988precise`）；**1990 等级 B**。
 
 ### A-L4 US10043265B2（KLA）
 - **题录**：System, method and computer program product for identifying fabricated component defects using a local adaptive threshold。Huang, Jiang, Zhang；授权 2018-08-07；Google Patents 已核。
@@ -639,3 +639,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - v1.2（2026-11-29）：
   - E11：A-L2 补注 Maeda p.330 正文（59/94 = 0.63 → 36/31 = 1.16）与 Fig. 12(f) 图注（35/28）不一致。论文研究员看 p.330 页面图像核实。
   - `refs.bib` 新增 `matsuyama1988precise`（无 DOI，URL 指向 MVA 官方 PDF）；`refs_check.py` 增加无 DOI 条目的 URL 检查（下载 PDF、首页含题名即 PASS）。
+  - 勘误 E14（v1.2 文字修正，技术文档工程师 S4 报告，论文研究员确认）：A-L3 的“全文”行原写 1988“不入 bib”，与同节题录行和 refs.bib 矛盾，已改为入 bib、等级 A。
