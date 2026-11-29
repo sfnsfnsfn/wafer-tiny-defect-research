@@ -365,7 +365,7 @@
   number = {3},
   pages = {292--299},
   doi = {10.1160/ME9046},
-  note = {log I5-b；仅摘要；作者序按 Crossref}
+  note = {log I5-b；仅摘要；作者序按 Crossref；年卷期页与 Crossref 记录一致；doi.org 可解析，跳转后 Thieme 落地页 HTTP 404，全文页未能打开（r002-bib-check-v1）}
 }
 
 @article{zhang2011fsim,
@@ -513,10 +513,11 @@
   journal = {Optical Engineering},
   volume = {51},
   number = {11},
-  pages = {111705},
+  pages = {1--11},
+  eid = {111705},
   year = {2012},
   doi = {10.1117/1.OE.51.11.111705},
-  note = {log P5-d；仅摘要；文章号 111705（Crossref page 字段为 1--11）}
+  note = {log P5-d；仅摘要；文章号 111705；页码按 Crossref page 字段 1--11}
 }
 
 @article{vongsy2015extension,
@@ -747,6 +748,7 @@
   author = {Kerr, G. and Fischer, C.},
   booktitle = {IEEE Workshop on Hyperspectral Image and Signal Processing: Evolution in Remote Sensing (WHISPERS 2013)},
   year = {2013},
+  pages = {1--4},
   doi = {10.1109/WHISPERS.2013.8080722},
   note = {log P9-f；仅摘要（OpenAlex W352466941）；DLR elib 注明为 Poster}
 }
@@ -994,8 +996,9 @@
   year = {2000},
   volume = {40},
   number = {1},
+  pages = {49--70},
   doi = {10.1023/a:1026553619983},
-  note = {log I1-g（新编号）；全文（作者重印本 PDF）；页码 Crossref 为 49--70，重印本首页印作 49--71，log 分列未取舍，故 pages 留空}
+  note = {log I1-g（新编号）；全文（作者重印本 PDF）；期刊页码按 Crossref、OpenAlex 定为 49--70（同期下一篇从第 71 页起，915350a）；重印本页眉印作 49--71，不采用为期刊著录；已读段落页码仍按重印本页眉}
 }
 
 @article{simoncelli1992shiftable,
@@ -1071,7 +1074,7 @@
   date = {2006-10-05},
   holder = {Advanced Mask Inspection Technology Inc},
   url = {https://patents.google.com/patent/US20060222233A1/en},
-  note = {已放弃的公开申请，无授权（Google Patents 状态 Abandoned，2010-02-14 STCB）；申请 US11/386,744（2006-03-23）；log v0.16 第 2883--2889 行著录、7e97ad2 授权关系；公开文本说明书与权利要求 1--12（全文）}
+  note = {已放弃的公开申请，无授权（Google Patents 状态 Abandoned，2010-02-14 STCB）；申请 US11/386,744（2006-03-23）；log v0.16 第 2885--2891 行著录（按 915350a 后行号）、7e97ad2 授权关系；公开文本说明书与权利要求 1--12（全文）}
 }
 
 @patent{samsung2012us20120155740,
@@ -1082,5 +1085,21 @@
   date = {2012-06-21},
   holder = {Samsung Electronics Co Ltd},
   url = {https://patents.google.com/patent/US20120155740A1/en},
-  note = {已放弃的公开申请（Google Patents Legal status Abandoned，2015-01-26 STCB），未列美国授权件；申请 US13/290,240（2011-11-07）；log v0.16 第 2893--2899 行著录；Google Patents 摘要与权利要求 1，全文未读}
+  note = {已放弃的公开申请（Google Patents Legal status Abandoned，2015-01-26 STCB），未列美国授权件；申请 US13/290,240（2011-11-07）；log v0.16 第 2895--2901 行著录（按 915350a 后行号）；Google Patents 摘要与权利要求 1，全文未读}
+}
+
+% ---- NGF 全文出处（r002-bib-check-v1 第 8 节，14420d6） ----
+
+@inproceedings{haber2005beyond,
+  author = {Haber, E. and Modersitzki, J.},
+  title = {{Beyond Mutual Information: A Simple and Robust Alternative}},
+  booktitle = {Bildverarbeitung f{\"u}r die Medizin 2005},
+  series = {Informatik aktuell},
+  pages = {350--354},
+  year = {2005},
+  publisher = {Springer-Verlag},
+  address = {Berlin/Heidelberg},
+  doi = {10.1007/3-540-26431-0_72},
+  isbn = {3540250522},
+  note = {log I5-c；机制依据为作者公开 PDF（5 页，L{\"u}beck MIC：https://www.mic.uni-luebeck.de/fileadmin/mic/publications/2005/2005-BVM-HM.pdf）；出版项按 Crossref / OpenAlex 核到（页码 350--354 与 PDF 页数相符）；Crossref issued 日期字段为空，年份取书名与 OpenAlex publication\_year 2005（publication\_date 2005-10-21）；doi.org 302 后 Springer HTTP 落地为 500，HTTPS 章节页曾被反爬拦截，不是 404}
 }
