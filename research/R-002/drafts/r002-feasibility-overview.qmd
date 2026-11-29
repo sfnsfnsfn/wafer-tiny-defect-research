@@ -60,7 +60,7 @@ $$
 A_{k,l}=\min_{(m,n)\in W} A\bigl(\chi_{k,l},\,\gamma_{k+m,l+n}\bigr).
 $$ {#eq-lcra}
 
-窗 $W$ 可以是边长 $2r+1$ 的方窗，候选数为 $(2r+1)^2$；也可以是圆窗，原文给出 $|W_{C,2}|=13$、$|W_{C,3}|=29$ [@theiler2012local]。只要真实残余位移 $\delta$ 落在窗内，边缘上因错位造成的差异就可以被某个候选对消掉。这只对窗内平移成立，而且只对整数位移 $\lvert\delta\rvert\le r$ 直接成立；它本身不是亮度、增益或偏置不变。原文的基础检测器（CC、HACD、ECACD）用全图协方差吸收全局增益，那是基础检测器的性质，不是 LCRA 的性质 [@theiler2012local]。下面的数值示例改用灰度绝对差，这是本稿示例的选择，不是原文步骤，亮度不变性因此不再成立。
+窗 $W$ 可以是边长 $2r+1$ 的方窗，候选数为 $(2r+1)^2$；也可以是圆窗，原文给出 $|W_{C,2}|=13$、$|W_{C,3}|=29$ [@theiler2012local]。只要真实残余位移 $\delta$ 落在窗内，边缘上因错位造成的差异就可以被某个候选对消掉。这只对窗内平移成立，而且只对整数位移 $\lvert\delta\rvert\le r$ 直接成立；它本身不是亮度、增益或偏置不变。原文的基础检测器（CC、HACD、ECACD）用全图协方差吸收全局增益，那是基础检测器的性质，不是 LCRA 的性质 [@theiler2012local]。下面的数值示例改用灰度绝对差，这是本文示例的选择，不是原文步骤，亮度不变性因此不再成立。
 
 对称版 SLCRA 取两个方向 LCRA 的较大值，用来找回「变化出现在参考图一侧」时被单侧最小值漏掉的情形，由 Wohlberg 与 Theiler 在 2010 年提出 [@wohlberg2010symmetrized; @theiler2012local]。亚像素版 QFLCRA 不另估位移场，只在整数最优位置附近用二次函数拟合 $\pm 0.5$ px，用拟合后的最小值作为分数；原文图 13 显示，在 $1/8$ px 错位下仍有改善 [@theiler2012local]。SLCRA 只处理「缺陷在哪一侧」的不对称，并不改变窗半径的权衡。
 
@@ -190,7 +190,7 @@ US 2006/0222233 A1 是已放弃的公开申请，无授权（Google Patents 法�
 #### 复小波结构相似度（CW-SSIM）与可转向金字塔 {#sec-inv-cwssim}
 
 - **亮度**：CW-SSIM 对局部近似线性的增益和偏置近似不变 [@wang2005translation; @sampat2009complex]。它所用的可转向金字塔本身是线性变换，原文没有主张亮度不变；上述性质属于 CW-SSIM 这个指标，不属于金字塔。
-- **平移**：只有当位移小于小波包络时近似不变，粗尺度较稳，细尺度较敏感；共同的相位旋转被复内积的模长消掉，多尺度时还要配合尺度间的粗配准。CW-SSIM 的实现出处是 Portilla 与 Simoncelli 的复数可转向金字塔 [@portilla2000parametric]，变换与可移位性（shiftability）的出处是 Simoncelli 等 1992 年文 [@simoncelli1992shiftable]，不是 Simoncelli 与 Freeman 1995 年的会议短文。1992 年文第 588 页写道（扫描件 OCR，逐字未核）：“We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system.” 原文随后说能得到的只是较弱的性质：输入平移时，子带内的信息留在该子带内，充要条件是 Nyquist 准则。因此可移位性指无混叠、可插值，系数仍随输入平移，不是同一坐标上的系数不变。下文双树复小波的近似平移不变也不能安到 CW-SSIM 上。
+- **平移**：只有当位移小于小波包络时近似不变，粗尺度较稳，细尺度较敏感；共同的相位旋转被复内积的模长消掉，多尺度时还要配合尺度间的粗配准。CW-SSIM 的实现出处是 Portilla 与 Simoncelli 的复数可转向金字塔 [@portilla2000parametric]，变换与可移位性（shiftability）的出处是 Simoncelli 等 1992 年文 [@simoncelli1992shiftable]，不是 Simoncelli 与 Freeman 1995 年的会议短文。1992 年文第 588 页写道（扫描件 OCR，逐字未核）：「We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system.」 原文随后说能得到的只是较弱的性质：输入平移时，子带内的信息留在该子带内，充要条件是 Nyquist 准则。因此可移位性指无混叠、可插值，系数仍随输入平移，不是同一坐标上的系数不变。下文双树复小波的近似平移不变也不能安到 CW-SSIM 上。
 - **会不会抹掉 1–4 px 缺陷**：原文未讨论。本文判断：金字塔本身既不吞缺陷也不吸收错位，被吞发生在 CW-SSIM 的汇总步骤，即在粗尺度和 $7\times 7$ 窗上被稀释；原文按 10% 倍乘给的例子不能直接用于局部缺陷（未验证）。
 - **结论**：CW-SSIM 有条件，可作对小畸变不敏感的相似度，不适合单独既覆盖错位又检出局部小缺陷；可转向金字塔作同坐标平移不变特征不适用，作可插值的多尺度表示、配合局部搜索或亚像素插值使用时有条件。证据等级：亮度与平移限制 A（CW-SSIM 两篇全文）；出处与可移位性 A（Portilla 与 Simoncelli 第 54、56 页，Simoncelli 等第 588 页）；局部缺陷被稀释 B。「复小波相位残差」没有独立原文。
 
@@ -307,7 +307,7 @@ US 2006/0222233 A1 是已放弃的公开申请，无授权（Google Patents 法�
 
 #### 配准不确定性传播 {#sec-vshift}
 
-即使经过配准，残余位移 $\delta$ 仍会在灰度差里留下一项。若把参考图在位移下的变化做成一阶展开，$I(\mathbf{x}-\delta)-G(\mathbf{x})$ 中与错位有关的部分近似为 $\nabla G(\mathbf{x})^{\mathsf T}\delta$。再把 $\delta$ 看成均值为零、协方差为 $C_\delta$ 的随机量，这项的方差就是
+即使经过配准，残余位移 $\delta$ 仍会在灰度差里留下一项。按全文约定 $I(\mathbf{x})=G(\mathbf{x}-\delta)$、$e=I-G$，把参考图在位移下的变化做成一阶展开，灰度差中与错位有关的部分近似为 $I(\mathbf{x})-G(\mathbf{x})\approx-\nabla G(\mathbf{x})^{\mathsf T}\delta$。再把 $\delta$ 看成均值为零、协方差为 $C_\delta$ 的随机量，这项的方差就是
 
 $$
 V_{\mathrm{shift}}=\nabla G^{\mathsf T} C_\delta\nabla G.
@@ -323,7 +323,7 @@ Kybic 给出了一种只靠两张待配准图像、不需要真值的不确定�
 
 第二，确定性残余（局部畸变、插值误差、尚未被配准吸收的系统偏移）不进入 $C_{\hat\theta}$。原文实验写过偏差在其实验中均可忽略，那是原文实验观察，不能当作本任务锐利边缘、1–3 px 错位上偏差可忽略的保证。
 
-第三，@eq-vshift 并不是 Kybic 的公式。一阶线性化 $\Delta I\approx\nabla G^{\mathsf T}\delta$ 只在位移足够小、梯度变化可忽略时成立；晶圆锐利边缘上 1–3 px（极端 4 px）往往超出这一范围。即便采用块级 $C^{\mathrm{boot}}$ 作为 $C_\delta$，也只描述方差部分，不含偏差，边缘处由偏差造成的灰度残差不会被 $V_{\mathrm{shift}}$ 反映。用 $S$ 替换原文中的噪声方差属于适配，原文没有这样做。Robinson 与 Milanfar 2004 年关于配准误差界的全文尚未核对，这里不把「偏差主导均方误差」写成已核实结论。
+第三，@eq-vshift 并不是 Kybic 的公式。一阶线性化 $I-G\approx-\nabla G^{\mathsf T}\delta$ 只在位移足够小、梯度变化可忽略时成立；晶圆锐利边缘上 1–3 px（极端 4 px）往往超出这一范围。即便采用块级 $C^{\mathrm{boot}}$ 作为 $C_\delta$，也只描述方差部分，不含偏差，边缘处由偏差造成的灰度残差不会被 $V_{\mathrm{shift}}$ 反映。用 $S$ 替换原文中的噪声方差属于适配，原文没有这样做。Robinson 与 Milanfar 2004 年关于配准误差界的全文尚未核对，这里不把「偏差主导均方误差」写成已核实结论。
 
 下面的算术全部是合成示意。设某条竖直边缘上向前差分得到 $\nabla G=(80,0)^{\mathsf T}\ \mathrm{DN}/\mathrm{px}$，并暂时假定 $C_\delta=\sigma^2 I_2$ 且一阶展开成立。若取 $\sigma=0.25$ px，则
 
@@ -431,7 +431,7 @@ $$
 t(\mathbf{x})=k\,\sigma_{\mathrm{tot}}(\mathbf{x}),
 $$ {#eq-sigma-tot}
 
-其中 $t$ 为阈值（DN），$k$ 为倍数。这是本课题输入约束下的工程组合，不是某篇论文命名的结果；已核文献没有给出 $k$ 的取值，本文不设定。@eq-vshift 本身仍无一手论文，新一轮检索仍未找到。按已核对的 Kybic 2010 年文结论，不能把块级、只含方差的 $C^{\mathrm{boot}}$ 直接当作逐点 $C_\delta$ 代入 [@kybic2010bootstrap]。
+其中 $t$ 为阈值（DN），$k$ 为倍数。这是本课题输入约束下的工程组合，不是某篇论文命名的结果；已核文献没有给出 $k$ 的取值，本文不设定。@eq-vshift 本身在本文检索范围内未找到一手论文。按已核对的 Kybic 2010 年文结论，不能把块级、只含方差的 $C^{\mathrm{boot}}$ 直接当作逐点 $C_\delta$ 代入 [@kybic2010bootstrap]。
 
 缺少偏差时阈值会往两个方向偏，取决于是否补偿。@eq-vshift 只反映 $\delta$ 的随机部分；边缘上若还有系统偏差，真实错位残差大于 $V_{\mathrm{shift}}$ 所示，按 $\sqrt{S^2+V_{\mathrm{shift}}}$ 抬高的阈值仍偏低，边缘虚警压不住（@sec-vshift 末尾的示例即此情形）。若为了覆盖偏差去放大 $C_\delta$ 或另加偏差项，高梯度处阈值进一步升高，约 20 DN 的边缘缺陷更容易被淹没。两种方向的定量效果都未验证。
 
@@ -501,7 +501,7 @@ $$ {#eq-phic}
 
 以上页码按作者预印本的页脚；该文正式发表于 *J. Math. Imaging Vision* 33(3)，期刊版中的对应页码未验证。@eq-nfa2 与下文 Desolneux 等的 @eq-nf 不是同一式：前者是高斯尾，后者是二项尾。
 
-用 $S$ 或 $\sqrt{S^2+V_{\mathrm{shift}}}$ 填这个 $\sigma$ 属于适配，原文没有讨论配准残差。若 $C_\delta$ 只含方差、不含偏差，$\sigma$ 系统偏低，残差显得更显著，NFA 被算得过小，更容易判为显著，即虚警倾向增加；这与 @sec-detect-sigma 中「不补偏差则阈值偏低」同方向，是机制推理，未验证；另行检索后仍未找到把这一点写成实验或定理的文献。原文摘要称，对低频纹理，在对比度给定时最显著的斑点反而是最小的那些；原文实验对象是乳腺 X 线影像和织物污渍，不是晶圆，迁到晶圆锐利边缘上未验证，不能据此写成「1–4 px 缺陷一定更容易被检出」。小而弱的约 20 DN 缺陷是否显著，取决于 $\sigma$ 和 $\lvert T\rvert$，原文没有可搬用的晶圆数字。结论为有条件。证据等级：定义与式 (14) 为 A；$\sigma$ 偏低的方向为 B。
+用 $S$ 或 $\sqrt{S^2+V_{\mathrm{shift}}}$ 填这个 $\sigma$ 属于适配，原文没有讨论配准残差。若 $C_\delta$ 只含方差、不含偏差，$\sigma$ 系统偏低，残差显得更显著，NFA 被算得过小，更容易判为显著，即虚警倾向增加；这与 @sec-detect-sigma 中「不补偏差则阈值偏低」同方向，是机制推理，未验证；本文检索范围内未找到把这一点写成实验或定理的文献。原文摘要称，对低频纹理，在对比度给定时最显著的斑点反而是最小的那些；原文实验对象是乳腺 X 线影像和织物污渍，不是晶圆，迁到晶圆锐利边缘上未验证，不能据此写成「1–4 px 缺陷一定更容易被检出」。小而弱的约 20 DN 缺陷是否显著，取决于 $\sigma$ 和 $\lvert T\rvert$，原文没有可搬用的晶圆数字。结论为有条件。证据等级：定义与式 (14) 为 A；$\sigma$ 偏低的方向为 B。
 
 Ehret 等 2019 年的综述在 §1.1 把 Bonferroni 校正写成对 $N$ 个样本的 $\chi^2$ 门限（文中记为 $\chi^2_{k;\,1-\alpha/N}$），再改写成 NFA 的语言，并在 §3 把这一统一阈值接到所综述的方法上 [@ehret2019image]。这是综述用法，不是新的控制证明；综述中的对比实验不是晶圆数据。像素相关同样会使 Bonferroni / NFA 的名义水平与实际虚警个数偏离，未验证。结论为有条件。证据等级为 B（综述转写）。
 
@@ -526,7 +526,7 @@ $$ {#eq-whitened-kernel}
 
 US 10,535,131 B2 读了权利要求和说明书 [@maher2020systems]。独立权利要求 1：在参照图上选目标区域，按匹配度量在同一张参照图中找一个或多个比较区域，用参照图上的目标区域和比较区域去遮罩测试图，以测试图中比较区域内像素值的分布定义缺陷阈值，再判定是否有缺陷。说明书另有直接在测试图上确定比较区域、不用参照图的实施例，并写明阈值只基于测试图像素。比较区域不必来自多颗 die 或外部库，权利要求 1 在各一张测试图和参照图下可以成立，也不使用给定的 $S$；没有可匹配的相似结构时方法不成立。对位方面，比较区域是在同一张图内检索的，不是两图配准；按参照图坐标遮罩测试图，等于默认两图已在同一坐标系，两图事先怎么对齐原文未写，不能理解为不需要对位。这是区域自适应阈值，不消除错位，对平移不是不变的；原文没有把亮度不变作为主张；边缘或高变动区用区域统计抬阈值时，约 20 DN 缺陷有被淹没的风险，定量未验证。结论为有条件，证据等级为 B（权利要求与说明书）。
 
-US 2006/0222233 A1 的最后一步是按像素灰度差大于预定值判缺陷（权利要求 6），它在比较前的亚像素位置校正写在 @sec-coshift-linpred。US 2012/0155740 A1 先匹配两图、再对含缺陷信息的像素组调整阈值后比较，归对位 / 阈值线（归类依据权利要求 1，A），机制为 C，全文未读，本稿不下结论 [@samsung2012us20120155740]。
+US 2006/0222233 A1 的最后一步是按像素灰度差大于预定值判缺陷（权利要求 6），它在比较前的亚像素位置校正写在 @sec-coshift-linpred。US 2012/0155740 A1 先匹配两图、再对含缺陷信息的像素组调整阈值后比较，归对位 / 阈值线（归类依据权利要求 1，A），机制为 C，全文未读，本文不下结论 [@samsung2012us20120155740]。
 
 ## 尚未独立验证 {#sec-unverified}
 
