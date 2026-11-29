@@ -1,0 +1,177 @@
+/* Scientific HTML Document — 固定主题（Scientific Journal / Technical Editorial）
+   规则：新文档直接复用本文件；如需扩展，在文档目录追加少量样式，不改动变量体系。
+   不使用：渐变背景、玻璃拟态、卡片堆叠、装饰动画、远程字体。 */
+
+:root {
+  /* 颜色 */
+  --sd-text: #1f2328;          /* 正文 */
+  --sd-text-muted: #57606a;    /* 次要文字、图注 */
+  --sd-bg: #ffffff;            /* 页面背景 */
+  --sd-bg-subtle: #f6f8fa;     /* 代码、表头底色 */
+  --sd-accent: #1f5f8b;        /* 强调色：链接、编号 */
+  --sd-accent-strong: #154462;
+  --sd-border: #d0d7de;        /* 边框、分隔线 */
+  --sd-rule: #8c959f;          /* 表格三线 */
+  /* 字体：仅使用系统字体或可合法分发的本地字体 */
+  --sd-font-body: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun",
+                  "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", serif;
+  --sd-font-heading: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC",
+                     "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --sd-font-code: "JetBrains Mono", "Cascadia Mono", "Consolas", "Noto Sans Mono CJK SC",
+                  "DejaVu Sans Mono", monospace;
+  /* 尺寸与间距 */
+  --sd-font-size: 17px;
+  --sd-line-height: 1.75;
+  --sd-body-width: 860px;
+  --sd-space-1: 0.25rem;
+  --sd-space-2: 0.5rem;
+  --sd-space-3: 1rem;
+  --sd-space-4: 1.5rem;
+  --sd-space-5: 2.5rem;
+  --sd-space-6: 3.5rem;
+  --sd-radius: 3px;
+}
+
+/* ---- 正文 ---- */
+html { font-size: var(--sd-font-size); }
+body {
+  color: var(--sd-text);
+  background: var(--sd-bg);
+  font-family: var(--sd-font-body);
+  line-height: var(--sd-line-height);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+main.content { max-width: var(--sd-body-width); }
+p { margin: 0 0 var(--sd-space-3); text-align: justify; text-justify: inter-ideograph; }
+a { color: var(--sd-accent); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { color: var(--sd-accent-strong); border-bottom-color: currentColor; }
+strong { font-weight: 600; }
+
+/* ---- 标题层级：章节间距明显大于段落间距 ---- */
+h1, h2, h3, h4, h5, h6, .title {
+  font-family: var(--sd-font-heading);
+  color: var(--sd-text);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+h1.title { font-size: 2rem; margin-bottom: var(--sd-space-2); }
+.quarto-title .subtitle { color: var(--sd-text-muted); font-size: 1.15rem; font-weight: 400; }
+h2 { font-size: 1.5rem; margin-top: var(--sd-space-6); margin-bottom: var(--sd-space-3);
+     padding-bottom: var(--sd-space-1); border-bottom: 1px solid var(--sd-border); }
+h3 { font-size: 1.22rem; margin-top: var(--sd-space-5); margin-bottom: var(--sd-space-2); }
+h4 { font-size: 1.05rem; margin-top: var(--sd-space-4); margin-bottom: var(--sd-space-2); }
+.header-section-number { color: var(--sd-accent); margin-right: 0.35em; }
+.quarto-title-meta, .quarto-title-meta-heading { font-family: var(--sd-font-heading); }
+
+/* ---- 目录 ---- */
+#TOC, nav#TOC { font-family: var(--sd-font-heading); font-size: 0.86rem; line-height: 1.5; }
+#TOC .nav-link.active, #TOC a.active { color: var(--sd-accent); font-weight: 600; }
+#toc-title, #TOC > h2 { font-size: 0.9rem; border: 0; margin-top: 0; color: var(--sd-text-muted); }
+
+/* ---- 数学公式 ---- */
+.katex { font-size: 1.06em; }
+.katex-display, span.math.display {
+  margin: var(--sd-space-4) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--sd-space-1) 0;
+}
+.katex-display > .katex { text-align: center; }
+.quarto-xref-equation, span[id^="eq-"] { display: block; }
+
+/* ---- 图片与图注 ---- */
+figure, .quarto-figure { margin: var(--sd-space-4) auto; }
+figure img, .figure img, main img { max-width: 100%; height: auto; }
+figure svg, .quarto-figure svg { max-width: 100%; height: auto; }
+figcaption, .figure-caption, .quarto-float-caption {
+  color: var(--sd-text-muted);
+  font-family: var(--sd-font-heading);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: center;
+  margin-top: var(--sd-space-2);
+}
+.quarto-float-caption-top { text-align: left; margin-bottom: var(--sd-space-2); }
+img.pixelated { image-rendering: pixelated; }   /* 保留实验图像的像素信息 */
+
+/* ---- 表格：学术三线表 ---- */
+table, .table {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  margin: var(--sd-space-3) auto;
+  border-top: 1.5px solid var(--sd-rule);
+  border-bottom: 1.5px solid var(--sd-rule);
+}
+.table > :not(caption) > * > * { padding: 0.4rem 0.75rem; background: transparent; box-shadow: none; }
+thead th { border-bottom: 1px solid var(--sd-rule) !important; font-family: var(--sd-font-heading); font-weight: 600; }
+tbody td, tbody th { border: 0 !important; }
+td.num, th.num { text-align: right; }
+.cell-output-display, .table-responsive, div.sourceCode + table { overflow-x: auto; }
+main table { display: table; max-width: 100%; }
+main .quarto-float table { width: auto; }
+
+/* ---- 代码块 ---- */
+code, pre, kbd { font-family: var(--sd-font-code); }
+code { font-size: 0.88em; color: var(--sd-text); background: var(--sd-bg-subtle); padding: 0.1em 0.3em; border-radius: var(--sd-radius); }
+div.sourceCode, pre.sourceCode, pre {
+  background: var(--sd-bg-subtle);
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+pre code { background: transparent; padding: 0; }
+pre { overflow-x: auto; white-space: pre; }
+.code-copy-button { opacity: 0.7; }
+.listing, .quarto-float-lst { margin: var(--sd-space-4) 0; }
+
+/* ---- 引用块、脚注、参考文献 ---- */
+blockquote { color: var(--sd-text-muted); border-left: 3px solid var(--sd-border); padding: 0 var(--sd-space-3); margin: var(--sd-space-3) 0; font-size: 1rem; }
+.footnotes, section.footnotes { font-size: 0.88rem; border-top: 1px solid var(--sd-border); margin-top: var(--sd-space-5); }
+#refs, .references, #quarto-bibliography { font-size: 0.9rem; line-height: 1.6; }
+.csl-entry { margin-bottom: var(--sd-space-2); }
+.csl-entry:not(:has(.csl-left-margin)) { padding-left: 2em; text-indent: -2em; }   /* 著者-出版年制 */
+.csl-left-margin { float: left; width: 2.4em; }                                   /* 顺序编码制 [n] */
+.csl-right-inline { margin-left: 2.4em; }
+
+/* ---- Callout：保留功能但降低视觉权重，避免滥用 ---- */
+.callout { border-radius: var(--sd-radius); box-shadow: none; border-left-width: 3px; }
+
+/* ---- Mermaid ---- */
+.cell-output-display svg, pre.mermaid-js + svg, div.mermaid svg { max-width: 100%; }
+
+/* ---- 窄屏布局 ---- */
+@media (max-width: 767.98px) {
+  html { font-size: 16px; }
+  p { text-align: left; }
+  h2 { margin-top: var(--sd-space-5); }
+  table, .table { font-size: 0.85rem; display: block; overflow-x: auto; }
+}
+
+/* ---- 打印 / PDF 归档 ---- */
+@media print {
+  html { font-size: 11pt; }
+  body { color: #000; background: #fff; }
+  #quarto-sidebar, #quarto-margin-sidebar, nav#TOC, .code-copy-button, #quarto-back-to-top { display: none !important; }
+  main.content { max-width: none; margin: 0; }
+  a { color: #000; border: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  figure, table, pre, .katex-display { break-inside: avoid; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+}
+
+/* R-001：Mermaid 节点内文字不继承正文两端对齐，避免中文节点字距被拉开 */
+foreignObject p, foreignObject div, foreignObject span { text-align: center; text-justify: auto; }
+
+/* R-001：伪代码行较长，在列表框内自动折行，避免横向滚动（只影响显示，不改源码文本） */
+div.listing pre, div.listing pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- 窄屏（≤ 600px）：略缩小行间公式，公式编号改为跟随公式排列，避免与公式重叠（review-v1 S5） ---- */
+@media (max-width: 600px) {
+  .katex-display > .katex { font-size: 0.92em; }
+  /* 编号跟在公式后面同行排列、随公式一起横向滚动，不再绝对定位压在公式上 */
+  .katex-display > .katex > .katex-html > .katex-tag { position: static; display: inline-block; margin-left: 1.2em; }
+}

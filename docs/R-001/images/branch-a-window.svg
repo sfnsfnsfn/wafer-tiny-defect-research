@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="700" height="320" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13">
+<rect width="700" height="320" fill="#ffffff"/>
+<text x="109.0" y="48.0" text-anchor="middle" font-size="13" fill="#1f2328" font-weight="bold">前向：I(x) 对比 G(x+m)</text>
+<rect x="40" y="60" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="63.0" y="88.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(−1,−1)</text>
+<rect x="86" y="60" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="109.0" y="88.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(−1,0)</text>
+<rect x="132" y="60" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="155.0" y="88.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(−1,1)</text>
+<rect x="40" y="106" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="63.0" y="134.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(0,−1)</text>
+<rect x="86" y="106" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="109.0" y="134.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(0,0)</text>
+<rect x="132" y="106" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="155.0" y="134.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(0,1)</text>
+<rect x="40" y="152" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="63.0" y="180.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(1,−1)</text>
+<rect x="86" y="152" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="109.0" y="180.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(1,0)</text>
+<rect x="132" y="152" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="155.0" y="180.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(1,1)</text>
+<text x="109.0" y="220.0" text-anchor="middle" font-size="12" fill="#57606a" font-weight="normal">9 个差 d_m = I(x) − G(x+m)</text>
+<text x="329.0" y="48.0" text-anchor="middle" font-size="13" fill="#1f2328" font-weight="bold">反向：I(x+m) 对比 G(x)</text>
+<rect x="260" y="60" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="283.0" y="88.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(−1,−1)</text>
+<rect x="306" y="60" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="329.0" y="88.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(−1,0)</text>
+<rect x="352" y="60" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="375.0" y="88.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(−1,1)</text>
+<rect x="260" y="106" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="283.0" y="134.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(0,−1)</text>
+<rect x="306" y="106" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="329.0" y="134.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(0,0)</text>
+<rect x="352" y="106" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="375.0" y="134.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(0,1)</text>
+<rect x="260" y="152" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="283.0" y="180.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(1,−1)</text>
+<rect x="306" y="152" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="329.0" y="180.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(1,0)</text>
+<rect x="352" y="152" width="46" height="46" fill="#dbe7f0" stroke="#8c959f"/>
+<text x="375.0" y="180.0" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="normal">(1,1)</text>
+<text x="329.0" y="220.0" text-anchor="middle" font-size="12" fill="#57606a" font-weight="normal">9 个差 I(x+m) − G(x)</text>
+<text x="470.0" y="70.0" text-anchor="start" font-size="12" fill="#1f2328" font-weight="normal">符号门（每个方向单独判断）：</text>
+<text x="470.0" y="90.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  9 个差全 &gt; 0 → 亮侧候选</text>
+<text x="470.0" y="110.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  9 个差全 &lt; 0 → 暗侧候选</text>
+<text x="470.0" y="130.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  符号不一致 → 该方向记 0</text>
+<text x="470.0" y="150.0" text-anchor="start" font-size="12" fill="#1f2328" font-weight="normal">统计量：</text>
+<text x="470.0" y="170.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  幅度 = min_m |差| / σ_d(x)</text>
+<text x="470.0" y="190.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  （再做 QF 亚像素修正）</text>
+<text x="470.0" y="210.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  z⁺ / z⁻ = 两方向中通过</text>
+<text x="470.0" y="230.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  对应符号门者的较大值</text>
+<text x="470.0" y="250.0" text-anchor="start" font-size="12" fill="#1f2328" font-weight="normal">分母固定取 σ_d(x)：</text>
+<text x="470.0" y="270.0" text-anchor="start" font-size="12" fill="#57606a" font-weight="normal">  本任务设计选择</text>
+<text x="350.0" y="306.0" text-anchor="middle" font-size="12" fill="#57606a" font-weight="normal">r = 1；m = (行偏移, 列偏移)，|m|∞ ≤ 1。QF 还会读到 m* ± 1，因此边距为 r + 1 = 2 px。</text>
+</svg>
