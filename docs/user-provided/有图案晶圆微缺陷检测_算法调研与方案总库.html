@@ -1,0 +1,4552 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有图案晶圆微缺陷检测（非深度学习）：算法调研与方案总库</title>
+<style>
+  :root,
+  [data-theme="light"] {
+    --bg: #faf9f6;
+    --bg-subtle: #f3f1eb;
+    --surface: #ffffff;
+    --surface-2: #f4f2ec;
+    --surface-hover: #f8f6f1;
+    --border: #e5e2d9;
+    --border-strong: #c8c3b6;
+    --grid-line: rgba(15, 76, 129, 0.055);
+
+    --text: #161f2c;
+    --text-muted: #4b5563;
+    --text-light: #6b7280;
+    --ink-badge-bg: #1c2838;
+    --ink-badge-fg: #f8fafc;
+
+    --accent: #0f4c81;
+    --accent-soft: #eef5fb;
+    --accent-border: #bdd6ec;
+    --accent-ring: rgba(15, 76, 129, 0.16);
+
+    --ok: #166534;
+    --ok-soft: #edf9f1;
+    --ok-border: #b5e2c5;
+    --warn: #9a4a06;
+    --warn-soft: #fdf6e9;
+    --warn-border: #edd09a;
+    --risk: #b91c1c;
+    --risk-soft: #fef2f2;
+    --risk-border: #f5c2c2;
+    --obs: #3f3d8a;
+    --obs-soft: #f2f3fc;
+    --obs-border: #c9ccee;
+    --slate-soft: #f1f3f5;
+    --slate-border: #cfd5dc;
+
+    --formula-bg: #f6f8fa;
+    --formula-text: #102033;
+    --code-bg: #151c28;
+    --code-fg: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(22, 31, 44, 0.05);
+    --shadow-md: 0 6px 16px rgba(22, 31, 44, 0.08);
+    --shadow-lg: 0 14px 32px rgba(22, 31, 44, 0.14);
+
+    --r-1: 5px;
+    --r-2: 8px;
+    --sidebar-w: 276px;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif;
+    --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --font-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #10151d;
+    --bg-subtle: #151c27;
+    --surface: #17202d;
+    --surface-2: #1e2938;
+    --surface-hover: #222f41;
+    --border: #283548;
+    --border-strong: #41546f;
+    --grid-line: rgba(88, 180, 246, 0.06);
+
+    --text: #e6edf5;
+    --text-muted: #aab8ca;
+    --text-light: #7f91a8;
+    --ink-badge-bg: #2a3c54;
+    --ink-badge-fg: #f1f5f9;
+
+    --accent: #58b4f6;
+    --accent-soft: rgba(56, 152, 236, 0.14);
+    --accent-border: rgba(88, 180, 246, 0.34);
+    --accent-ring: rgba(88, 180, 246, 0.24);
+
+    --ok: #6ee7a0;
+    --ok-soft: rgba(34, 197, 94, 0.13);
+    --ok-border: rgba(110, 231, 160, 0.30);
+    --warn: #f6c46d;
+    --warn-soft: rgba(245, 158, 11, 0.13);
+    --warn-border: rgba(246, 196, 109, 0.32);
+    --risk: #fca5a5;
+    --risk-soft: rgba(239, 68, 68, 0.15);
+    --risk-border: rgba(252, 165, 165, 0.34);
+    --obs: #b4b9fb;
+    --obs-soft: rgba(99, 102, 241, 0.16);
+    --obs-border: rgba(180, 185, 251, 0.32);
+    --slate-soft: rgba(148, 163, 184, 0.12);
+    --slate-border: rgba(148, 163, 184, 0.30);
+
+    --formula-bg: #111924;
+    --formula-text: #dce8f6;
+    --code-bg: #0b1017;
+    --code-fg: #dbe4ef;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.38);
+    --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.52);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 15px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    z-index: 120;
+    pointer-events: none;
+  }
+
+  .mobile-nav-btn {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 95;
+    padding: 6px 12px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 28, 0.45);
+    z-index: 88;
+  }
+  .drawer-backdrop.open { display: block; }
+
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 90;
+  }
+  .sidebar-header {
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-brand-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sidebar-brand {
+    font-size: 13.8px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.42;
+  }
+  .sidebar-brand small {
+    display: block;
+    font-weight: 500;
+    color: var(--text-light);
+    font-size: 11.5px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .theme-toggle svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 24px;
+  }
+  .nav-group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    margin: 14px 0 5px 10px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    margin: 1px 0;
+    border-radius: var(--r-1);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .nav-link:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .nav-link.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-sub {
+    padding-left: 20px;
+    font-size: 12.4px;
+  }
+  .nav-count {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: var(--r-1);
+    background: var(--surface-2);
+    color: var(--text-light);
+    flex-shrink: 0;
+  }
+  .nav-link.active .nav-count {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .sidebar-footer {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 40px 88px;
+  }
+
+  /* Header & Instrument KPI Strip (Hairline-divided, zero decorative gradient) */
+  .doc-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .doc-header h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .doc-lead {
+    margin: 0 0 14px;
+    max-width: 72ch;
+    font-size: 14.5px;
+    color: var(--text-muted);
+  }
+  .doc-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 12.4px;
+    color: var(--text-light);
+    margin-bottom: 18px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-2);
+    overflow: hidden;
+  }
+  .kpi-cell {
+    padding: 12px 16px;
+    border-right: 1px solid var(--border);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .kpi-val.is-key { color: var(--accent); }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 3px;
+  }
+
+  /* Visual Explainer Figure Frames */
+  figure.ve-fig {
+    margin: 18px 0 26px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-2);
+    overflow: hidden;
+  }
+  .ve-fig-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 15px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .ve-fig-tag {
+    font-family: var(--font-mono);
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ve-fig-tag span {
+    color: var(--accent);
+    margin-right: 6px;
+  }
+  .ve-stage {
+    padding: 14px 16px;
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    overflow-x: auto;
+  }
+  .ve-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+  figure.ve-fig figcaption {
+    padding: 10px 15px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--surface);
+    line-height: 1.55;
+  }
+  figure.ve-fig figcaption strong {
+    color: var(--text);
+  }
+
+  /* SVG Semantic Classes */
+  .svg-bnd { fill: none; stroke: var(--border-strong); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .svg-bnd-t { fill: var(--text-light); font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+  .svg-node { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.4; cursor: pointer; transition: stroke 0.15s, fill 0.15s; }
+  .svg-node:hover, .svg-node.is-linked { stroke: var(--accent); fill: var(--accent-soft); stroke-width: 2; }
+  .svg-node.is-key { stroke: var(--accent); stroke-width: 2; }
+  .svg-node.is-ok { stroke: var(--ok); fill: var(--ok-soft); }
+  .svg-node.is-warn { stroke: var(--warn); fill: var(--warn-soft); }
+  .svg-node.is-risk { stroke: var(--risk); fill: var(--risk-soft); }
+  .svg-edge { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+  .svg-edge.is-hot { stroke: var(--accent); stroke-width: 2.3; }
+  .svg-edge.is-dash { stroke-dasharray: 4 3; }
+  .svg-t { fill: var(--text); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; pointer-events: none; }
+  .svg-sub { fill: var(--text-muted); font-family: var(--font-sans); font-size: 11px; pointer-events: none; }
+  .svg-mono { fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; pointer-events: none; }
+  .svg-verb { fill: var(--text-light); font-family: var(--font-sans); font-size: 11px; }
+  .svg-dim-ext { stroke: var(--border-strong); stroke-width: 1; }
+  .svg-dim-ln { stroke: var(--accent); stroke-width: 1.4; }
+  .svg-dim-t { fill: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-anchor: middle; }
+  .svg-co-bg { fill: var(--ink-badge-bg); }
+  .svg-co-t { fill: var(--ink-badge-fg); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+  /* Before/After Toggle & Stepper Controls */
+  .ve-toggle-group {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-1);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .ve-toggle-btn {
+    padding: 4px 11px;
+    border: none;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ve-toggle-btn:last-child { border-right: none; }
+  .ve-toggle-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+  }
+  figure[data-view="before"] .only-after { display: none; }
+  figure[data-view="after"] .only-before { display: none; }
+
+  /* P1-P5 Small Multiples Grid */
+  .multiples-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 22px;
+  }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-2);
+    padding: 10px 11px 11px;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+    text-align: left;
+  }
+  .case-card:hover, .case-card.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .case-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .case-title {
+    font-size: 12.6px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .case-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--r-1);
+  }
+  .case-note {
+    margin-top: 6px;
+    font-size: 11.4px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    line-height: 1.4;
+  }
+
+  /* Verification Stage Stepper Detail Strip */
+  .stage-detail {
+    padding: 12px 15px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 13.3px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Sections & Typography */
+  section {
+    margin-bottom: 42px;
+    scroll-margin-top: 24px;
+  }
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 20.5px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+  }
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: var(--r-1);
+    background: var(--ink-badge-bg);
+    color: var(--ink-badge-fg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  h3 {
+    font-size: 15.6px;
+    font-weight: 700;
+    margin: 26px 0 10px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    scroll-margin-top: 124px;
+  }
+  .sub-count-pill {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.4px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: var(--r-1);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+  }
+  p { margin: 0 0 12px; max-width: 76ch; }
+  ul, ol { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+  li { margin-bottom: 5px; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.87em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  a { color: var(--accent); }
+
+  /* Clean Callouts (No colored sidebar per visual-explainer style guide) */
+  .callout {
+    border-radius: var(--r-2);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+  }
+  .callout-obs {
+    background: var(--obs-soft);
+    border-color: var(--obs-border);
+  }
+  .callout-warn {
+    background: var(--warn-soft);
+    border-color: var(--warn-border);
+  }
+  .callout-info {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .callout-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  /* Status Chips: Shape + Word (never color alone) */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--r-1);
+    font-size: 11.4px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    line-height: 1.35;
+  }
+  .st-mark {
+    font-size: 9px;
+    line-height: 1;
+  }
+  .b-obs { background: var(--obs-soft); color: var(--obs); border-color: var(--obs-border); }
+  .b-verified { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .b-abstract { background: var(--risk-soft); color: var(--risk); border-color: var(--risk-border); }
+  .b-patent { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .b-eng { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .b-tier-1 { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .b-tier-2 { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .b-tier-3 { background: var(--slate-soft); color: var(--text-muted); border-color: var(--slate-border); }
+  .b-prob { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); font-family: var(--font-mono); font-size: 11px; }
+
+  /* Ref chips */
+  .ref-chip {
+    display: inline-block;
+    padding: 1px 7px;
+    margin: 2px 4px 2px 0;
+    border-radius: var(--r-1);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11.6px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ref-chip:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Floating Ref Tooltip */
+  .ref-tooltip {
+    position: fixed;
+    z-index: 200;
+    max-width: 360px;
+    padding: 10px 13px;
+    border-radius: var(--r-2);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .ref-tooltip.show { opacity: 1; transform: translateY(0); }
+  .ref-tooltip-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+  .ref-tooltip-title { font-weight: 700; color: var(--text); font-size: 13px; }
+  .ref-tooltip-desc {
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-2);
+    margin: 12px 0 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.4px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 10px 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    font-size: 12.6px;
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-hover); }
+
+  /* Scoped Workbench Toolbar (Solid surface, crisp hairline, no glassmorphism) */
+  .kb-workbench { position: relative; }
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-2);
+    padding: 12px 15px;
+    margin: 4px 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    box-shadow: var(--shadow-md);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 34px 7px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-1);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.4px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--text-light); }
+  .search-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+  }
+  .search-clear {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    width: 22px;
+    height: 22px;
+    border-radius: var(--r-1);
+    cursor: pointer;
+    font-size: 13px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.visible { display: inline-flex; }
+  .search-clear:hover { background: var(--accent); color: #fff; }
+
+  .view-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-1);
+    padding: 2px;
+  }
+  .seg-btn {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .mini-btn {
+    padding: 5px 10px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .reset-btn {
+    display: none;
+    padding: 4px 10px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--risk-border);
+    background: var(--risk-soft);
+    color: var(--risk);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .reset-btn.visible { display: inline-flex; }
+
+  .filter-label {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-right: 2px;
+  }
+  .filter-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border-strong);
+    margin: 0 4px;
+  }
+  .pill-btn {
+    padding: 4px 10px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .pill-btn:hover { background: var(--surface-2); color: var(--text); }
+  .pill-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .filter-summary {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-light);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* Collapsible Entry Cards (Clean hairline framing, NO colored left bar on rounded card) */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2);
+    overflow: hidden;
+    scroll-margin-top: 132px;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+  .card.pulse {
+    box-shadow: 0 0 0 3px var(--accent-ring);
+    border-color: var(--accent);
+  }
+  .card-summary-zone {
+    padding: 13px 18px 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-summary-zone:hover { background: var(--surface-hover); }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .card-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--r-1);
+    background: var(--ink-badge-bg);
+    color: var(--ink-badge-fg);
+  }
+  .card-title {
+    font-size: 14.8px;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+    min-width: 220px;
+    line-height: 1.4;
+  }
+  .card-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 11.6px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .card-summary-zone:hover .card-toggle-btn {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .card-chevron {
+    display: inline-block;
+    transition: transform 0.16s ease;
+    font-size: 10px;
+  }
+  .card.is-expanded .card-chevron { transform: rotate(180deg); }
+  .card-meta {
+    font-size: 12.5px;
+    color: var(--text-light);
+    line-height: 1.55;
+  }
+  .card-preview {
+    margin-top: 7px;
+    font-size: 13.3px;
+    color: var(--text-muted);
+    line-height: 1.58;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card.is-expanded .card-preview { display: none; }
+
+  .card-body {
+    display: none;
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .card.is-expanded .card-body { display: block; }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px 16px;
+    font-size: 13.6px;
+    align-items: start;
+  }
+  .field-label {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 12.3px;
+    padding-top: 3px;
+  }
+  .formula-box {
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-1);
+    padding: 8px 13px;
+    margin: 0 0 6px;
+    font-family: var(--font-math);
+    font-size: 14.5px;
+    color: var(--formula-text);
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+  .formula-box:last-child { margin-bottom: 0; }
+  .boundary-box {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--r-1);
+    padding: 8px 12px;
+    font-size: 13.3px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .card-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ext-link {
+    font-size: 12.2px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 3px 9px;
+    border-radius: var(--r-1);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+  }
+  .ext-link:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .eq-banner {
+    background: var(--formula-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-2);
+    padding: 13px 18px;
+    margin: 12px 0;
+    font-family: var(--font-math);
+    font-size: 17px;
+    color: var(--formula-text);
+    text-align: center;
+  }
+
+  .code-block-wrap { position: relative; margin: 10px 0 18px; }
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 11px;
+    font-size: 12px;
+    border-radius: var(--r-1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.10);
+    color: #f1f5f9;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .copy-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  pre {
+    margin: 0;
+    padding: 15px 17px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12.4px;
+    line-height: 1.58;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 26px;
+    color: var(--text-light);
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--r-2);
+    font-size: 13.4px;
+  }
+
+  .back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 60;
+    padding: 8px 13px;
+    border-radius: var(--r-1);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.4px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .back-to-top:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  @media (max-width: 1040px) {
+    .mobile-nav-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      box-shadow: var(--shadow-lg);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { padding: 54px 18px 68px; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-cell { border-bottom: 1px solid var(--border); }
+    .multiples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field-grid { grid-template-columns: 1fr; gap: 4px; }
+    .field-label { margin-top: 8px; }
+    .filter-divider { display: none; }
+  }
+  @media (max-width: 600px) {
+    .multiples-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    :root, [data-theme="dark"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f5f5f5;
+      --text: #111827;
+      --text-muted: #374151;
+      --text-light: #4b5563;
+      --border: #d1d5db;
+      --border-strong: #9ca3af;
+      --formula-bg: #f9fafb;
+      --formula-text: #111827;
+    }
+    .sidebar, .toolbar, .copy-btn, .mobile-nav-btn, .back-to-top, .reading-progress, .ref-tooltip, .card-toggle-btn, .ve-toggle-group { display: none !important; }
+    .main { max-width: none; padding: 0; }
+    .card, figure.ve-fig { break-inside: avoid; box-shadow: none; }
+    .card-body { display: block !important; }
+    .card-preview { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<button class="mobile-nav-btn" id="mobile-nav-btn" type="button" aria-label="打开目录">目录导航</button>
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="目录导航">
+    <div class="sidebar-header">
+      <div class="sidebar-brand-row">
+        <div class="sidebar-brand">
+          有图案晶圆微缺陷检测<br>算法调研与方案总库
+          <small>Rev 3.2 / 图解工作台版</small>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" title="切换亮色 / 暗色模式" aria-label="切换亮色或暗色主题">
+          <svg id="theme-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <span id="theme-label">暗色</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-group-title">基线与规范</div>
+      <a class="nav-link" href="#sec-0"><span>0. 定位、真实性与扩充规范</span></a>
+      <a class="nav-link" href="#sec-1"><span>1. 业务背景与现场实证</span></a>
+      <a class="nav-link" href="#sec-2"><span>2. 需求背景与 8 项约束</span></a>
+      <a class="nav-link nav-sub" href="#sec-2-2"><span>2.2 统一术语与符号消解</span></a>
+      <a class="nav-link" href="#sec-3"><span>3. 检测问题全景地图</span><span class="nav-count" id="nav-cnt-prob">5</span></a>
+
+      <div class="nav-group-title">双层知识库（可检索）</div>
+      <a class="nav-link" href="#sec-4"><span>4. 算法资料库（忠于原文）</span></a>
+      <a class="nav-link nav-sub" href="#sec-4-1"><span>4.1 学术文献（R / L）</span><span class="nav-count" id="nav-cnt-papers">33</span></a>
+      <a class="nav-link nav-sub" href="#sec-4-2"><span>4.2 专利资料（PAT）</span><span class="nav-count" id="nav-cnt-patents">20</span></a>
+      <a class="nav-link" href="#sec-5"><span>5. 工程候选方案库</span></a>
+      <a class="nav-link nav-sub" href="#sec-5-1"><span>5.1 首轮必测（SOL-01–05）</span><span class="nav-count" id="nav-cnt-t1">5</span></a>
+      <a class="nav-link nav-sub" href="#sec-5-2"><span>5.2 按需补充（SOL-06–09）</span><span class="nav-count" id="nav-cnt-t2">4</span></a>
+      <a class="nav-link nav-sub" href="#sec-5-3"><span>5.3 本阶段裁剪（SOL-10–12）</span><span class="nav-count" id="nav-cnt-t3">3</span></a>
+
+      <div class="nav-group-title">验证与长期演进</div>
+      <a class="nav-link" href="#sec-6"><span>6. 验证设计与 FROC 框架</span></a>
+      <a class="nav-link" href="#app-a"><span>附录 A：五份源稿溯源台账</span></a>
+      <a class="nav-link" href="#app-b"><span>附录 B：后续扩充标准模板</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>单文件离线 HTML</span>
+      <span>按 <span class="kbd">/</span> 检索</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="doc-header">
+      <div class="doc-kicker">传统视觉与统计信号处理 / 非深度学习 / 100% 离线单文件知识库</div>
+      <h1>有图案晶圆微缺陷检测：算法调研与方案总库</h1>
+      <p class="doc-lead">不改动现有 Golden/Sigma 离线训练、无光学 PSF 标定条件下，面向 8-bit 混合图案中 1–5 px（20 DN 峰值）微缺陷的传统检测路线图与可扩充资料库。</p>
+      <div class="doc-meta-strip">
+        <span>更新日期：2026-11-27</span>
+        <span>版本：Rev 3.2</span>
+        <span>阶段：方案调研与持续扩充（未执行量产验收，不构成专利 FTO 法律意见）</span>
+      </div>
+      <div class="kpi-strip" id="hero-stats">
+        <div class="kpi-cell"><div class="kpi-val" id="stat-papers">33</div><div class="kpi-label">学术文献条目（25 项 DOI）</div></div>
+        <div class="kpi-cell"><div class="kpi-val" id="stat-patents">20</div><div class="kpi-label">专利技术条目（27 项公开号）</div></div>
+        <div class="kpi-cell"><div class="kpi-val is-key" id="stat-sol-t1">5</div><div class="kpi-label">首轮必测主线方案（CUDA）</div></div>
+        <div class="kpi-cell"><div class="kpi-val" id="stat-sol-all">12</div><div class="kpi-label">沉淀工程方案总数（含裁剪）</div></div>
+      </div>
+    </header>
+
+    <!-- Fig. 1: First-Viewport System Architecture & Data Flow -->
+    <figure class="ve-fig" id="fig-arch">
+      <div class="ve-fig-bar">
+        <div class="ve-fig-tag"><span>Fig. 1</span>首轮必测架构总览：单 Golden+Sigma 输入到同尺寸二值 Mask</div>
+        <span style="font-size:12px;color:var(--text-light);">点击图中方案节点可直接展开并跳转至对应卡片</span>
+      </div>
+      <div class="ve-stage">
+        <svg viewBox="0 0 920 278" role="img" aria-label="从固定在线输入经三条检测主线输出同尺寸二值 Mask 的架构图">
+          <defs>
+            <marker id="arr-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--border-strong)"/>
+            </marker>
+            <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <!-- Zone 1: Fixed Online Input -->
+          <rect class="svg-bnd" x="14" y="16" width="172" height="244" rx="6"/>
+          <text class="svg-bnd-t" x="24" y="33">在线固定输入（不改训练）</text>
+
+          <rect class="svg-node" x="28" y="48" width="144" height="54" rx="5"/>
+          <text class="svg-t" x="40" y="70">待测图 I(x)</text>
+          <text class="svg-sub" x="40" y="88">8-bit / 全程不重采样</text>
+
+          <rect class="svg-node" x="28" y="116" width="144" height="54" rx="5"/>
+          <text class="svg-t" x="40" y="138">单 Golden G(x)</text>
+          <text class="svg-sub" x="40" y="156">多 Die MAD 统计均值</text>
+
+          <rect class="svg-node is-warn" x="28" y="184" width="144" height="62" rx="5"/>
+          <text class="svg-t" x="40" y="205">残差 Sigma S_D</text>
+          <text class="svg-sub" x="40" y="222">已含整体对位与拼图误差</text>
+          <text class="svg-sub" x="40" y="237">禁止叠加 σ_align²</text>
+
+          <!-- Zone 2: Three First-Round Parallel Channels (CUDA) -->
+          <rect class="svg-bnd" x="234" y="16" width="388" height="244" rx="6"/>
+          <text class="svg-bnd-t" x="246" y="33">首轮必测三类并行通道（零光学 PSF / CUDA GPU 友好）</text>
+
+          <!-- Track A: Cross-image outer ring -->
+          <g class="fig-jump" data-jump="SOL-01">
+            <rect class="svg-node is-key" x="248" y="46" width="214" height="62" rx="5"/>
+            <text class="svg-t" x="260" y="67">SOL-01  CGRR 外围环配准</text>
+            <text class="svg-sub" x="260" y="84">外围 A 搜位移 + 亮度回归</text>
+            <text class="svg-mono" x="260" y="99">O(NK) BoxSum / 中心 C 留出</text>
+          </g>
+          <g class="fig-jump" data-jump="SOL-04">
+            <rect class="svg-node" x="476" y="46" width="132" height="62" rx="5"/>
+            <text class="svg-t" x="488" y="67">SOL-04  DTCWT</text>
+            <text class="svg-sub" x="488" y="84">多尺度复相位</text>
+            <text class="svg-mono" x="488" y="99">稳健共享位移 t̂</text>
+          </g>
+
+          <!-- Track B: Self-reference & Stable pairs -->
+          <g class="fig-jump" data-jump="SOL-02">
+            <rect class="svg-node" x="248" y="122" width="170" height="58" rx="5"/>
+            <text class="svg-t" x="260" y="143">SOL-02  稳定配对</text>
+            <text class="svg-sub" x="260" y="160">Golden 离线预选偏移</text>
+            <text class="svg-mono" x="260" y="173">待测图取样估亮度</text>
+          </g>
+          <g class="fig-jump" data-jump="SOL-03">
+            <rect class="svg-node" x="432" y="122" width="176" height="58" rx="5"/>
+            <text class="svg-t" x="444" y="143">SOL-03  中心留出 NLM</text>
+            <text class="svg-sub" x="444" y="160">同图相似块 + 外围迁移</text>
+            <text class="svg-mono" x="444" y="173">抗划伤方向分组</text>
+          </g>
+
+          <!-- Track C: Low-assumption Max-tree -->
+          <g class="fig-jump" data-jump="SOL-05">
+            <rect class="svg-node is-ok" x="248" y="194" width="360" height="52" rx="5"/>
+            <text class="svg-t" x="260" y="215">SOL-05  Max-tree 灰度面积 / bbox 开闭残差</text>
+            <text class="svg-sub" x="260" y="234">不依赖跨图对齐 / 专攻大划伤旁或叠加其上的 1–5 px 独立极值点</text>
+          </g>
+
+          <!-- Zone 3: Scoring & Binary Mask Output -->
+          <rect class="svg-bnd" x="670" y="16" width="236" height="244" rx="6"/>
+          <text class="svg-bnd-t" x="682" y="33">残差判定与 Mask 契约</text>
+
+          <rect class="svg-node" x="684" y="52" width="208" height="72" rx="5"/>
+          <text class="svg-t" x="696" y="73">float 有符号残差 r(x)</text>
+          <text class="svg-sub" x="696" y="91">亮 / 暗双极性分别重标定</text>
+          <text class="svg-sub" x="696" y="108">过曝截顶区仅保留暗侧判定</text>
+
+          <rect class="svg-node is-key" x="684" y="168" width="208" height="74" rx="5"/>
+          <text class="svg-t" x="696" y="190">同尺寸二值缺陷 Mask</text>
+          <text class="svg-sub" x="696" y="208">禁止最小面积 &gt;1 px 删孤点</text>
+          <text class="svg-mono" x="696" y="226">评估：固定误报下缺陷级 FROC</text>
+
+          <!-- Edges with verbs -->
+          <path class="svg-edge is-hot" d="M 172 75 H 248" marker-end="url(#arr-a)"/>
+          <text class="svg-verb" x="188" y="68">原图输入</text>
+
+          <path class="svg-edge is-hot" d="M 172 143 H 214 V 75 H 248" marker-end="url(#arr-a)"/>
+          <path class="svg-edge" d="M 214 143 V 151 H 248" marker-end="url(#arr-m)"/>
+          <path class="svg-edge is-dash" d="M 172 215 H 214 V 96 H 248" marker-end="url(#arr-m)"/>
+          <path class="svg-edge" d="M 196 75 V 220 H 248" marker-end="url(#arr-m)"/>
+
+          <path class="svg-edge is-hot" d="M 608 77 H 684" marker-end="url(#arr-a)"/>
+          <text class="svg-verb" x="615" y="70">外围预测</text>
+          <path class="svg-edge" d="M 608 151 H 646 V 96 H 684" marker-end="url(#arr-m)"/>
+          <path class="svg-edge" d="M 608 220 H 646 V 108 H 684" marker-end="url(#arr-m)"/>
+
+          <path class="svg-edge is-hot" d="M 788 124 V 168" marker-end="url(#arr-a)"/>
+          <text class="svg-verb" x="796" y="150">无开运算合成</text>
+        </svg>
+      </div>
+      <figcaption><strong>图 1 结论：</strong>固定在线输入为单张 <code>Golden + Sigma</code>，三条并行主线全部遵循「不平滑待测原图、外围定参考、中心留出打分」，汇总为 float 双极性残差后输出同尺寸二值 Mask。</figcaption>
+    </figure>
+
+    <!-- Section 0 -->
+    <section id="sec-0">
+      <div class="sec-kicker">SCOPE AND EVIDENCE RULES</div>
+      <h2><span class="sec-num">0</span>文档定位、证据真实性规范与扩充准入规则</h2>
+      <p>本文档用于编码实现前的算法调研与方案沉淀，并支持后续持续扩充。前两章固定业务背景与需求约束，第 3 章按检测问题建立索引，第 4 章与第 5 章把一手文献/专利资料和本项目工程方案分开存放，以唯一编号（<code>R1–R8</code>、<code>L01–L25</code>、<code>PAT-01–20</code>、<code>SOL-01–12</code>）交叉关联。</p>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">
+          <span class="badge b-obs"><span class="st-mark">◆</span>标定片观察</span>
+          <span class="badge b-verified"><span class="st-mark">●</span>原文已核查</span>
+          <span class="badge b-abstract"><span class="st-mark">▲</span>仅摘要核查</span>
+          <span class="badge b-patent"><span class="st-mark">■</span>专利实施例</span>
+          <span class="badge b-eng"><span class="st-mark">◎</span>工程方案</span>
+          <span>真实性红线（后续扩充须逐条遵守）</span>
+        </div>
+        <ul style="margin:6px 0 0 18px;padding:0;font-size:13.5px;">
+          <li>资料与改造分开写：第 4 章只记录论文和专利原貌、实测模态与局限；面向本项目的改写（如中心留出、外围亮度迁移、结构张量替代 DLA）全部归入第 5 章并标注 <code>工程方案</code>。</li>
+          <li>不跨模态外推指标：SEM 晶圆（R2/R3/L19）、电子基板（L12）、织物（L17）与医学影像（L22）的噪声模型、PSF 和尺度均不同于光学 AOI，原文献检出率不能直接作为本项目预期。</li>
+          <li>不把摘要当复现：仅看过摘要的论文（如 R7）标为 <code>仅摘要核查</code>，补齐全文前不补写或推演原公式。</li>
+          <li>专利不等于量产也不构成 FTO：专利公开不代表全部实施例已量产，本文不做权利要求法律解释，自由实施（FTO）须由专利律师核查。</li>
+        </ul>
+      </div>
+
+      <p style="font-size:13.4px;color:var(--text-muted);">
+        持续扩充方式：文件底部的 <code>&lt;script id="kb-data" type="application/json"&gt;</code> 驱动全部卡片与统计数。新增论文、专利或方案时，复制<a href="#app-b">附录 B</a>的 JSON 模板追加到对应数组末尾并保存，重新双击打开 HTML 即可刷新计数、全景地图与跳转。
+      </p>
+    </section>
+
+    <!-- Section 1 -->
+    <section id="sec-1">
+      <div class="sec-kicker">BUSINESS CONTEXT AND LOCAL OBSERVATION</div>
+      <h2><span class="sec-num">1</span>业务背景与现场实证</h2>
+      <h3>1.1 产线成像与现有 Golden / Sigma 生成机制</h3>
+      <p>检测对象是有图案晶圆（Patterned Wafer），版图以混合结构为主：既有规则接触孔、栅线阵列，也有非周期逻辑线、线端、拐角和孤立通孔，合法细小结构本身可能只有数像素。产线现有在线基础如下：</p>
+      <ul>
+        <li>参考模板（<code>Golden</code>）：多张正常 Die 经整体亚像素对位并按 MAD 剔除异常后平均得到。在线仅输入单张 <code>Golden</code>，本阶段不改动离线 Golden / Sigma 训练逻辑。</li>
+        <li>残差标准差图（<code>Sigma</code>）：与 Golden 同链路生成，为多 Die 整体亚像素对位后的逐像素 MAD/截尾标准差，因此已包含残余局部位移、拼图误差与正常工艺波动（强边缘附近正常或偏大），线上直接使用。</li>
+        <li>线上干扰组合：完成整体对位后，拼图拼接处和局部非刚性形变区仍残留 &gt;1 px 局部或拼图错位，叠加明显亮度漂移与偶发局部过曝光。直接差分容易在正常强边缘成片误报，或因亮度差掩盖 20 DN 微缺陷；同一滑窗内还可能并存大划伤、大污染斑与邻近 1–5 px 微缺陷。</li>
+      </ul>
+
+      <div class="callout callout-obs">
+        <div class="callout-title"><span class="badge b-obs"><span class="st-mark">◆</span>标定片观察</span>本地实证：带人工缺陷 pattern 标定片的 NLM 残差现象</div>
+        <p style="margin:4px 0 8px;">在带人工缺陷的 pattern 标定片上做过一次本地测试：待测图减去非局部均值输出后的差图 <code>I − NLM(I)</code> 保留了小缺陷（来源：D1、D5）。</p>
+        <ul style="margin:0 0 0 18px;padding:0;font-size:13.4px;">
+          <li>支持的机理方向：NLM 按图块相似度加权平均，可在同图重复纹理上重建正常线路并保留孤立异常，对应本库中的同图自参考与中心留出路线（见 <a class="ref-chip" href="#card-SOL-03">SOL-03</a>、<a class="ref-chip" href="#card-R1">R1</a>、<a class="ref-chip" href="#card-L01">L01</a>）。</li>
+          <li>证据边界：这只是一次定性观察。具体参数、缺陷峰值保留率、合法细小图案在差图中的响应幅度，以及量产物料误报/漏检率均未知；目前也无法拆分「缓变亮度消除」与「图案自相似重建」各自贡献。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="sec-2">
+      <div class="sec-kicker">REQUIREMENTS, CONSTRAINTS AND GEOMETRY</div>
+      <h2><span class="sec-num">2</span>需求背景、已对齐基线约束与统一符号规范</h2>
+
+      <h3>2.1 已对齐的 8 项业务与工程基线约束</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>基线约束项</th><th>已对齐结论</th><th>对算法选型与建模的直接约束</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>图像位深与 20 DN 定义</td><td>8-bit（0–255）；20 DN 指扣除正常背景后的单像素峰值差（后续按实测校核）</td><td>平方距离与正则参数（τ<sub>ker</sub>, λ<sub>gf</sub>, v<sub>min</sub>）锚定 8-bit；1 px 峰值能量仅 400 DN²，必须中心留出</td></tr>
+<tr><td>2</td><td>Golden 生成与参考可得性</td><td>多 Die 经 MAD 剔除异常后的统计平均图；在线仅输单张 Golden+Sigma，暂不改离线训练逻辑</td><td>多参考 Die、层级 Golden 与大规模离线样元/字典库本阶段后置；聚焦仅用 (I, G, Sigma) 或由 Golden 离线派生的方案</td></tr>
+<tr><td>3</td><td>Sigma 真实语义</td><td>多 Die 经整体亚像素对位后逐像素 MAD/截尾标准差（已含残余局部位移、拼图误差与工艺波动，强边缘正常或稍大），线上直接使用</td><td>禁止机械叠加 σ<sub>align</sub>²（防重复计入）；新残差下原始 Sigma 作不稳定参考权重或基准，新阈值缩放与下限需重标定</td></tr>
+<tr><td>4</td><td>主导图案与干扰组合</td><td>混合图案为主（规则阵列加非周期逻辑线、拐角与孤立通孔）；同时存在 &gt;1 px 局部/拼图错位、明显亮度漂移与偶发过曝光</td><td>纯周期法只作局部增强；主线必须内置外围未饱和像素亮度校正，截顶饱和区退出拟合但保留暗侧极性</td></tr>
+<tr><td>5</td><td>光学 PSF 可行性</td><td>光学 PSF 方案在当前业务下不可行（仅在后续能由数据反推估算等效 PSF 时作可选测试）</td><td>光学 PSF 形态拟合（PAT-19）与预标定光学 PSF 匹配滤波移出主线；核心锚定全分辨率有符号残差与 Max-tree</td></tr>
+<tr><td>6</td><td>输出契约与文档定位</td><td>检测输出为与待测图同尺寸的缺陷二值 mask；本文档用于编码实现前的调研沉淀与长期扩充</td><td>严禁最小面积 &gt;1 px 过滤删孤点；完整保留真实资料逻辑与边界，提供标准 JSON 追加模板</td></tr>
+<tr><td>7</td><td>运行硬件与算力</td><td>具备独立 GPU（CUDA），可接受中等并行算力（多尺度 DTCWT、全图滑窗搜索、小邻域协方差）</td><td>可采用全图 O(NK) 外围环形搜索、DTCWT 与有限半径中心留出相似块，不必为省算力设易漏 1 px 点的硬门控预筛</td></tr>
+<tr><td>8</td><td>现有数据与评估重心</td><td>手头已有标定片（人工缺陷）及部分产线真实正常/缺陷图；以固定误报数下的 1–5 px 缺陷级 Recall（FROC）为主</td><td>分层考核 1–2 px 强边缘与大异常旁小点；具体误报预算数值与最差区 Recall 门槛待实测与业务确认</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Fig. 2: Interactive Before/After Geometry of Center Exclusion -->
+      <figure class="ve-fig" id="fig-ring" data-view="after">
+        <div class="ve-fig-bar">
+          <div class="ve-fig-tag"><span>Fig. 2</span>外围环 A 与中心保护区 C 的几何解耦（1 px / 20 DN 脉冲）</div>
+          <div class="ve-toggle-group" role="group" aria-label="切换对比视图">
+            <button type="button" class="ve-toggle-btn" data-fig2-view="before" aria-pressed="false">对比：常规整窗匹配</button>
+            <button type="button" class="ve-toggle-btn" data-fig2-view="after" aria-pressed="true">推荐：外围定参考 + 中心留出</button>
+          </div>
+        </div>
+        <div class="ve-stage">
+          <svg viewBox="0 0 880 236" role="img" aria-label="外围环 A 与中心保护区 C 像素窗口几何与 1D 残差剖面对比图">
+            <!-- Left Panel: 9x9 Window Geometry -->
+            <text class="svg-bnd-t" x="28" y="24">1. 局部像素窗口几何（Ω = 9×9，C = 3×3）</text>
+
+            <!-- Outer 9x9 Ring A -->
+            <rect x="48" y="42" width="144" height="144" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <!-- Subtle 9x9 pixel grid (16px per cell) -->
+            <path d="M64 42V186M80 42V186M96 42V186M112 42V186M128 42V186M144 42V186M160 42V186M176 42V186
+                     M48 58H192M48 74H192M48 90H192M48 106H192M48 122H192M48 138H192M48 154H192M48 170H192"
+                  stroke="var(--border)" stroke-width="0.9"/>
+
+            <!-- Center 3x3 Zone C -->
+            <g class="only-after">
+              <rect x="96" y="90" width="48" height="48" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text class="svg-mono" x="101" y="103" style="fill:var(--warn);font-weight:700;">C 留出</text>
+            </g>
+            <g class="only-before">
+              <rect x="96" y="90" width="48" height="48" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.6"/>
+              <text class="svg-mono" x="98" y="103" style="fill:var(--risk);font-weight:700;">参与拟合</text>
+            </g>
+
+            <!-- Center 1px Defect Pulse -->
+            <rect x="112" y="106" width="16" height="16" fill="var(--risk)"/>
+            <text class="svg-mono" x="116" y="118" style="fill:#fff;font-size:10px;font-weight:700;">x</text>
+
+            <!-- Dimension lines for 9x9 and 3x3 -->
+            <path class="svg-dim-ext" d="M48 190V208M192 190V208"/>
+            <path class="svg-dim-ln" d="M48 202H192M44 206l8-8M188 206l8-8"/>
+            <text class="svg-dim-t" x="120" y="198">外围环 A = Ω \ C (72 px)</text>
+
+            <path class="svg-dim-ext" d="M198 90H216M198 138H216"/>
+            <path class="svg-dim-ln" d="M210 90V138M206 94l8-8M206 142l8-8"/>
+            <text class="svg-mono" x="220" y="118" style="fill:var(--accent);font-weight:700;">C: 3×3</text>
+
+            <!-- Callout 1 -->
+            <path d="M120 106L120 38L240 38" fill="none" stroke="var(--risk)" stroke-width="1.2"/>
+            <g transform="translate(248 38)"><circle class="svg-co-bg" r="10"/><text class="svg-co-t">1</text></g>
+            <text class="svg-sub" x="264" y="42">1 px 缺陷脉冲 (+20 DN)</text>
+            <text class="svg-mono" x="264" y="57">平方能量仅 400 DN²</text>
+
+            <!-- Right Panel: 1D Cross-Section Signal vs Predicted Background -->
+            <text class="svg-bnd-t" x="456" y="24">2. 中心剖面灰度对比（实线：待测 I / 虚线：预测背景 B̂）</text>
+
+            <!-- Plot axes -->
+            <path d="M466 176H852M466 48V176" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text class="svg-mono" x="444" y="56">DN</text>
+            <text class="svg-mono" x="836" y="192">x</text>
+
+            <!-- Shaded C region in 1D plot -->
+            <rect x="626" y="48" width="66" height="128" fill="var(--warn-soft)" opacity="0.6"/>
+            <text class="svg-mono" x="644" y="192">中心 C</text>
+            <text class="svg-mono" x="515" y="192">外围环 A</text>
+            <text class="svg-mono" x="745" y="192">外围环 A</text>
+
+            <!-- Inspection signal I(x): normal baseline at y=132 with 1px +20 DN spike to y=74 -->
+            <polyline points="476,132 540,130 626,129 653,129 659,74 665,129 692,129 770,131 842,132"
+                      fill="none" stroke="var(--text)" stroke-width="2"/>
+            <text class="svg-mono" x="478" y="122">待测 I(x)</text>
+
+            <!-- AFTER state: B_hat follows outer A cleanly, preserving full 20 DN residual -->
+            <g class="only-after">
+              <polyline points="476,132 540,130 626,129 692,129 770,131 842,132"
+                        fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 3"/>
+              <path d="M674 74V129" stroke="var(--ok)" stroke-width="2.4"/>
+              <path d="M670 74H678M670 129H678" stroke="var(--ok)" stroke-width="1.4"/>
+              <text class="svg-t" x="686" y="96" style="fill:var(--ok);">残差完整保留 ≈ +20 DN</text>
+              <text class="svg-sub" x="686" y="113">中心 C 不参与位移与亮度回归</text>
+              <text class="svg-mono" x="742" y="148" style="fill:var(--accent);">预测背景 B̂(x)</text>
+            </g>
+
+            <!-- BEFORE state: Whole-window match pulls B_hat up toward the spike, collapsing residual -->
+            <g class="only-before">
+              <polyline points="476,132 540,130 626,129 648,125 659,89 670,125 692,129 770,131 842,132"
+                        fill="none" stroke="var(--risk)" stroke-width="2" stroke-dasharray="5 3"/>
+              <path d="M674 74V89" stroke="var(--risk)" stroke-width="2.4"/>
+              <path d="M670 74H678M670 89H678" stroke="var(--risk)" stroke-width="1.4"/>
+              <text class="svg-t" x="686" y="84" style="fill:var(--risk);">残差被部分吸收 / 漏检风险</text>
+              <text class="svg-sub" x="686" y="101">自匹配或自由寻位拉高了背景 B̂</text>
+              <text class="svg-mono" x="730" y="148" style="fill:var(--risk);">被污染的预测 B̂(x)</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><strong>图 2 结论：</strong>1 px / 20 DN 孤点在整窗误差中能量只有 400 DN²。只有让中心保护区 <code>C</code> 退出配准、亮度回归和参考排序，才不会把微缺陷当成背景吸收。</figcaption>
+      </figure>
+
+      <h3 id="sec-2-2">2.2 统一成像模型、术语表与原五稿符号消解</h3>
+      <p>各源稿的符号与位移方向并不一致。本库统一规定空间坐标 <strong>x</strong> = (x, y)<sup>⊤</sup> 为像素中心坐标，位移方向一律从待测图坐标指向参考模板采样坐标（D5 路线 B 原文 <code>I(x)=G(x−δ)</code> 已按 <code>t = −δ</code> 换算）：</p>
+      <div class="eq-banner">
+        I(<b>x</b>) = a(<b>x</b>) · G(<b>x</b> + <b>t</b>(<b>x</b>)) + b(<b>x</b>) + n(<b>x</b>) + d(<b>x</b>)
+      </div>
+      <p style="font-size:13.3px;color:var(--text-muted);margin-top:-2px;">
+        其中 a(<b>x</b>), b(<b>x</b>) 为慢变化局部亮度增益与偏置，n(<b>x</b>) 为正常灰度波动，d(<b>x</b>) 为缺陷响应。全流程不重采样、不平滑待测原图 I，只对参考模板 G 做最多一次重采样。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>统一中文术语</th><th>英文 / 符号</th><th>替代的源稿异称</th><th>明确定义</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>待测图</td><td>Inspection Image (I)</td><td>检测图、目标图 T、原图</td><td>线上采集的待检晶圆图；检测全流程保持原采样、不做不可逆平滑或重采样</td></tr>
+<tr><td>参考模板</td><td>Golden Image (G)</td><td>Golden、参考图、标准模板</td><td>多 Die 经 MAD 统计生成的正常参考图；仅对 G 做最多一次重采样映射到待测坐标</td></tr>
+<tr><td>残差标准差图</td><td>Residual Sigma (S<sub>D</sub>)</td><td>Sigma 图、差分 Sigma</td><td>多 Die 整体亚像素对位后逐像素 MAD/截尾标准差（DN，非方差），已含拼图误差与工艺波动</td></tr>
+<tr><td>中心保护区</td><td>Center Exclusion Zone (C)</td><td>中心留出区、Hole、中心排除区</td><td>以待判像素 x 为中心（如 3×3 或 5×5），退出配准、亮度拟合与参考排序，防缺陷自我吸收</td></tr>
+<tr><td>外围上下文</td><td>Surrounding Context (A)</td><td>外环、Context Patch、外围区域</td><td>外窗扣除中心保护区后的环形区域 A = Ω\C（7×7 / 9×9 / 13×13 去中心），决定位移、分型与亮度</td></tr>
+<tr><td>预测背景</td><td>Predicted Background (B̂)</td><td>重建背景、校正 Golden (G̃, Ĝ)</td><td>依据外围正常证据预测的待测像素正常期望灰度</td></tr>
+<tr><td>有符号残差</td><td>Signed Residual (r)</td><td>差分图、差图、中心残差</td><td>r(x) = I(x) − B̂(x)，全程 float 保留正（亮）负（暗）双极性</td></tr>
+<tr><td>不可重建态</td><td>Unreconstructible</td><td>无有效参考、权重过小</td><td>所有合法参考均无法解释当前结构的异常候选态；须与边界无覆盖（noCoverage）和有效（valid）区分</td></tr>
+<tr><td>待决态</td><td>Unresolved</td><td>低置信候选、不可辨识态</td><td>因无纹理、饱和截顶或参考数不足导致无法判定的状态；不得静默归为正常</td></tr>
+<tr><td>目标缺陷 / 伪缺陷</td><td>DOI / Nuisance</td><td>真实缺陷 / 误报、工艺噪声</td><td>DOI 为需检出真缺陷；Nuisance 为正常工艺波动或拼图/对位残差引发的假响应</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>原冲突符号</th><th>原五稿中的歧义含义</th><th>本总库唯一符号规范</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R</td><td>残差（D1/D2）、参考图（D2）、极差范围图（D2 §3.6）、随机变量（D4）</td><td>有符号残差用 r；多参考用 G<sub>1</sub>…G<sub>M</sub>；极差图用 Δ<sub>rng</sub></td></tr>
+<tr><td>D</td><td>Patch 距离（D3）、相邻差分（D3 R8）、正交偏离度（D2）、度矩阵（D5 F）、字典（D5 E）</td><td>Patch 距离用 ρ；相邻差分用 D<sub>j</sub>；正交偏离用 η<sub>⊥</sub>；度矩阵用 D<sub>deg</sub>；字典用 Φ<sub>A</sub>, Φ<sub>C</sub></td></tr>
+<tr><td>K</td><td>候选数（D3）、噪声协方差（D2/D3）、CW-SSIM 常数（D5 B）</td><td>候选数用 N<sub>ref</sub>；噪声协方差用 Σ<sub>n</sub>；CW-SSIM 稳定常数用 c<sub>stab</sub></td></tr>
+<tr><td>ε</td><td>核带宽（D3 R2/R3）、导向滤波正则（D3 R5）、防除零下限（D2）</td><td>核带宽用 τ<sub>ker</sub> (DN²)；导向滤波正则用 λ<sub>gf</sub> (DN²)；防除零下限用 ε<sub>0</sub></td></tr>
+<tr><td>S</td><td>权重和（D3）、融合信号（D2）、余弦相似度（D3 R6）、CW-SSIM（D5）、散射（D5）、Sigma（D3）</td><td>权重和 W<sub>sum</sub>；融合信号 S<sub>fus</sub>；余弦 sim<sub>cos</sub>；CW-SSIM 用 S<sub>cw</sub>；散射 S<sub>1</sub>,S<sub>2</sub>；Sigma 用 S<sub>D</sub></td></tr>
+<tr><td>t / δ</td><td>D2/D3/D4 用 G(x+t)；D5 路线 B 用 I(x)=G(x−δ)</td><td>全局统一位移方向为待测指向参考：I(x) = a(x)G(x+t(x)) + b(x) + n(x) + d(x)，即 t = −δ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="sec-3">
+      <div class="sec-kicker">PROBLEM TAXONOMY AND DYNAMIC INDEX</div>
+      <h2><span class="sec-num">3</span>检测问题全景地图（需求痛点 ↔ 资料 ↔ 方案动态索引）</h2>
+      <p style="font-size:13.6px;color:var(--text-muted);">先看 5 类痛点的物理机理小图（点击可一键筛选下方知识库），再通过动态索引表跳转到具体文献、专利或工程方案。</p>
+
+      <!-- Fig. 3: P1-P5 Small Multiples -->
+      <div class="multiples-grid" id="problem-multiples" role="region" aria-label="P1 至 P5 痛点物理机理小图">
+        <button type="button" class="case-card" data-jump-problem="P1">
+          <div class="case-head"><span class="badge b-prob">P1</span><span style="font-size:11px;color:var(--risk);font-weight:600;">错位误报</span></div>
+          <div class="case-title">强边缘微错位假残差</div>
+          <svg class="case-svg" viewBox="0 0 180 84" aria-hidden="true">
+            <polyline points="14,66 72,66 96,18 166,18" fill="none" stroke="var(--text)" stroke-width="1.8"/>
+            <polyline points="14,66 84,66 108,18 166,18" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <path d="M84 42H96" stroke="var(--risk)" stroke-width="2.2"/>
+            <text x="102" y="54" fill="var(--risk)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">0.4px→20DN</text>
+          </svg>
+          <div class="case-note">50 DN/px 线边位移 0.4 px 即达 20 DN</div>
+        </button>
+
+        <button type="button" class="case-card" data-jump-problem="P2">
+          <div class="case-head"><span class="badge b-prob">P2</span><span style="font-size:11px;color:var(--warn);font-weight:600;">漂移吸收</span></div>
+          <div class="case-title">亮度斜坡 + 孤立结构</div>
+          <svg class="case-svg" viewBox="0 0 180 84" aria-hidden="true">
+            <line x1="14" y1="62" x2="166" y2="40" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polyline points="14,56 76,47 82,22 88,45 166,34" fill="none" stroke="var(--text)" stroke-width="1.8"/>
+            <circle cx="82" cy="22" r="3.5" fill="var(--warn)"/>
+            <text x="92" y="25" fill="var(--warn)" font-family="var(--font-mono)" font-size="10" font-weight="700">400 DN²</text>
+          </svg>
+          <div class="case-note">须外围回归 (a,b) 且防孤点被吸收</div>
+        </button>
+
+        <button type="button" class="case-card" data-jump-problem="P3">
+          <div class="case-head"><span class="badge b-prob">P3</span><span style="font-size:11px;color:var(--accent);font-weight:600;">非整节距</span></div>
+          <div class="case-title">周期截断相位累积</div>
+          <svg class="case-svg" viewBox="0 0 180 84" aria-hidden="true">
+            <line x1="12" y1="30" x2="168" y2="30" stroke="var(--border-strong)" stroke-width="1"/>
+            <line x1="12" y1="56" x2="168" y2="56" stroke="var(--border-strong)" stroke-width="1"/>
+            <circle cx="24" cy="30" r="3.5" fill="var(--text)"/><circle cx="56" cy="30" r="3.5" fill="var(--text)"/><circle cx="88" cy="30" r="3.5" fill="var(--text)"/><circle cx="120" cy="30" r="3.5" fill="var(--text)"/><circle cx="152" cy="30" r="3.5" fill="var(--text)"/>
+            <circle cx="24" cy="56" r="3.5" fill="var(--risk)"/><circle cx="53" cy="56" r="3.5" fill="var(--risk)"/><circle cx="82" cy="56" r="3.5" fill="var(--risk)"/><circle cx="111" cy="56" r="3.5" fill="var(--risk)"/><circle cx="140" cy="56" r="3.5" fill="var(--risk)"/>
+            <path d="M140 66H152" stroke="var(--risk)" stroke-width="2"/>
+            <text x="18" y="20" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">真 4.31px</text>
+            <text x="114" y="77" fill="var(--risk)" font-family="var(--font-mono)" font-size="9.5">10周期差~3px</text>
+          </svg>
+          <div class="case-note">需斜晶格 u=V⁻¹(x−o) 与缺失检测</div>
+        </button>
+
+        <button type="button" class="case-card" data-jump-problem="P4">
+          <div class="case-head"><span class="badge b-prob">P4</span><span style="font-size:11px;color:var(--ok);font-weight:600;">Z 值尺度</span></div>
+          <div class="case-title">20 DN 相对 Sigma 跨度</div>
+          <svg class="case-svg" viewBox="0 0 180 84" aria-hidden="true">
+            <rect x="40" y="10" width="110" height="10" rx="2" fill="var(--ok)"/>
+            <rect x="40" y="26" width="55" height="10" rx="2" fill="var(--accent)"/>
+            <rect x="40" y="42" width="44" height="10" rx="2" fill="var(--accent)"/>
+            <rect x="40" y="58" width="18" height="10" rx="2" fill="var(--risk)"/>
+            <line x1="95" y1="6" x2="95" y2="74" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="8" y="19" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">S=2</text>
+            <text x="8" y="35" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">S=4</text>
+            <text x="8" y="51" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">S=5</text>
+            <text x="8" y="67" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">S=20</text>
+            <text x="100" y="73" fill="var(--warn)" font-family="var(--font-mono)" font-size="9.5">|Z|=5</text>
+          </svg>
+          <div class="case-note">S_D=2→20 时 |Z| 从 10 降至 1</div>
+        </button>
+
+        <button type="button" class="case-card" data-jump-problem="P5">
+          <div class="case-head"><span class="badge b-prob">P5</span><span style="font-size:11px;color:var(--risk);font-weight:600;">共存截顶</span></div>
+          <div class="case-title">大异常旁小点与 255 截顶</div>
+          <svg class="case-svg" viewBox="0 0 180 84" aria-hidden="true">
+            <line x1="12" y1="16" x2="168" y2="16" stroke="var(--risk)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="112" y="13" fill="var(--risk)" font-family="var(--font-mono)" font-size="9.5">255 DN 截顶</text>
+            <rect x="18" y="28" width="44" height="36" rx="2" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.4"/>
+            <text x="23" y="49" fill="var(--warn)" font-family="var(--font-sans)" font-size="10" font-weight="700">大划伤</text>
+            <rect x="78" y="42" width="8" height="8" fill="var(--accent)"/>
+            <text x="72" y="64" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5">1px点</text>
+            <polyline points="114,16 130,16 136,42 142,16 164,16" fill="none" stroke="var(--text)" stroke-width="1.6"/>
+            <text x="115" y="64" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="9.5">暗谷仍可见</text>
+          </svg>
+          <div class="case-note">禁用滑窗方差与 &gt;1 px 面积过滤</div>
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:170px;">检测问题</th><th>核心痛点与设计红线</th><th style="width:240px;">关联一手资料（文献 / 专利）</th><th style="width:200px;">关联工程方案</th></tr>
+          </thead>
+          <tbody id="problem-map-body"></tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-title"><span class="badge b-eng"><span class="st-mark">◎</span>共性约束</span>三条跨问题设计约束（综合五稿机理）</div>
+        <ol style="margin:4px 0 0 18px;padding:0;font-size:13.5px;">
+          <li>背景重建的目标是解释正常结构，不是最小化中心残差：1 px / 20 DN 脉冲平方能量仅 400 DN²，必须由外围定参考、中心留出打分，不能按「最小中心残差」路由预测器。</li>
+          <li>把平移不变描述、局部对齐与单像素定位拆开处理：循环平移幅度谱不变但会丢失位置；W×W GLCM 窗单像素最多改 2 对灰度对（总变差 ≤ 2/[W(W−1)]，15×15 窗仅 0.95%）；逐像素自由寻位会把 1 px 缺口解释成正常边缘。</li>
+          <li>保护单像素目标与大异常共存区：不用当前待检滑窗即时方差定阈，不按每窗单极值截断，也不对最终二值 mask 做默认最小面积 &gt;1 px 或形态学开运算过滤；过曝光截顶区退出参数拟合但保留暗侧极性判定。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Scoped Workbench (Ch 4 + Ch 5) -->
+    <div class="kb-workbench" id="kb-workbench">
+      <div class="toolbar" id="filter-toolbar" role="region" aria-label="知识库检索与视图控制">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <input type="search" id="search-input" class="search-input" placeholder="检索文献、专利号、DOI、方案名、公式关键词（按 / 聚焦，如：Max-tree、DTCWT、US9367911B2、拼图、过曝）">
+            <button type="button" class="search-clear" id="search-clear" aria-label="清空搜索">×</button>
+          </div>
+          <div class="view-controls">
+            <div class="seg-group" role="group" aria-label="卡片视图模式">
+              <button type="button" class="seg-btn active" id="mode-compact" data-view-mode="compact" title="默认仅展开首轮必测 5 方案，其余卡片精简展示">精简概览</button>
+              <button type="button" class="seg-btn" id="mode-full" data-view-mode="full" title="完整展开全部卡片">完整展开</button>
+            </div>
+            <button type="button" class="mini-btn" id="btn-expand-all">全部展开</button>
+            <button type="button" class="mini-btn" id="btn-collapse-all">全部折叠</button>
+          </div>
+          <button type="button" class="reset-btn" id="btn-reset-filters">重置筛选</button>
+          <span class="filter-summary" id="filter-summary">显示全部条目</span>
+        </div>
+
+        <div class="toolbar-row">
+          <span class="filter-label">痛点：</span>
+          <button class="pill-btn active" data-filter-type="problem" data-val="ALL">全部</button>
+          <button class="pill-btn" data-filter-type="problem" data-val="P1">P1 错位/形变</button>
+          <button class="pill-btn" data-filter-type="problem" data-val="P2">P2 亮度/多模态</button>
+          <button class="pill-btn" data-filter-type="problem" data-val="P3">P3 周期阵列</button>
+          <button class="pill-btn" data-filter-type="problem" data-val="P4">P4 弱信号/阈值</button>
+          <button class="pill-btn" data-filter-type="problem" data-val="P5">P5 大异常/过曝/Mask</button>
+
+          <span class="filter-divider" aria-hidden="true"></span>
+
+          <span class="filter-label">分层/证据：</span>
+          <button class="pill-btn active" data-filter-type="tier" data-val="ALL">全部</button>
+          <button class="pill-btn" data-filter-type="tier" data-val="首轮必测">首轮必测</button>
+          <button class="pill-btn" data-filter-type="tier" data-val="按需补充">按需补充</button>
+          <button class="pill-btn" data-filter-type="tier" data-val="本阶段裁剪">本阶段裁剪</button>
+          <button class="pill-btn" data-filter-type="tier" data-val="仅摘要核查">仅摘要核查</button>
+        </div>
+      </div>
+
+      <!-- Section 4: Materials Library -->
+      <section id="sec-4">
+        <div class="sec-kicker">PRIMARY SOURCES — PAPERS AND PATENTS</div>
+        <h2><span class="sec-num">4</span>算法资料库（忠于原文 / 可持续追加）</h2>
+        <p style="font-size:13.5px;color:var(--text-muted);">精简模式下点击任意卡片头部可展开完整公式与模态边界；面向本项目的组合改写归入第 5 章。</p>
+
+        <h3 id="sec-4-1">4.1 学术文献资料（主线 R1–R8 与扩展文献 L01–L25）<span class="sub-count-pill" id="cnt-papers">33 篇</span></h3>
+        <div class="cards-list" id="papers-container"></div>
+
+        <h3 id="sec-4-2">4.2 专利技术资料（PAT-01–20，覆盖全部 27 项公开号/同族）<span class="sub-count-pill" id="cnt-patents">20 项</span></h3>
+        <div class="callout callout-warn" style="padding:11px 15px;font-size:13px;">
+          <div class="callout-title" style="margin-bottom:4px;"><span class="badge b-patent"><span class="st-mark">■</span>法律边界</span>非权利要求解释 / 非 FTO 意见</div>
+          以下专利条目仅作技术原理与流程参考，不构成自由实施（FTO）法律意见；法律状态以 USPTO / WIPO / EPO / JPO / CNIPA 官方登记为准。
+        </div>
+        <div class="cards-list" id="patents-container"></div>
+      </section>
+
+      <!-- Section 5: Engineering Solutions Library -->
+      <section id="sec-5">
+        <div class="sec-kicker">ENGINEERING PROPOSALS — THREE TIERS</div>
+        <h2><span class="sec-num">5</span>工程候选方案库（均属工程方案）</h2>
+        <p style="font-size:13.5px;color:var(--text-muted);">按第 2.1 节 8 项约束（8-bit/20 DN、单 Golden+Sigma 不改训练、Sigma 含整体对位与拼图误差、混合图案+亮度漂移+过曝、无光学 PSF、同尺寸二值 Mask、CUDA GPU）分为三层。精简模式下默认展开首轮必测 5 方案。</p>
+
+        <h3 id="sec-5-1">5.1 首轮必测主线方案（SOL-01–05 / 零光学 PSF / CUDA 并行）<span class="sub-count-pill" id="cnt-t1">5 项</span></h3>
+        <div class="cards-list" id="sol-tier1-container"></div>
+
+        <h3 id="sec-5-2">5.2 按需补充方案（SOL-06–09 / 针对阵列、窄线、复杂阈值与数据反推模板）<span class="sub-count-pill" id="cnt-t2">4 项</span></h3>
+        <div class="cards-list" id="sol-tier2-container"></div>
+
+        <h3 id="sec-5-3">5.3 本阶段明确裁剪 / 后置方案（SOL-10–12 / 保留逻辑与解禁前提）<span class="sub-count-pill" id="cnt-t3">3 项</span></h3>
+        <div class="cards-list" id="sol-tier3-container"></div>
+      </section>
+    </div>
+
+    <!-- Section 6: Verification Framework -->
+    <section id="sec-6">
+      <div class="sec-kicker">VERIFICATION AND FROC PROTOCOL</div>
+      <h2><span class="sec-num">6</span>对比验证与 FROC 评估框架（工程建议）</h2>
+
+      <!-- Fig. 4: Quantitative |Z| vs S_D Bar Chart + 3-Stage Interactive Stepper -->
+      <figure class="ve-fig" id="fig-verify">
+        <div class="ve-fig-bar">
+          <div class="ve-fig-tag"><span>Fig. 4</span>20 DN 单点灵敏度尺度（|Z| vs S_D）与三阶段验证推进</div>
+          <div class="ve-toggle-group" role="group" aria-label="切换验证阶段">
+            <button type="button" class="ve-toggle-btn" data-stage="0" aria-pressed="true">阶段 0 冻结基线</button>
+            <button type="button" class="ve-toggle-btn" data-stage="1" aria-pressed="false">阶段 1 首轮五路对比</button>
+            <button type="button" class="ve-toggle-btn" data-stage="2" aria-pressed="false">阶段 2 定向补齐标定</button>
+          </div>
+        </div>
+        <div class="ve-stage">
+          <svg viewBox="0 0 880 186" role="img" aria-label="20 DN 单点在不同 Sigma 下的理论 Z 值条形图与三阶段验证路线图">
+            <!-- Left: Horizontal Bar Chart for |Z| = 20 / S_D -->
+            <text class="svg-bnd-t" x="18" y="20">单点理论参考：20 DN 在不同 S_D 下的 |Z| = 20 / S_D</text>
+
+            <!-- Vertical reference line at |Z| = 5 (x = 92 + 5 * 24 = 212) -->
+            <line x1="212" y1="30" x2="212" y2="156" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text class="svg-mono" x="216" y="42" style="fill:var(--warn);font-weight:700;">|Z|=5（双侧尾概率 5.73×10⁻⁷，非缺陷级保证）</text>
+
+            <!-- Bars: scale 24px per Z unit, origin x=92 -->
+            <text class="svg-mono" x="18" y="61">S_D =  2 DN</text>
+            <rect x="92" y="50" width="240" height="14" rx="2" fill="var(--ok)"/>
+            <text class="svg-mono" x="338" y="61" style="fill:var(--text);font-weight:700;">|Z| = 10</text>
+
+            <text class="svg-mono" x="18" y="83">S_D =  4 DN</text>
+            <rect x="92" y="72" width="120" height="14" rx="2" fill="var(--accent)"/>
+            <text class="svg-mono" x="218" y="83" style="fill:var(--text);font-weight:700;">|Z| = 5</text>
+
+            <text class="svg-mono" x="18" y="105">S_D =  5 DN</text>
+            <rect x="92" y="94" width="96" height="14" rx="2" fill="var(--accent)"/>
+            <text class="svg-mono" x="194" y="105" style="fill:var(--text);font-weight:700;">|Z| = 4</text>
+
+            <text class="svg-mono" x="18" y="127">S_D = 10 DN</text>
+            <rect x="92" y="116" width="48" height="14" rx="2" fill="var(--warn)"/>
+            <text class="svg-mono" x="146" y="127" style="fill:var(--text);font-weight:700;">|Z| = 2</text>
+
+            <text class="svg-mono" x="18" y="149">S_D = 20 DN</text>
+            <rect x="92" y="138" width="24" height="14" rx="2" fill="var(--risk)"/>
+            <text class="svg-mono" x="122" y="149" style="fill:var(--risk);font-weight:700;">|Z| = 1（单点淹没）</text>
+
+            <line x1="92" y1="44" x2="92" y2="156" stroke="var(--border-strong)" stroke-width="1.2"/>
+
+            <!-- Right: 3-Stage Validation Rail -->
+            <text class="svg-bnd-t" x="488" y="20">分阶段推进路线（点击上方按钮切换阶段细则）</text>
+            <line x1="510" y1="96" x2="846" y2="96" stroke="var(--border-strong)" stroke-width="1.6"/>
+
+            <g id="stage-node-0">
+              <rect class="svg-node is-key" x="488" y="54" width="112" height="84" rx="5"/>
+              <text class="svg-mono" x="500" y="74" style="fill:var(--accent);font-weight:700;">STAGE 0</text>
+              <text class="svg-t" x="500" y="94">冻结线上基线</text>
+              <text class="svg-sub" x="500" y="112">B0 / A0 + 标定片</text>
+              <text class="svg-sub" x="500" y="127">NLM 保留率量化</text>
+            </g>
+
+            <g id="stage-node-1">
+              <rect class="svg-node" x="624" y="54" width="112" height="84" rx="5"/>
+              <text class="svg-mono" x="636" y="74">STAGE 1</text>
+              <text class="svg-t" x="636" y="94">首轮五路对比</text>
+              <text class="svg-sub" x="636" y="112">SOL-01 至 SOL-05</text>
+              <text class="svg-sub" x="636" y="127">CUDA 同集 FROC</text>
+            </g>
+
+            <g id="stage-node-2">
+              <rect class="svg-node" x="760" y="54" width="112" height="84" rx="5"/>
+              <text class="svg-mono" x="772" y="74">STAGE 2</text>
+              <text class="svg-t" x="772" y="94">定向补齐标定</text>
+              <text class="svg-sub" x="772" y="112">SOL-06 至 SOL-09</text>
+              <text class="svg-sub" x="772" y="127">多路联合误报标定</text>
+            </g>
+          </svg>
+        </div>
+        <div class="stage-detail" id="stage-detail-text">
+          <strong>阶段 0（冻结线上基线）：</strong>锁定现有线上算法（B0/A0）在标定片与真实产线图上的分层基线，同步量化本地标定片 <code>I − NLM(I)</code> 的峰值保留率与误报，拆分亮度消除和图案重建各自贡献。
+        </div>
+        <figcaption><strong>图 4 结论：</strong>当局部 <code>S_D</code> 升至 10–20 DN 时，20 DN 孤点仅剩 <code>|Z| = 1–2</code>；所有阈值与方案排序都须以防泄漏切分下的实测 FROC 曲线为准。</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:185px;">验证维度</th><th>执行规范与防坑红线</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>20 DN 与 Sigma 灵敏度基线</strong></td>
+              <td>单点近似高斯参考：S<sub>D</sub> = 2 / 4 / 5 / 10 / 20 DN 对应 20 DN 的 |Z| = 10 / 5 / 4 / 2 / 1；双侧 |Z|&gt;5 的理论单像素尾概率约 5.73×10<sup>−7</sup>（每 10<sup>8</sup> 像素约 57 个超阈像素），不能直接当缺陷级误报保证，须以实测正常验证集标定。</td>
+            </tr>
+            <tr>
+              <td><strong>防泄漏数据切分</strong></td>
+              <td>利用标定片（人工缺陷）与真实产线正常/缺陷图，按 Die、晶圆、工艺批次与图案类型切分标定集和测试集，不从同一 Die 抽相关 Patch 同时用于标定与测试。</td>
+            </tr>
+            <tr>
+              <td><strong>可控扰动消融设置</strong></td>
+              <td>在标定片与真实正常图上可控扫参：尺寸 &#123;1, 2, 3–5&#125; px、峰值对比度 &#123;±10, ±15, ±20, ±25, ±30&#125; DN、残余位移 &#123;0, 0.25, 0.5, 1, 1.5, 2+&#125; px（多方向）、位置 &#123;平坦、强边缘、拐角、窄线、周期阵、孤立结构&#125;，以及 &#123;大划伤旁小点、大片均匀变暗、局部过曝截顶、拼图缝、Tile 边界&#125;。</td>
+            </tr>
+            <tr>
+              <td><strong>强制输出指标体系</strong></td>
+              <td>① 主指标：固定每 Die 或每 10<sup>8</sup> 有效像素误报预算下的缺陷级 Recall（FROC 曲线及按晶圆/Die 计算的置信区间）；<br>② 分层指标：按 1 px / 2 px / 3–5 px、亮暗极性、强边缘区、大异常邻近状态分别报告，防止总体 Recall 掩盖 1 px 边缘塌方；<br>③ 漏检归因：逐例标记「预筛丢失 / 匹配吸收 / Sigma 过高 / 滤波削弱 / 阈值截断 / 连通域误滤」；<br>④ 工程一致性：CUDA MP/s、p50/p95/p99 延迟、峰值显存、Tile Halo 边界一致性与确定性复现（数学变更与性能优化分步对齐）。</td>
+            </tr>
+            <tr>
+              <td><strong>阶段推进与未决门槛</strong></td>
+              <td>按图 4 推进：阶段 0 冻结基线 → 阶段 1 横向对比首轮 5 方案（SOL-01–05）→ 阶段 2 按短板定向验证 SOL-06–09 并联合标定多路合并误报率。具体上线误报预算、各尺寸 Recall 下限以及待补齐的 R7 全文，均待实测后确认；本文档不给出未经实测的 PASS 结论。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Appendix A: Provenance Ledger -->
+    <section id="app-a">
+      <div class="sec-kicker">APPENDIX A — SOURCE PROVENANCE</div>
+      <h2><span class="sec-num">A</span>附录 A：五份原始源稿独有内容溯源台账</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);">记录五份 Markdown 源稿（D1–D5）的谱系关系与独有条目，便于回溯公式与出处。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:52px;">编号</th><th style="width:230px;">原始文件名</th><th style="width:130px;">版本与谱系</th><th>该稿独有算法、公式与定量要点</th><th style="width:220px;">独有出处归档</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>D1</td><td>晶圆微缺陷检测_算法构想与可行性评估.md</td><td>2026-11 构想评估稿</td><td>5 条工程构想（① 中心留出同图相似块 + 外围亮度迁移 + 抗划伤分组、② Golden 预选位移稳定配对、③ 同周期同相位外围亮度校正、④ 灰度面积开闭 Max-tree 与 bbox 宽高判据、⑤ 外围校正 Golden 护独特结构与大异常内部）；标定片 I−NLM(I) 定性观察；过曝光未截顶 vs 截顶二分法</td><td>L01 (Ehret 2019), L02 (Meijster 2002), PAT-06 (US7274813B2), PAT-07 (US20250245815A1)；共享 PAT-03/PAT-11/PAT-12</td></tr>
+<tr><td>D2</td><td>Patterned_Wafer_NonDL_Patent_Feasibility_Review_Rev1.md</td><td>2026-11-25 Rev.1.0</td><td>15 项独有国外半导体专利拆解；配准不确定性一阶传播 σ<sub>align</sub>²=∇G<sup>⊤</sup>C<sub>δ</sub>∇G；20 DN 在 S<sub>D</sub>∈{2,4,5,10,20} 下 Z 值表；真实 PSF 注入公式；单 Golden 可用性矩阵；A0–A9 消融体系</td><td>PAT-01, PAT-02, PAT-04, PAT-05, PAT-08~10, PAT-14~20（全部 15 项独有专利及同族）；共享 PAT-11 (US6809809B2)</td></tr>
+<tr><td>D3</td><td>Wafer_MicroDefect_Traditional_Algorithm_Reproduction_Rev2.md</td><td>2026-11-25 Rev.2.0（D4 深度扩充版）</td><td>IPOL 2011 噪声修正 NLM 与整块聚合；R2 正交 DCT 加权与 log-sum-exp 三态；R5 中心留出加权导向回归（向 0 vs 向 1 正则）；R6 谐波一致+自相关+总最小二乘（TLS）行列交点伪代码；R7 结构张量 + 位移 Fisher 信息矩阵动态选窗工程替代；R8 Swath 截尾 3×3 伪代码与 Welford 精度；CGRR（E<sub>A</sub>、混合全方差、T<sub>⊥</sub>、O(NK) 环形 BoxSum 差）、B0–B9 / V0–V7 消融与手算算例</td><td>与 D4 共享完整 R1–R8 学术文献体系（Buades 2005/2010/2011、Zontak & Cohen 2008/2009/2010、Barnes 2009/2010、He 2010/2013、Zheng & Zhang 2023、Cai 2025 仅摘要、Hamamatsu 2006）</td></tr>
+<tr><td>D4</td><td>Wafer_MicroDefect_Literature_and_Algorithm_Design.md</td><td>2026-11-25 Rev.1.0（D3 前序版）</td><td>与 D3 同源共享 R1–R8 与 CGRR 主体；独有保留两处显式表达：PatchMatch 随机搜索式 u<sub>i</sub>=f(x)+wα<sup>i</sup>R<sub>i</sub>，以及 1 px / 20 DN 脉冲平方能量仅 400 DN² 的定量淹没说明</td><td>同 D3（R1–R8）</td></tr>
+<tr><td>D5</td><td>晶圆微缺陷_平移稳定特征与传统纹理检测调研.md</td><td>2026-11-27 纹理与特征调研</td><td>平移不变/等变/局部稳定理论辨析与三反例（循环平移丢位置、GLCM 单像素扰动上界 2/[W(W−1)]、逐像素寻位抹缺口）；路线 A（条件共生查表）、B（DTCWT 复相位共享位移+CW-SSIM）、C（频谱选带保相位 r<sub>I</sub>/r<sub>Δ</sub>）、D（4.31 px 非整数周期与斜晶格 u=V<sup>−1</sup>(x−o)）、E（TEXEMS 混合分布与遮挡稀疏字典）、F（扩散映射与孤点延拓陷阱）；6 类辅助描述子</td><td>L03–L25 全部 23 篇扩展学术文献 + PAT-13 (CN118918059A)；共享 R2/R8/PAT-03/PAT-12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Appendix B: Append Templates -->
+    <section id="app-b">
+      <div class="sec-kicker">APPENDIX B — EXTENSIBILITY TEMPLATES</div>
+      <h2><span class="sec-num">B</span>附录 B：后续调研扩充标准模板（一键复制）</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);">用文本编辑器打开本 HTML，找到底部的 <code>&lt;script id="kb-data" type="application/json"&gt;</code>，将对应模板追加到 <code>papers</code>、<code>patents</code> 或 <code>solutions</code> 数组末尾即可。</p>
+
+      <h3>模板 1：新增学术论文卡片（追加至 <code>papers[]</code>）</h3>
+      <div class="code-block-wrap">
+        <button class="copy-btn" data-copy="tpl-paper">复制模板</button>
+        <pre id="tpl-paper">{
+  "id": "L26",
+  "group": "extended",
+  "title": "新调研论文完整英文/中文题名",
+  "authors": "First Author, Second Author",
+  "year": "2026",
+  "venue": "期刊或会议名称、卷期页码",
+  "verify": "原文已核查",
+  "verify_detail": "注明已核对的具体章节、公式号或图表；若仅看摘要务必改填「仅摘要核查」",
+  "problems": [
+    "P1",
+    "P2"
+  ],
+  "sources": [
+    "新增调研 2026-12"
+  ],
+  "mechanism": "忠实概括论文原始算法逻辑，不混入未声明的工程改写。",
+  "formulas": [
+    "填写论文原始核心公式（使用 HTML <sub>/<sup> 与 Unicode 数学符号，100% 离线可读）"
+  ],
+  "modality_boundary": "写明原文实测模态（光学 AOI / 暗场 / SEM / 电子基板等）、样本量与不可直接外推的边界。",
+  "links": [
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.xxxx/xxxxx"
+    }
+  ]
+}</pre>
+      </div>
+
+      <h3>模板 2：新增专利技术卡片（追加至 <code>patents[]</code>）</h3>
+      <div class="code-block-wrap">
+        <button class="copy-btn" data-copy="tpl-patent">复制模板</button>
+        <pre id="tpl-patent">{
+  "id": "PAT-21",
+  "patents": [
+    "USxxxxxxxxB2"
+  ],
+  "assignee": "申请人（如 KLA / Applied Materials / TSMC）",
+  "title": "专利题名",
+  "problems": [
+    "P1"
+  ],
+  "sources": [
+    "新增调研 2026-12"
+  ],
+  "embodiment": "忠实概括专利说明书实施例流程（非权利要求法律解释）。",
+  "formulas": [
+    "关键数学模型或流程表达"
+  ],
+  "boundary": "说明相对当前业务（单 Golden+Sigma、不改训练、无光学 PSF、CUDA GPU）的迁移边界。",
+  "links": [
+    {
+      "label": "Google Patents",
+      "url": "https://patents.google.com/patent/USxxxxxxxxB2/en"
+    }
+  ]
+}</pre>
+      </div>
+
+      <h3>模板 3：新增工程候选方案卡片（追加至 <code>solutions[]</code>）</h3>
+      <div class="code-block-wrap">
+        <button class="copy-btn" data-copy="tpl-solution">复制模板</button>
+        <pre id="tpl-solution">{
+  "id": "SOL-13",
+  "tier": "按需补充",
+  "name": "新候选工程方案名称",
+  "refs": [
+    "R2",
+    "PAT-01"
+  ],
+  "problems": [
+    "P1",
+    "P2"
+  ],
+  "sources": [
+    "新增方案 2026-12"
+  ],
+  "logic": "描述输入输出、外围与中心解耦逻辑及亮度/饱和处理，不写成原论文算法。",
+  "formulas": [
+    "工程数学表达（遵循第 2.2 节统一符号与坐标方向）"
+  ],
+  "scenarios": "适用的晶圆图案与现场干扰组合。",
+  "boundaries": "已知失效边界、前提假设与风险。",
+  "complexity": "CPU / CUDA GPU 复杂度与并行实现评估。"
+}</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="ref-tooltip" id="ref-tooltip" role="tooltip" aria-hidden="true"></div>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="返回顶部">↑ 顶部</button>
+
+<script id="kb-data" type="application/json">
+{
+  "meta": {
+    "title": "有图案晶圆微缺陷检测（非深度学习）：算法调研与方案总库",
+    "version": "Rev 3.2（图解工作台版 / 单文件离线 HTML）",
+    "updated": "2026-11-27",
+    "status": "方案调研与持续扩充阶段（未执行代码复现、产线 FROC 实测或专利 FTO 法律核查）"
+  },
+  "problems": [
+    {
+      "id": "P1",
+      "code": "问题一",
+      "name": "跨图错位、拼图误差、局部形变与边缘误报",
+      "pain": "整体亚像素对位后仍残留 >1 px 局部或拼图错位（50 DN/px 线边仅 0.4 px 法向错位即可产生 20 DN 假残差）。不能使用 1–2 px 形态学容差或逐像素自由寻位，也不能把平移不变描述当成单像素定位。",
+      "sols": [
+        "SOL-01",
+        "SOL-02",
+        "SOL-04",
+        "SOL-09",
+        "SOL-11"
+      ]
+    },
+    {
+      "id": "P2",
+      "code": "问题二",
+      "name": "亮度漂移、正常纹理多模态与背景预测",
+      "pain": "线上同时存在明显亮度漂移与混合图案（规则阵列加孤立线端、拐角），1 px / 20 DN 脉冲的平方能量仅 400 DN²。背景重建必须用外围定参考、中心留出打分，避免灵活模型把中心真缺陷当正常背景吸收。",
+      "sols": [
+        "SOL-01",
+        "SOL-02",
+        "SOL-03",
+        "SOL-08",
+        "SOL-11",
+        "SOL-12"
+      ]
+    },
+    {
+      "id": "P3",
+      "code": "问题三",
+      "name": "规则阵列周期利用与缺失图元检测",
+      "pain": "混合图案中的局部孔阵或栅线区常有非整数节距（例如 4.31 px 截断成 4 px，跨 10 个周期会累积约 3 px 误差），同时面临整孔消失、桥连与系统性共模缺陷风险。",
+      "sols": [
+        "SOL-06",
+        "SOL-07"
+      ]
+    },
+    {
+      "id": "P4",
+      "code": "问题四",
+      "name": "1–5 px 弱信号统计判定与局部阈值校准",
+      "pain": "同样是 20 DN，不同残差 Sigma 对应的 Z 值差距很大（S<sub>D<\/sub>=2/4/5/10/20 对应 |Z|=10/5/4/2/1）。现有 Sigma 已含整体对位、拼图误差与工艺波动，不能再叠加 σ<sub>align<\/sub>²，新残差须按亮暗双极性重新标定阈值。",
+      "sols": [
+        "SOL-01",
+        "SOL-08",
+        "SOL-09",
+        "SOL-10"
+      ]
+    },
+    {
+      "id": "P5",
+      "code": "问题五",
+      "name": "大缺陷共存、过曝光饱和与全缺陷二值 Mask 合成",
+      "pain": "同一滑窗内大划伤旁的 1–5 px 小点必须同时报出（不能用当前待检滑窗即时方差定阈，也不能每窗只留一个极值）。大片均匀变暗需覆盖内部；截顶饱和区亮侧信息物理丢失但暗侧仍可见；不能用最小面积 &gt;1 px 过滤删掉孤点。",
+      "sols": [
+        "SOL-01",
+        "SOL-05",
+        "SOL-03"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "R1",
+      "group": "core",
+      "title": "A Non-Local Algorithm for Image Denoising（含 SIAM Review 2010 / IPOL 2011 变体）",
+      "authors": "Buades, A., Coll, B., Morel, J.-M.",
+      "year": "2005 / 2010 / 2011",
+      "venue": "CVPR 2005; SIAM Review 52(1):113–147 (2010); IPOL 2011",
+      "verify": "原文已核查",
+      "verify_detail": "R1 核查书目；R1a (SIAM Review §4/§6) 与 R1b (IPOL 2011) 全文已核查",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D1",
+        "D3",
+        "D4"
+      ],
+      "mechanism": "突破仅按空间距离模糊的限制，依据邻域 Patch 灰度构型相似度对搜索窗内像素做加权平均。IPOL 2011 进一步提出面向白噪声标准差 s<sub>n<\/sub> 的均匀归一 SSD 噪声修正权重与整块 Patch 重叠聚合版本。",
+      "formulas": [
+        "g(q) = exp(−‖q‖² / (2a<sub>p<\/sub>²)) / ∑<sub>v∈Ω<\/sub> exp(−‖v‖² / (2a<sub>p<\/sub>²))",
+        "ρ(x, y) = ∑<sub>q∈Ω<\/sub> g(q)[I(x+q) − I(y+q)]²，w(x, y) = exp(−ρ(x, y)/h²)，B̂(x) = ∑ w(x, y)I(y) / ∑ w(x, y)",
+        "IPOL 2011 噪声修正变体：w = exp(−max(ρ̄ − 2s<sub>n<\/sub>², 0) / h²)"
+      ],
+      "modality_boundary": "通用自然图像去噪器，并非晶圆缺陷分类器。自权重策略（最大非自身权重 vs 自身权重=1）与边界模式（reflect-101）不得混用；自匹配占比过高、同类缺陷重复出现或稀有合法细线无替身时均会失效。",
+      "links": [
+        {
+          "label": "CVPR 2005 DOI",
+          "url": "https://doi.org/10.1109/CVPR.2005.38"
+        },
+        {
+          "label": "SIAM 2010 DOI",
+          "url": "https://doi.org/10.1137/090773908"
+        },
+        {
+          "label": "SIAM 公开全文",
+          "url": "https://www.math.ucdavis.edu/~saito/data/nonlocalmeans/buades-coll-morel-siamrev.pdf"
+        },
+        {
+          "label": "IPOL 2011 DOI",
+          "url": "https://doi.org/10.5201/ipol.2011.bcm_nlm"
+        },
+        {
+          "label": "IPOL 入口",
+          "url": "https://www.ipol.im/pub/art/2011/bcm_nlm/"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "group": "core",
+      "title": "Defect Detection in Patterned Wafers Using Anisotropic Kernels（含 Zontak 2008 硕士论文 R2a）",
+      "authors": "Zontak, M., Cohen, I.",
+      "year": "2008 online / 2010",
+      "venue": "Machine Vision and Applications 21:129–141",
+      "verify": "原文已核查",
+      "verify_detail": "全文已核查 §3–4、式 (10)–(15)、Algorithm 1 (p.136)、图 7–9；R2a 仅作扩展资料未逐章审核",
+      "problems": [
+        "P1",
+        "P2"
+      ],
+      "sources": [
+        "D1",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "mechanism": "以待测图 Patch 查询搜索窗内参考图（Golden）候选 Patch，在特征空间建立各向异性核权重并重构正常背景；当原始证据权重和过小（原文例 10<sup>−15<\/sup>）时判定为「不可重建」以标识异常。原文还提供 8×8 正交归一化 DCT 频率加权特征变体，并用参考图自重建选择较小可用的 τ<sub>ker<\/sub>。",
+      "formulas": [
+        "e<sub>j<\/sub> = ‖P<sub>I<\/sub>(x) − P<sub>G<\/sub>(x+t<sub>j<\/sub>)‖<sub>2<\/sub>²，w<sub>j<\/sub> = exp(−e<sub>j<\/sub> / τ<sub>ker<\/sub>)，W<sub>sum<\/sub> = ∑<sub>j<\/sub> w<sub>j<\/sub>",
+        "log W<sub>sum<\/sub> = −m/τ<sub>ker<\/sub> + log ∑<sub>j<\/sub> exp(−(e<sub>j<\/sub>−m)/τ<sub>ker<\/sub>)（m = min<sub>j<\/sub> e<sub>j<\/sub>，保留未归一化证据）",
+        "DCT 频率加权：e<sub>j<\/sub> = ∑<sub>k<\/sub> γ<sub>k<\/sub>²(c<sub>I,k<\/sub> − c<sub>G,j,k<\/sub>)²（γ<sub>k<\/sub>=1 由 Parseval 等价原 SSD）"
+      ],
+      "modality_boundary": "实测数据为晶圆 SEM（图 8/9 例：13×13 Patch、81×81 或 151×151 窗、τ<sub>ker<\/sub>=0.04/0.03，覆盖 2–3 周期）。严禁将 SEM 参数直接移植到 8-bit 光学 AOI（[0,1] 转 8-bit 时 τ<sub>ker<\/sub> 须乘 255²）；全 Patch SSD 易被 1 px 20 DN（仅 400 DN²）缺陷外的白噪声淹没，且真实 0 灰度背景不得直接用重建=0 判异常。",
+      "links": [
+        {
+          "label": "MVA 2010 DOI",
+          "url": "https://doi.org/10.1007/s00138-008-0146-y"
+        },
+        {
+          "label": "作者公开全文",
+          "url": "https://webee.technion.ac.il/Sites/People/IsraelCohen/Publications/MVA_Feb2010.pdf"
+        },
+        {
+          "label": "R2a MSc 2008",
+          "url": "https://israelcohen.com/wp-content/uploads/2018/05/Maria_Zontak_MSC_2008.pdf"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "group": "core",
+      "title": "Defect Detection in Patterned Wafers Using Multichannel Scanning Electron Microscope",
+      "authors": "Zontak, M., Cohen, I.",
+      "year": "2009",
+      "venue": "Signal Processing 89(8):1511–1520",
+      "verify": "原文已核查",
+      "verify_detail": "全文文本已核查 §3 式 (7)–(9)、Algorithm 1",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D3",
+        "D4"
+      ],
+      "mechanism": "R2 的多物理通道直接延伸（SEM 同步三通道 External1 / External2 / Internal）。强制所有通道必须在「同一参考候选位置 j」上同时支持正常解释，构造跨通道乘积联合似然，本质上不同于各通道独立寻优后做二值 AND/OR。",
+      "formulas": [
+        "w<sub>cj<\/sub> = exp(−‖P<sub>Ic<\/sub>(x) − P<sub>Gc<\/sub>(y<sub>j<\/sub>)‖<sub>2<\/sub>² / (2τ<sub>ker,c<\/sub>))",
+        "J(x) = (1 / N<sub>ref<\/sub>) ∑<sub>j=1..Nref<\/sub> ∏<sub>c=1..C<\/sub> w<sub>cj<\/sub>，L(x) = log J(x)（Algorithm 1 为求和版，相差常数 log N<sub>ref<\/sub>）"
+      ],
+      "modality_boundary": "依赖同步物理多通道 SEM；单相机光学 AOI 中 Sigma 是统计图而非独立物理通道，若以灰度+梯度构建共享位移代价须重新校准相关性权重，不得宣称复现原三通道 SEM 算法。",
+      "links": [
+        {
+          "label": "Signal Processing DOI",
+          "url": "https://doi.org/10.1016/j.sigpro.2009.02.010"
+        },
+        {
+          "label": "作者公开全文",
+          "url": "https://webee.technion.ac.il/Sites/People/IsraelCohen/Publications/SP_Aug2009.pdf"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "group": "core",
+      "title": "PatchMatch: A Randomized Correspondence Algorithm（含 Generalized PatchMatch R4a）",
+      "authors": "Barnes, C., Shechtman, E., Finkelstein, A., Goldman, D. B.",
+      "year": "2009 / 2010",
+      "venue": "ACM TOG 28(3) (2009); ECCV 2010 (R4a)",
+      "verify": "原文已核查",
+      "verify_detail": "R4 全文核查 §3 与图 2；R4a 核查作者项目页确认 Top-K/旋转/尺度扩展",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D3",
+        "D4"
+      ],
+      "mechanism": "面向大范围近似最近邻场（NNF）的随机搜索加速器：随机初始化偏移场 f(x) → 奇偶轮交替从左/上与右/下邻居传播偏移 → 围绕当前最优偏移以指数递减半径做随机搜索（通常 4–5 轮），复杂度降为 O(N|Ω|(2 + log R<sub>0<\/sub>))。",
+      "formulas": [
+        "f*(x) = argmin<sub>t∈T(x)<\/sub> ρ(P<sub>A<\/sub>(x), P<sub>B<\/sub>(x+t))",
+        "随机搜索：u<sub>i<\/sub> = f(x) + w · α<sup>i<\/sup> · R<sub>i<\/sub>，R<sub>i<\/sub> ~ U([−1, 1]²)"
+      ],
+      "modality_boundary": "纯近邻搜索器，不是缺陷检测器。本场景 ±2 px 仅 25 候选，在 CUDA GPU 上精确穷举 O(NK) 更可控且保留全部候选权重和；近似搜索漏找正常匹配会制造误报，找到语义错误的远处匹配会掩盖缺陷。",
+      "links": [
+        {
+          "label": "ACM TOG DOI",
+          "url": "https://doi.org/10.1145/1576246.1531330"
+        },
+        {
+          "label": "论文原文 PDF",
+          "url": "https://gfx.cs.princeton.edu/pubs/Barnes_2009_PAR/patchmatch.pdf"
+        },
+        {
+          "label": "R4a 项目页",
+          "url": "https://gfx.cs.princeton.edu/pubs/Barnes_2010_TGP/index.php"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "group": "core",
+      "title": "Guided Image Filtering（导向图像滤波）",
+      "authors": "He, K., Sun, J., Tang, X.",
+      "year": "2010 / 2013",
+      "venue": "ECCV 2010; IEEE TPAMI 35(6) (2013)",
+      "verify": "原文已核查",
+      "verify_detail": "全文核查 §3.1 式 (4)–(10)、Algorithm 1",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D3",
+        "D4"
+      ],
+      "mechanism": "在局部窗 ω<sub>k<\/sub> 内建立输出与引导图的局部线性模型 q<sub>i<\/sub> = a<sub>k<\/sub>g<sub>i<\/sub> + b<sub>k<\/sub>，经 L2 正则化最小二乘与重叠窗口均值求得结构感知滤波结果，基于 Box Filter 实现与窗半径无关的 O(N) 复杂度。",
+      "formulas": [
+        "a<sub>k<\/sub> = cov<sub>ωk<\/sub>(g, p) / (var<sub>ωk<\/sub>(g) + λ<sub>gf<\/sub>)，b<sub>k<\/sub> = p̄<sub>k<\/sub> − a<sub>k<\/sub>ḡ<sub>k<\/sub>，q<sub>i<\/sub> = ā<sub>i<\/sub>g<sub>i<\/sub> + b̄<sub>i<\/sub>"
+      ],
+      "modality_boundary": "通用保边滤波器，并非专门晶圆检测算法。不能自动消除 1–2 px 几何错位；且原算法回归包含待测中心像素，容易吸收微缺陷（工程上须改造为中心留出加权回归）。",
+      "links": [
+        {
+          "label": "IEEE TPAMI DOI",
+          "url": "https://doi.org/10.1109/TPAMI.2012.213"
+        },
+        {
+          "label": "作者公开全文",
+          "url": "https://people.csail.mit.edu/kaiming/publications/pami12guidedfilter.pdf"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "group": "core",
+      "title": "Wafer Surface Defect Detection Based on Background Subtraction and Faster R-CNN（仅取传统前端）",
+      "authors": "Zheng, Zhang",
+      "year": "2023",
+      "venue": "Micromachines 14(5), 905",
+      "verify": "原文已核查",
+      "verify_detail": "全文核查 §2.2 式 (1)–(11) 与图 3–6；严格剔除 Faster R-CNN 深度学习后端",
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D3",
+        "D4"
+      ],
+      "mechanism": "对二维 FFT 幅谱中心 5 px 宽行/列投影后再做一维 FFT 估计水平/垂直周期 p<sub>x<\/sub>, p<sub>y<\/sub>；随机抽取完整周期单元平均得初始模板 T<sub>0<\/sub>；在 1.2 倍周期局部窗用 Sobel 梯度特征余弦相似度（原文阈值例 0.9）精定位各单元；用可信格点重算灰度模板 T<sub>1<\/sub>，并用行列直线拟合交点恢复缺失单元坐标后平铺重建背景。",
+      "formulas": [
+        "H<sub>x<\/sub>(u) = (1/5) ∑<sub>i=−2..2<\/sub> A(H<sub>c<\/sub>+i, u)，H<sub>y<\/sub>(v) = (1/5) ∑<sub>i=−2..2<\/sub> A(v, W<sub>c<\/sub>+i)",
+        "sim<sub>cos<\/sub>(t) = (T<sup>⊤<\/sup>P<sub>t<\/sub>) / (‖T‖<sub>2<\/sub>‖P<sub>t<\/sub>‖<sub>2<\/sub>)"
+      ],
+      "modality_boundary": "仅适用于周期区域；原文未完整公开峰过滤参数，也未报告传统前端脱离 Faster R-CNN 后对 1–2 px 缺陷的独立性能；原文差分图 I−T+128 截断会损伤暗缺陷，工程必须改用 float 有符号残差。",
+      "links": [
+        {
+          "label": "Micromachines DOI",
+          "url": "https://doi.org/10.3390/mi14050905"
+        },
+        {
+          "label": "MDPI 开放全文",
+          "url": "https://www.mdpi.com/2072-666X/14/5/905"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "group": "core",
+      "title": "Defect Detection in Patterned Wafers Using Dynamic Local Adaptive Sensitivity Adjustment",
+      "authors": "Cai, X., Chen, Y., Yao, Z., Wang, Y.",
+      "year": "2025",
+      "venue": "IEEE Transactions on Instrumentation and Measurement 74",
+      "verify": "仅摘要核查",
+      "verify_detail": "仅核实 IEEE 书目与公开摘要，尚未取得完整全文；严禁将工程替代方案冒充 DLA 原文复现",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D3",
+        "D4"
+      ],
+      "mechanism": "公开摘要提出上下文相关的局部区域构造、动态窗口大小选择与噪声感知阈值机制，并在标准晶圆数据上验证了灵敏度自适应能力。",
+      "formulas": [
+        "原文公式与窗口规则未公开核查（待补齐全文后补充）"
+      ],
+      "modality_boundary": "全文受限，无法确认局部区域构造算法、噪声量定义、阈值函数及实验样本细节；正文仅在工程方案库中设计独立的「结构张量 + 位移 Fisher 信息矩阵」替代思路并显式区分。",
+      "links": [
+        {
+          "label": "IEEE TIM DOI",
+          "url": "https://doi.org/10.1109/TIM.2025.3604128"
+        },
+        {
+          "label": "IEEE 页面",
+          "url": "https://ieeexplore.ieee.org/document/11154961/"
+        },
+        {
+          "label": "摘要备查",
+          "url": "https://www.ablesci.com/scholar/paper?id=3NVvkQx73"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "group": "core",
+      "title": "Statistical Threshold Method for Semiconductor Inspection（Hitachi 暗场统计阈值）",
+      "authors": "Hamamatsu, A., Shibuya, H., Oshima, Y., Maeda, S., Nishiyama, H., Noguchi, M.",
+      "year": "2006",
+      "venue": "12th Asia-Pacific Conference on NDT (APCNDT), Auckland",
+      "verify": "原文已核查",
+      "verify_detail": "全文已核查 §3.2–4、式 (1)",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "mechanism": "对同一 Swath 对齐后的 M 个 Die 生成相邻差分 D<sub>j<\/sub> = I<sub>j+1<\/sub>−I<sub>j<\/sub>；逐像素剔除最大与最小差分图（及对应 3×3 邻域，利用孤立缺陷在前后两差分图中呈正负对称极值的规律），用其余 M−3 张图的 3×3 样本（9(M−3) 个值）估计均值 m(x) 与标准差 s(x)，设像素级双侧阈值。",
+      "formulas": [
+        "D<sub>j<\/sub>(x) = I<sub>j+1<\/sub>(x) − I<sub>j<\/sub>(x)，T<sub>±<\/sub>(x) = m(x) ± k · s(x)"
+      ],
+      "modality_boundary": "晶圆暗场实证，直接佐证「按位置标定双侧差分分布」原则；但 Swath 首尾 Die、重复系统性缺陷或 M&lt;4 时截尾前提失效，且 3×3 空间邻域在边缘可能混入不同分布。",
+      "links": [
+        {
+          "label": "会议论文公开全文",
+          "url": "https://www.ndt.net/article/apcndt2006/papers/28.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "group": "extended",
+      "title": "Image Anomaly Detection Using Residuals",
+      "authors": "Ehret, T. et al.",
+      "year": "2019",
+      "venue": "Image Processing On Line (IPOL) 2019/263",
+      "verify": "原文已核查",
+      "verify_detail": "IPOL 公开文献核查",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D1"
+      ],
+      "mechanism": "系统阐述利用非局部自相似重建残差检测图像中孤立异常的原理与统计性质，支撑标定片 I−NLM(I) 现象的机理分析。",
+      "formulas": [
+        "r(x) = I(x) − B̂<sub>NLM<\/sub>(x)"
+      ],
+      "modality_boundary": "通用单图异常检测；无法单独解决「稀有合法晶圆细结构」与真实工艺缺陷的语义区分。",
+      "links": [
+        {
+          "label": "IPOL 2019/263",
+          "url": "https://www.ipol.im/pub/art/2019/263/"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "group": "extended",
+      "title": "A Comparison of Algorithms for Connected Set Openings and Closings（Max-tree）",
+      "authors": "Meijster, A., Wilkinson, M. H. F.",
+      "year": "2002",
+      "venue": "IEEE TPAMI",
+      "verify": "原文已核查",
+      "verify_detail": "核查 §3.2 灰度连通面积开闭与 Max-tree 构建",
+      "problems": [
+        "P5"
+      ],
+      "sources": [
+        "D1"
+      ],
+      "mechanism": "以灰度水平集（Max-tree / Min-tree）表示所有灰度阈值层上的连通分量，通过属性滤波（面积或包围盒跨度）把小亮岛压回其合并的大区域灰度，原图相减即可在不依赖外部背景预测的条件下提取小亮峰（对偶闭运算提取暗谷）。",
+      "formulas": [
+        "亮小峰残差：r<sub>bright<\/sub><sup>area<\/sup>(x) = I(x) − γ<sub>λ<\/sub><sup>area<\/sup>(I)(x)",
+        "暗小谷残差：r<sub>dark<\/sub><sup>area<\/sup>(x) = φ<sub>λ<\/sub><sup>area<\/sup>(I)(x) − I(x)"
+      ],
+      "modality_boundary": "无需跨图对齐，可检出面积=1 px 孤点及大斑上独立亮/暗峰；但若小点与更亮划伤等高连通或仅为单调边缘微小形变则无独立峰，且合法孤立小焊盘与点噪声亦会响应；大图分块须处理跨 Tile 连通性。",
+      "links": [
+        {
+          "label": "论文全文 PDF",
+          "url": "https://pure.rug.nl/ws/files/3045258/2002IEEETPAMIMeijster.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "group": "extended",
+      "title": "Optical Wafer Inspection with Local Perturbation Tolerance",
+      "authors": "Matsuyama, T. et al.",
+      "year": "1988",
+      "venue": "IAPR Workshop on Machine Vision Applications (MVA 1988)",
+      "verify": "原文已核查",
+      "verify_detail": "核查图 5 光学晶圆扰动比较与检测实例",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在预对准后对光学晶圆图像引入受限局部扰动容忍比对，在 0.24 μm/px 采样间距下检测到 0.3 μm 光刻胶凸出（约 1.25 px 采样尺度），同时揭示了局部匹配过于自由会吞没真实边缘缺陷的代价。",
+      "formulas": [
+        "受限局部邻域扰动比较（见原文图 5）"
+      ],
+      "modality_boundary": "最贴近目标像素采样尺度的光学晶圆先例，但未报告缺陷响应 bbox 或 mask IoU，不能直接外推至现代高密度复杂混合版图量产指标。",
+      "links": [
+        {
+          "label": "IAPR 原文 PDF",
+          "url": "https://www.mva-org.jp/Proceedings/CommemorativeDVD/1988/papers/1988401.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "group": "extended",
+      "title": "Textural Features for Image Classification（灰度共生矩阵 GLCM）",
+      "authors": "Haralick, R. M., Shanmugam, K., Dinstein, I.",
+      "year": "1973",
+      "venue": "IEEE TSMC 3(6):610–621",
+      "verify": "原文已核查",
+      "verify_detail": "核查联合灰度对频率与对比度/能量等区域统计量",
+      "problems": [
+        "P1",
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在指定方向和距离下统计窗口内联合灰度对频率 P(i, j) 并计算对比度、能量等区域纹理量。解析证明在 W×W 窗内改变 1 个内部像素最多改写 2 对灰度对，总变差距离上界仅 2/[W(W−1)]（15×15 窗约 0.95%），说明直接做区域直方图比较会严重稀释 1 px 缺陷。",
+      "formulas": [
+        "对比度 = ∑<sub>i,j<\/sub> (i−j)² P(i, j)，能量 = ∑<sub>i,j<\/sub> P(i, j)²",
+        "单像素扰动总变差上界 ≤ 2 / [W(W−1)]"
+      ],
+      "modality_boundary": "原文为区域联合纹理特征；改为逐像素条件尾部概率 p(i|j, s, d) 属于本项目工程改造（非原文算法）。",
+      "links": [
+        {
+          "label": "IEEE TSMC DOI",
+          "url": "https://doi.org/10.1109/TSMC.1973.4309314"
+        },
+        {
+          "label": "原文 PDF",
+          "url": "https://haralick.org/journals/TexturalFeaturesHaralickShanmugamDinstein.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "group": "extended",
+      "title": "A Monitoring and Diagnostic Approach for Stochastic Textured Surfaces",
+      "authors": "Bui, A. T., Apley, D. W.",
+      "year": "2018",
+      "venue": "Technometrics 60(1):1–13",
+      "verify": "原文已核查",
+      "verify_detail": "核查邻域预测残差与 Spatial Moving Statistics 一节",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "学习正常邻域对中心像素的条件回归预测 Î(x) = f(z<sub>x<\/sub>)，并对残差 r(x) = I(x) − Î(x) 应用 Anderson–Darling 移动分布检验与 Box–Pierce 空间相关移动统计以监控纹理异常。",
+      "formulas": [
+        "r(x) = I(x) − f(z<sub>x<\/sub>)"
+      ],
+      "modality_boundary": "原研究面向局部平稳随机纹理；应用于非平稳有图案晶圆必须先按外围结构分区，且对孤立 1 px 点须保留单点中心残差，不可仅看窗口移动统计。",
+      "links": [
+        {
+          "label": "Technometrics DOI",
+          "url": "https://doi.org/10.1080/00401706.2017.1302362"
+        },
+        {
+          "label": "arXiv 全文",
+          "url": "https://arxiv.org/pdf/1702.02966"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "group": "extended",
+      "title": "Optical Wafer Texture Segmentation（光学晶圆小波纹理分区）",
+      "authors": "Bourgeat, P. et al.",
+      "year": "2004",
+      "venue": "Journal of Electronic Imaging",
+      "verify": "原文已核查",
+      "verify_detail": "核查光学晶圆小波分区与区域自适应阈值思路",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "利用小波纹理特征对光学晶圆不同电子功能结构区域进行分割，并按区域类型分别配置适用检测阈值。",
+      "formulas": [
+        "多尺度小波区域纹理分割 → 分区检测阈值"
+      ],
+      "modality_boundary": "其输出区域 mask 表示背景结构类别而非像素级微缺陷 mask，适合作为本场景「背景分型与预测器路由」依据。",
+      "links": [
+        {
+          "label": "JEI DOI",
+          "url": "https://doi.org/10.1117/1.1762518"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "group": "extended",
+      "title": "Complex Wavelets for Shift Invariant Analysis and Filtering of Signals（双树复小波 DTCWT）",
+      "authors": "Kingsbury, N.",
+      "year": "2001 / 2014",
+      "venue": "Applied and Computational Harmonic Analysis 10:234–253",
+      "verify": "原文已核查",
+      "verify_detail": "核查 DTCWT 近似移位不变条件、方向选择性与局部相位性质",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "通过双树实滤波器组构造近似解析复小波，在不同尺度与 6 个主方向输出复系数，其幅值包络对小平移近似不变，而局部位移在对应方向产生规律性线性相位旋转。",
+      "formulas": [
+        "c<sub>m<\/sub>(x) ≈ g<sub>m<\/sub>(x) · exp(i k<sub>m<\/sub><sup>⊤<\/sup> t)（窄带缓变包络小平移近似）"
+      ],
+      "modality_boundary": "近似移位不变性依赖于滤波器支撑与局部窄带假设；单一方向边缘仅能约束法向相位，周期纹理存在 2π 相位绕回。",
+      "links": [
+        {
+          "label": "ACHA DOI",
+          "url": "https://doi.org/10.1006/acha.2000.0343"
+        },
+        {
+          "label": "综述 PDF",
+          "url": "https://faculty.washington.edu/dbp/s530/PDFs/2014/ACHA-Kingsbury.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "group": "extended",
+      "title": "Complex Wavelet Structural Similarity (CW-SSIM)",
+      "authors": "Sampat, M. P. et al.",
+      "year": "2009",
+      "venue": "IEEE Transactions on Image Processing",
+      "verify": "原文已核查",
+      "verify_detail": "核查式 (9)–(12) 共同相位一致性与小平移不敏感性",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在同一复小波子带邻域内衡量两组复系数的相位变化一致性：若所有位置共享同一相位偏移（对应整体小平移），分子绝对值保持最大、相似度趋近 1；若局部结构发生不一致破坏，复向量相消导致分数下降。",
+      "formulas": [
+        "S<sub>cw<\/sub> = (2 |∑<sub>i<\/sub> c<sub>i<\/sub> g<sub>i<\/sub>*| + c<sub>stab<\/sub>) / (∑<sub>i<\/sub> |c<sub>i<\/sub>|² + ∑<sub>i<\/sub> |g<sub>i<\/sub>|² + c<sub>stab<\/sub>)"
+      ],
+      "modality_boundary": "取绝对值会抹去共同相位角（仅存 S<sub>cw<\/sub> 无法恢复位移）；低纹理区稳定项 c<sub>stab<\/sub> 会把分数推近 1；共同增益差异亦会影响分数。适合做外围参考排序或失配指示，不可单独用于单像素定位。",
+      "links": [
+        {
+          "label": "IEEE TIP DOI",
+          "url": "https://doi.org/10.1109/TIP.2009.2025923"
+        },
+        {
+          "label": "论文 PDF",
+          "url": "https://eceweb.uwaterloo.ca/~z70wang/publications/CW_SSIM.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "group": "extended",
+      "title": "Computation of Component Image Velocity from Local Phase Information",
+      "authors": "Fleet, D. J., Jepson, A. D.",
+      "year": "1990",
+      "venue": "IJCV 5(1):77–104",
+      "verify": "原文已核查",
+      "verify_detail": "核查局部复相位与法向运动分量关系",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "证明窄带定向带通滤波输出的等相位面移动可稳健估计局部法向位移分量，且对平滑亮度变化不敏感。",
+      "formulas": [
+        "arg(∑<sub>i∈A<\/sub> c<sub>mi<\/sub> g<sub>mi<\/sub>*) ≈ k<sub>m<\/sub><sup>⊤<\/sup> t (mod 2π)（统一位移方向约定）"
+      ],
+      "modality_boundary": "原论文研究图像序列光流；迁移至静态晶圆跨图配准需配合由粗到细与外围稳健加权以克服相位绕回与划伤离群点。",
+      "links": [
+        {
+          "label": "作者论文页",
+          "url": "https://www.cs.toronto.edu/~fleet/research/Papers/ijcv90.html"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "group": "extended",
+      "title": "暗场 LSI 逐像素自适应切换同图自参考与 Golden 检测",
+      "authors": "Maeda, S. et al.",
+      "year": "2013",
+      "venue": "Journal of the Japan Society for Precision Engineering (JJSPE) 79(4):325",
+      "verify": "原文已核查",
+      "verify_detail": "核查暗场 LSI 参考来源逐像素自适应切换机制",
+      "problems": [
+        "P1",
+        "P5"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在暗场 LSI 光学晶圆检测中，依据局部区域特征逐像素自适应决定使用同图自参考还是外部 Golden 参考。",
+      "formulas": [
+        "按局部结构置信度逐像素路由参考源（自参考 ↔ Golden）"
+      ],
+      "modality_boundary": "直接支持本项目「按参考可信度路由预测器，不按中心残差最小选择」的仲裁原则；成像模态为暗场 LSI。",
+      "links": [
+        {
+          "label": "JJSPE DOI",
+          "url": "https://doi.org/10.2493/jjspe.79.325"
+        },
+        {
+          "label": "J-STAGE 入口",
+          "url": "https://www.jstage.jst.go.jp/article/jjspe/79/4/79_325/_article/-char/en"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "group": "extended",
+      "title": "A Wavelet-Based Approach in Detecting Visual Defects on Semiconductor Wafers",
+      "authors": "Yeh, C.-H. et al.",
+      "year": "—",
+      "venue": "Semiconductor Wafer Inspection Research",
+      "verify": "原文已核查",
+      "verify_detail": "核查可疑像素跨尺度小波模和之比及样本边界",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "对可疑像素考察相邻尺度小波模和之比，用于补充识别局部不规则高频边缘异常。",
+      "formulas": [
+        "跨尺度小波模和比值判据"
+      ],
+      "modality_boundary": "实验采用真实 Die 叠加小样本合成缺陷；正常锐角与微小颗粒均会产生强高频响应，单用尺度比阈值极易混淆合法拐角与真缺陷。",
+      "links": [
+        {
+          "label": "论文入口",
+          "url": "https://ntut.elsevierpure.com/en/publications/a-wavelet-based-approach-in-detecting-visual-defects-on-semicondu/"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "group": "extended",
+      "title": "Defect Detection in Electronic Surfaces Using Template-Based Fourier Image Reconstruction",
+      "authors": "Tsai, D.-M., Huang, C.-K.",
+      "year": "2019",
+      "venue": "IEEE TCPMT 9(1)",
+      "verify": "原文已核查",
+      "verify_detail": "全文核查 §II、§IV-C/D、式 (8)–(9)、图 4–5",
+      "problems": [
+        "P1",
+        "P3"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在极坐标沿径向比较待测图与模板功率谱：要求待测谱在当前半径相对两径向邻点形成局部峰、模板不满足峰条件且功率比超过 C&gt;1；对通过频率保留两图中功率较强一方的复傅里叶系数，其余置零后逆变换取幅值分割。实测展示分块频谱明显优于整图频谱。",
+      "formulas": [
+        "径向局部峰 + max(P<sub>I<\/sub>, P<sub>G<\/sub>)/min(P<sub>I<\/sub>, P<sub>G<\/sub>) &gt; C（选频参数 C 独立于空间分割阈值）"
+      ],
+      "modality_boundary": "实测为 40 无缺陷 + 55 缺陷电子基板图，报告检出宽 1 px、最短 5 px 线状缺陷与面积 9 px 斑点；尚无孤立 1×1 px 晶圆点缺陷证据，且存在频域振铃假点与局部形变展宽谱峰风险。",
+      "links": [
+        {
+          "label": "IEEE TCPMT DOI",
+          "url": "https://doi.org/10.1109/TCPMT.2018.2873744"
+        },
+        {
+          "label": "全文 PDF",
+          "url": "https://qn1-next.xuetangonline.com/17458140052452.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "group": "extended",
+      "title": "Two-Dimensional Periodic Pattern Multi-Passband Fourier Filtering",
+      "authors": "Tsai, D.-M., Perng, C.-Y.",
+      "year": "2013",
+      "venue": "Machine Vision and Applications",
+      "verify": "原文已核查",
+      "verify_detail": "核查二维周期图案多通带频域抑制机制",
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "针对二维规则周期图案设计频域多通带/带阻滤波以抑制稳定重复背景载频、突出非周期缺陷。",
+      "formulas": [
+        "二维周期谱峰定向抑制与逆变换"
+      ],
+      "modality_boundary": "强依赖稳定周期结构；若缺陷与正常图案共享主频带会被削弱，非周期区不可用。",
+      "links": [
+        {
+          "label": "Springer DOI",
+          "url": "https://link.springer.com/article/10.1007/s00138-012-0425-5"
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "group": "extended",
+      "title": "A Golden-Template Self-Generating Method for Patterned Wafer Inspection",
+      "authors": "Xie, X., Guan, L.",
+      "year": "2000",
+      "venue": "Machine Vision and Applications 12:149–156",
+      "verify": "原文已核查",
+      "verify_detail": "全文核查图 1–3 与式 (3)–(4) 非整数周期插值重建",
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "由横纵投影估计主频，以<strong>非整数实数周期<\/strong>提取并插值重建无缺陷正常单元模板，再铺回原采样网格逐像素做差。原文图 1 归一化主频约 0.232 cycle/px（对应 4.31 px 节距），说明截断为整数 4 px 在跨 10 个周期时会累积约 3 px 相位误差。",
+      "formulas": [
+        "非整数实数周期 p = 1 / f<sub>0<\/sub>（例 1/0.232 ≈ 4.31 px）亚像素插值重建与网格铺回"
+      ],
+      "modality_boundary": "面向横纵正交周期晶圆阵列；系统性重复缺陷若出现在多数单元同一相位会污染自建模板，且非周期区与节距跳变边界须外部 Golden 约束。",
+      "links": [
+        {
+          "label": "MVA DOI",
+          "url": "https://doi.org/10.1007/s001380050133"
+        },
+        {
+          "label": "作者公开全文",
+          "url": "https://bura.brunel.ac.uk/bitstream/2438/1091/1/A%20Golden%20Template%20Self-generating%20Method%20for%20Patterned%20Wafer%20Inspection.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "group": "extended",
+      "title": "Discovering Texture Regularity as a Higher-Order Correspondence Problem（近规则斜晶格）",
+      "authors": "Hays, J., Leordeanu, M., Efros, A. A., Liu, Y.",
+      "year": "2006",
+      "venue": "ECCV 2006",
+      "verify": "原文已核查",
+      "verify_detail": "核查近规则纹理二维斜晶格对应与缓变形变建模",
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "将近似规则重复结构建模为局部缓变的二维晶格及其拓扑邻接关系，可在存在缓慢弯曲形变时建立单元间精确对应与图元预测。",
+      "formulas": [
+        "局部斜晶格坐标映射：u = V<sup>−1<\/sup>(x − o)（整数部=单元号，分数部=单元内相位）"
+      ],
+      "modality_boundary": "原用于通用近规则纹理分析；迁移至晶圆阵列需结合 Golden 合法布局与空位约束，小裁剪图不足两周期时无法稳健估频。",
+      "links": [
+        {
+          "label": "CMU 原文 PDF",
+          "url": "https://publications.ri.cmu.edu/storage/publications/pub_files/pub4/hays_james_h_2006_1/hays_james_h_2006_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "group": "extended",
+      "title": "TEXEMS: Texture Exemplars for Defect Detection on Random Textured Surfaces",
+      "authors": "Xie, X., Mirmehdi, M.",
+      "year": "2007",
+      "venue": "IEEE TPAMI 29(8):1454–1464",
+      "verify": "原文已核查",
+      "verify_detail": "核查多尺度纹理样元混合模型与 EM 学习框架",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "离线从正常样本学习少量多尺度纹理样元（exemplars）及其变化分布，线上以局部混合似然识别偏离所有正常样元的异常位置，天然刻画多模态正常外观。",
+      "formulas": [
+        "p(y | z<sub>A<\/sub>) = ∑<sub>k<\/sub> w<sub>k<\/sub> p(y | z<sub>A<\/sub>, k)（外围-中心拆分为本项目工程扩展）"
+      ],
+      "modality_boundary": "需要充分且具代表性的离线良品样本库；当前不改动离线 Golden/Sigma 训练流程条件下暂后置。",
+      "links": [
+        {
+          "label": "IEEE TPAMI DOI",
+          "url": "https://doi.org/10.1109/TPAMI.2007.1038"
+        },
+        {
+          "label": "EM 推导 PDF",
+          "url": "https://cronfa.swan.ac.uk/Record/cronfa18022/Download/0018022-20042015163534.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "group": "extended",
+      "title": "Fabric Defect Detection Using Nonlocal Sparse Representation",
+      "authors": "Tong, L. et al.",
+      "year": "—",
+      "venue": "Hong Kong PolyU Publication",
+      "verify": "原文已核查",
+      "verify_detail": "核查正常字典非局部稀疏重建定位流程",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "由正常纹理构造稀疏字典，基于非局部稀疏表示重建误差定位表面缺陷。",
+      "formulas": [
+        "中心遮挡改造：â = argmin<sub>a<\/sub> ‖z<sub>A<\/sub> − Φ<sub>A<\/sub>a‖<sub>2<\/sub>² + λ‖a‖<sub>1<\/sub>，ŷ = Φ<sub>C<\/sub>â"
+      ],
+      "modality_boundary": "原领域为织物表面；字典过大或 λ 过小易在中心产生多解而吸收真缺陷，且依赖离线良品字典库（本阶段后置）。",
+      "links": [
+        {
+          "label": "原文 PDF",
+          "url": "https://ira.lib.polyu.edu.hk/bitstream/10397/70968/1/Tong_Fabric_Defect_Detection.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "group": "extended",
+      "title": "Diffusion Maps（扩散映射理论基础）",
+      "authors": "Coifman, R. R., Lafon, S.",
+      "year": "2006",
+      "venue": "Applied and Computational Harmonic Analysis 21(1):5–30",
+      "verify": "原文已核查",
+      "verify_detail": "核查转移矩阵特征分解与 t 步扩散距离定义",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在数据相似图上构造马尔可夫随机游走转移矩阵 P = D<sub>deg<\/sub><sup>−1<\/sup>W，取非常数右特征向量嵌入低维扩散空间，以 t 步随机游走可达性定义全局几何距离。",
+      "formulas": [
+        "W<sub>ij<\/sub> = exp(−‖z<sub>i<\/sub>−z<sub>j<\/sub>‖²/h²)，P = D<sub>deg<\/sub><sup>−1<\/sup>W",
+        "Ψ<sub>t<\/sub>(i) = (λ<sub>1<\/sub><sup>t<\/sup>ψ<sub>1<\/sub>(i), …, λ<sub>m<\/sub><sup>t<\/sup>ψ<sub>m<\/sub>(i))，d<sub>t<\/sub>(i, j) = ‖Ψ<sub>t<\/sub>(i) − Ψ<sub>t<\/sub>(j)‖<sub>2<\/sub>"
+      ],
+      "modality_boundary": "通用流形学习与谱图理论；全图建图与特征分解计算成本高。",
+      "links": [
+        {
+          "label": "ACHA DOI",
+          "url": "https://doi.org/10.1016/j.acha.2006.04.006"
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "group": "extended",
+      "title": "Multiscale / Multi-Channel Wafer Defect Detection Using Diffusion Maps",
+      "authors": "Mishne, G., Cohen, I.",
+      "year": "2013 / 2014",
+      "venue": "IEEE JSTSP (2013); IEEEI 2014",
+      "verify": "原文已核查",
+      "verify_detail": "核查 IEEEI 2014 式 (1)–(7)、§II–V（36 张 200×200 三通道 SEM）",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "将局部图块作图节点、取 t=1 扩散距离并结合归一化空间距离（式 7）构造逐像素显著性：远处存在大量相似块支持正常背景，仅紧邻局部成团则异常分高。",
+      "formulas": [
+        "基于近邻扩散距离 d<sub>1<\/sub>(i, j) 与空间距离联合的显著性评分（原文式 7）"
+      ],
+      "modality_boundary": "实验为 36 张 200×200 三通道 SEM（不可用 I/G/Sigma 等价替代）。文中 5 px 与 20 px 是连通域面积过滤参数，绝非最小可检尺寸；且原文 §III 明确指出子采样延拓可能把极稀有 1 px 孤点拉回正常簇导致漏检。",
+      "links": [
+        {
+          "label": "IEEEI 2014 DOI",
+          "url": "https://doi.org/10.1109/EEEI.2014.7005897"
+        },
+        {
+          "label": "JSTSP 2013 PDF",
+          "url": "https://gauss.math.yale.edu/~gm553/publications/JSTSP_Mishne2013.pdf"
+        },
+        {
+          "label": "IEEEI 2014 PDF",
+          "url": "https://gauss.math.yale.edu/~gm553/publications/IEEEI2014_Mishne.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "group": "extended",
+      "title": "Non-parametric Local Transforms for Computing Visual Correspondence（Census / Rank）",
+      "authors": "Zabih, R., Woodfill, J.",
+      "year": "1994",
+      "venue": "ECCV 1994",
+      "verify": "原文已核查",
+      "verify_detail": "核查 Census 定向序位比特串与 Rank 计数定义",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "以邻点与中心的灰度序位关系编码局部结构，对任意严格递增光度变换保持不变；Census 保留方向位而 Rank 仅保留计数。",
+      "formulas": [
+        "b<sub>j<\/sub> = 1[I(x + r<sub>j<\/sub>) ≥ I(x)]，距离为异或 Hamming 计数"
+      ],
+      "modality_boundary": "整窗共同变暗时序位不变会漏大斑内部；低对比度噪声易造成 1 DN 翻位（需工程扩展不确定位）；中心单点改写周围多个码会展宽差图。仅适合作为外围结构匹配特征。",
+      "links": [
+        {
+          "label": "原文 PDF",
+          "url": "https://courses.cs.duke.edu/spring06/cps296.1/handouts/Zabih%20Woodfill%201994.pdf"
+        }
+      ]
+    },
+    {
+      "id": "L21",
+      "group": "extended",
+      "title": "Multiresolution Gray-Scale and Rotation Invariant Texture Classification with LBP",
+      "authors": "Ojala, T., Pietikäinen, M., Mäenpää, T.",
+      "year": "2002",
+      "venue": "IEEE TPAMI 24(7):971–987",
+      "verify": "原文已核查",
+      "verify_detail": "核查多尺度局部二值模式编码与直方图性质",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "多尺度环形邻域序位二值编码，旋转/单调光照稳定；直方图统计用于区域纹理分类。",
+      "formulas": [
+        "LBP<sub>P,R<\/sub> = ∑<sub>p=0..P−1<\/sub> 1[I(x<sub>p<\/sub>) ≥ I(x)] · 2<sup>p<\/sup>"
+      ],
+      "modality_boundary": "只统计窗内编码频数会丢失空间布局；与 Census 同样对大斑内部无响应且易受低对比度噪声翻位，仅作外围辅助特征。",
+      "links": [
+        {
+          "label": "IEEE TPAMI DOI",
+          "url": "https://doi.org/10.1109/TPAMI.2002.1017623"
+        }
+      ]
+    },
+    {
+      "id": "L22",
+      "group": "extended",
+      "title": "MIND: Modality Independent Neighbourhood Descriptor for Multi-Modal Deformable Registration",
+      "authors": "Heinrich, M. P. et al.",
+      "year": "2012",
+      "venue": "Medical Image Analysis 16(7):1423–1435",
+      "verify": "原文已核查",
+      "verify_detail": "核查局部自相似块距离归一定义",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "在同图多个偏移方向计算局部块高斯加权平方差并用局部近邻方差尺度 V<sub>x<\/sub> 归一化，构造对加性偏移与局部共同增益均稳定的结构自相似签名。",
+      "formulas": [
+        "MIND(x, r) ∝ exp(−D<sub>x<\/sub>(r) / V<sub>x<\/sub>)"
+      ],
+      "modality_boundary": "原任务为跨模态医学配准，无晶圆检出率实证；平坦区 V<sub>x<\/sub>→0 退化为噪声，跨材料边界假设破裂。宜仅用于外围参考块跨照明一致性排序。",
+      "links": [
+        {
+          "label": "MedIA DOI",
+          "url": "https://doi.org/10.1016/j.media.2012.05.008"
+        }
+      ]
+    },
+    {
+      "id": "L23",
+      "group": "extended",
+      "title": "Gabor 多方向带通滤波纹理异常分割",
+      "authors": "JOSA A Texture Inspection Study",
+      "year": "2009",
+      "venue": "Journal of the Optical Society of America A 26(9):1967",
+      "verify": "原文已核查",
+      "verify_detail": "核查多尺度多方向 Gabor 带通滤波与异常子带分割",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "用多尺度多方向复带通核分解工业纹理，利用方向能量异常子带定位断裂等结构异常。",
+      "formulas": [
+        "g<sub>s,θ<\/sub> = I ∗ ψ<sub>s,θ<\/sub>"
+      ],
+      "modality_boundary": "直接阈值化易把合法线端与滤波旁瓣一起报出；宜用于识别直线方向与细尺度辅助判断裂。",
+      "links": [
+        {
+          "label": "JOSA A DOI",
+          "url": "https://doi.org/10.1364/JOSAA.26.001967"
+        }
+      ]
+    },
+    {
+      "id": "L24",
+      "group": "extended",
+      "title": "A Statistical Approach to Texture Classification from Single Images（Texton）",
+      "authors": "Varma, M., Zisserman, A.",
+      "year": "2005",
+      "venue": "IJCV 62(1–2):61–81",
+      "verify": "原文已核查",
+      "verify_detail": "核查滤波器响应聚类基元（Texton）与直方图分类",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "将多滤波器响应向量聚类为纹理基元（Texton），以局部窗口内基元直方图刻画材料纹理类别。",
+      "formulas": [
+        "多滤波器响应量化 → Texton 频率直方图"
+      ],
+      "modality_boundary": "相同比例横竖线可拼成不同接头，整窗直方图丢失相位与邻接，仅适合背景路由/样元选择。",
+      "links": [
+        {
+          "label": "Oxford 原文入口",
+          "url": "https://ora.ox.ac.uk/objects/uuid%3Aca099e74-f0b1-4926-870f-9a4256728d0a"
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "group": "extended",
+      "title": "Parametric Texture Model Based on Joint Statistics（Portilla–Simoncelli）与 Group Invariant Scattering（Mallat）",
+      "authors": "Portilla, J., Simoncelli, E. P. (2000); Mallat, S. (2012)",
+      "year": "2000 / 2012",
+      "venue": "IJCV 40(1):49–70 (2000); CPAM (2012)",
+      "verify": "原文已核查",
+      "verify_detail": "核查复小波跨尺度跨方向联合统计与一/二阶小波散射定义",
+      "problems": [
+        "P1",
+        "P4"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "mechanism": "Portilla–Simoncelli 统计复小波尺度间/方向间/空间邻域联合相关性，捕捉二阶灰度对无法表达的组织结构；Mallat 小波散射以固定小波逐层取模与低通平均，无需训练即可对平滑形变稳定并在有限积分尺度下趋向平移不变。",
+      "formulas": [
+        "一阶散射：S<sub>1<\/sub> = |I ∗ ψ<sub>1<\/sub>| ∗ φ<sub>J<\/sub>，二阶散射：S<sub>2<\/sub> = ||I ∗ ψ<sub>1<\/sub>| ∗ ψ<sub>2<\/sub>| ∗ φ<sub>J<\/sub>"
+      ],
+      "modality_boundary": "高维统计与低通积分窗 φ<sub>J<\/sub> 均会稀释 1 px 孤点，且过曝光与锐利断裂不满足平滑形变假设；仅用于区域背景选型，须留未平均细带回查单像素。",
+      "links": [
+        {
+          "label": "Portilla-Simoncelli DOI",
+          "url": "https://doi.org/10.1023/A:1026553619983"
+        },
+        {
+          "label": "Portilla 论文页",
+          "url": "https://www.cns.nyu.edu/~lcv/pubs/makeAbs.php?loc=Portilla99"
+        },
+        {
+          "label": "Mallat 散射全文 PDF",
+          "url": "https://www.di.ens.fr/~mallat/College/CPAM-Mallat-Scat.pdf"
+        }
+      ]
+    }
+  ],
+  "patents": [
+    {
+      "id": "PAT-01",
+      "patents": [
+        "US20030063190A1",
+        "WO1997013370A1"
+      ],
+      "assignee": "KLA",
+      "title": "Alignment Correction Prior to Image Sampling",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "针对激光扫描与线阵扫描采样位置偏移引发的「Ghost Difference」，提出在图像采样前或采样过程中执行 X/Y 亚像素对位修正，而非采样后才做纯数字重采样。",
+      "formulas": [
+        "软件侧等价迁移：E(Δx, Δy) = ∑<sub>Ω<\/sub> w(x, y)[I(x, y) − G(x+Δx, y+Δy)]²（仅插值 G 一次）"
+      ],
+      "boundary": "原专利偏硬件采集侧；软件迁移为局部稳定图案窗口加权 SSD 搜索与亚像素细化，避开候选与饱和像素。",
+      "links": [
+        {
+          "label": "US20030063190A1",
+          "url": "https://patents.google.com/patent/US20030063190A1/en"
+        },
+        {
+          "label": "WO1997013370A1",
+          "url": "https://patents.google.com/patent/WO1997013370A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-02",
+      "patents": [
+        "US11049745B2"
+      ],
+      "assignee": "KLA",
+      "title": "Defect-Location Determination Using Correction Loop for Pixel Alignment",
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "晶圆预对位与高低倍对位估旋转/热缩放 → Premap Swath 记录已知目标位置 → 运行中用前一 Swath 的 Offset 反馈校正下一 Swath，并定期重新 Premap 抑制热/机械漂移。",
+      "formulas": [
+        "Swath / Tile 间偏移传播 + 低通鲁棒平滑 + 超物理范围异常拦截"
+      ],
+      "boundary": "面向扫描设备在线闭环；静态/分块软件检测可借鉴相邻 Tile 偏移先验传递与跳变异常告警（尤其应对拼图错位）。",
+      "links": [
+        {
+          "label": "US11049745B2",
+          "url": "https://patents.google.com/patent/US11049745B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-03",
+      "patents": [
+        "US20080101686A1"
+      ],
+      "assignee": "半导体检测相关",
+      "title": "晶圆相对灰度、方向斜率与非相邻像素比较",
+      "problems": [
+        "P1",
+        "P4"
+      ],
+      "sources": [
+        "D1",
+        "D5"
+      ],
+      "embodiment": "在有图案晶圆比对中利用相对灰度差、方向斜率与非相邻像素关系替代单纯同坐标绝对灰度差分。",
+      "formulas": [
+        "启发 D1 构想②：离线筛选对残余位移稳定的相对差 G(u+t)−G(u+d+t) ≈ Δ"
+      ],
+      "boundary": "专利提供相对关系比较先例；本项目「Golden 预选位移稳定配对 + 待测图估亮度」为受其启发的工程构想，尚无本产品实测数据。",
+      "links": [
+        {
+          "label": "US20080101686A1",
+          "url": "https://patents.google.com/patent/US20080101686A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-04",
+      "patents": [
+        "US9367911B2",
+        "JP6420529B2"
+      ],
+      "assignee": "Applied Materials Israel",
+      "title": "Patch-to-Patch Defect Detection",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "Funnel Score Map 选候选 → 构造带中心排除区（Hole）的 Candidate Patch → 搜 Nominee Similar Patches → 提取 Optimal Similar Region（实施例 ≥200 px、≥7 px）→ Patch 级配准 → 最小二乘求最优线性滤波器补偿对焦/FOV/错位 → 滤波差分与外围/LUT SNR（例 2–3）判决 → 多参考融合，不足标 Unresolved。",
+      "formulas": [
+        "候选驱动局部线性滤波补偿 + 外围噪声 SNR 判决"
+      ],
+      "boundary": "原实施例 ≥200 px 区域参数不能直接照搬至 1–5 px 微缺陷；宜改小窗（7×7/9×9、中心 3×3 留出）并按需在候选区调用。",
+      "links": [
+        {
+          "label": "US9367911B2",
+          "url": "https://patents.google.com/patent/US9367911B2/en"
+        },
+        {
+          "label": "JP6420529B2",
+          "url": "https://patents.google.com/patent/JP6420529B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-05",
+      "patents": [
+        "US9235885B2"
+      ],
+      "assignee": "Applied Materials Israel",
+      "title": "Patch-Based Defect Detection（Golden 内搜索相似上下文参考群）",
+      "problems": [
+        "P2",
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "仅在 Golden 内部搜索与候选 Source Patch（可小至 &lt;100 甚至 &lt;40 px）相似的 Reference Patches，再映射到待测图对应位置提取灰度分布构造局部阈值。",
+      "formulas": [
+        "Golden 内检索相似坐标集 → 待测图对应位置统计局部正常分布"
+      ],
+      "boundary": "彻底规避跨图错位对相似度排序的污染，且仅需单 Golden；工程上需加入方向性稀疏上下文防止不同位置结构混淆。",
+      "links": [
+        {
+          "label": "US9235885B2",
+          "url": "https://patents.google.com/patent/US9235885B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-06",
+      "patents": [
+        "US7274813B2"
+      ],
+      "assignee": "半导体检测相关",
+      "title": "晶圆比对前局部亮度增益与偏移匹配校正",
+      "problems": [
+        "P2",
+        "P5"
+      ],
+      "sources": [
+        "D1"
+      ],
+      "embodiment": "在待测晶圆图与参考图执行差分比对之前，对局部区域的亮度增益与偏移执行匹配校正以消除照明或膜厚引起的灰度漂移。",
+      "formulas": [
+        "B̂(x) = a · G(x + t̂) + b（外围未饱和锚点估计慢变化 a, b）"
+      ],
+      "boundary": "直接支撑 D1 构想⑤；注意禁止在大异常内部自由拟合局部偏移，否则会吞没大片均匀变暗缺陷。",
+      "links": [
+        {
+          "label": "US7274813B2",
+          "url": "https://patents.google.com/patent/US7274813B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-07",
+      "patents": [
+        "US20250245815A1"
+      ],
+      "assignee": "半导体检测相关",
+      "title": "大缺陷与错位共存时的分块判断架构",
+      "problems": [
+        "P2",
+        "P5"
+      ],
+      "sources": [
+        "D1"
+      ],
+      "embodiment": "针对大尺度缺陷与局部对位错位共存的晶圆场景，采用分块评估机制隔离大异常对对位与背景判断的污染。",
+      "formulas": [
+        "外围正常块估计共享位移与光度，中心/疑似污染块退出拟合但参与评分"
+      ],
+      "boundary": "支撑本项目「大缺陷内部覆盖」与「排除疑似污染块参与外围估计」设计。",
+      "links": [
+        {
+          "label": "US20250245815A1",
+          "url": "https://patents.google.com/patent/US20250245815A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-08",
+      "patents": [
+        "US7200258B2"
+      ],
+      "assignee": "Samsung",
+      "title": "Method for Selecting Reference Images and Inspecting Wafer Patterns（晶圆分区多参考）",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "在晶圆中心、边缘等不同区域挑选多个参考 Die，比较其灰度分布与图案差异；若超容差则划分晶圆应用区域，各区匹配专属 Golden 执行检测。",
+      "formulas": [
+        "d<sub>ij<\/sub> = a|μ<sub>i<\/sub>−μ<sub>j<\/sub>| + b|s<sub>i<\/sub>−s<sub>j<\/sub>| + c · d<sub>pattern<\/sub>(G<sub>i<\/sub>, G<sub>j<\/sub>)"
+      ],
+      "boundary": "需多张参考 Die；当前已对齐「在线单 Golden 且不改离线训练」，本阶段后置。",
+      "links": [
+        {
+          "label": "US7200258B2",
+          "url": "https://patents.google.com/patent/US7200258B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-09",
+      "patents": [
+        "US8401272B2"
+      ],
+      "assignee": "ASTI / Semiconductor Tech and Instruments",
+      "title": "Patterned Wafer Defect Inspection System and Method（三层层级 Golden）",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "构建 Region / Group / Master 三层 Golden 模板并支持多照明条件，检测时从 Master 逐级回退至 Group/Region 复核以降低单一 Golden 误拒。",
+      "formulas": [
+        "Master → Group → Region 级联置信度管理"
+      ],
+      "boundary": "需多组历史参考模板且工程上切忌「任一通过即放行」；当前单 Golden 约束下后置。",
+      "links": [
+        {
+          "label": "US8401272B2",
+          "url": "https://patents.google.com/patent/US8401272B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-10",
+      "patents": [
+        "US11803961B2"
+      ],
+      "assignee": "Applied Materials Israel",
+      "title": "Die-to-Multi-Die Wafer Inspection",
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "利用同片多个参考 Die 对应扫描数据构造差分向量并建模参考间协方差，同时优化扫描轨迹与在线缓存以抑制单参考 Die 异常与工艺波动。",
+      "formulas": [
+        "d(x) = [I(x)−G<sub>1<\/sub>(x), …, I(x)−G<sub>M<\/sub>(x)]<sup>⊤<\/sup>"
+      ],
+      "boundary": "依赖在线多参考 Die 数据流；当前仅输单张 Golden+Sigma 条件下后置。",
+      "links": [
+        {
+          "label": "US11803961B2",
+          "url": "https://patents.google.com/patent/US11803961B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-11",
+      "patents": [
+        "US6809809B2"
+      ],
+      "assignee": "光学检测设备相关",
+      "title": "Optical Method and Apparatus for Inspecting Large Area Planar Objects",
+      "problems": [
+        "P2",
+        "P3"
+      ],
+      "sources": [
+        "D1",
+        "D2"
+      ],
+      "embodiment": "披露对有图案晶圆使用 Median 滤波构建自参考背景（图 15–16）、Laplacian 空间高频增强、周期图案 FFT 频域滤波以及阈值与 Blob 几何筛选。",
+      "formulas": [
+        "B(x) = Median<sub>Ω<\/sub> I(x+Δx)，D<sub>self<\/sub> = I − B；L = ∇²I"
+      ],
+      "boundary": "无需跨图配准，但中值自参考极易把合法细线判为异常并削弱同尺度缺陷，严禁作为唯一主检测器。",
+      "links": [
+        {
+          "label": "US6809809B2",
+          "url": "https://patents.google.com/patent/US6809809B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-12",
+      "patents": [
+        "US20060193507A1"
+      ],
+      "assignee": "半导体检测相关",
+      "title": "晶圆 Cell-to-Cell 同周期重复单元比较",
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D1",
+        "D5"
+      ],
+      "embodiment": "在规则重复阵列区（图 14A–14B 及步骤 810）使用同 Die 内其他重复单元作为多位置参考进行比较，消除跨 Die 对位误差与缓变工艺差。",
+      "formulas": [
+        "同周期同相位单元逐像素比较"
+      ],
+      "boundary": "仅限规则周期阵列区；若同一制造缺陷重复出现在多数单元同一相位会发生共模漏检，需独立 Golden 兜底。",
+      "links": [
+        {
+          "label": "US20060193507A1",
+          "url": "https://patents.google.com/patent/US20060193507A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-13",
+      "patents": [
+        "CN118918059A"
+      ],
+      "assignee": "晶圆检测相关（中国公开）",
+      "title": "晶圆分区频谱与自适应频域滤波因子",
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "embodiment": "按晶圆局部区域分别计算频谱并确定自适应频域滤波因子，降低整图频谱泄漏与大缺陷支配滤波器的风险。",
+      "formulas": [
+        "分区频谱分析 + 自适应频域权重 H(u)"
+      ],
+      "boundary": "适用于重复周期主导区域，与 Tsai & Huang 保相位重建形成互补先例。",
+      "links": [
+        {
+          "label": "CN118918059A 中文原文",
+          "url": "https://patents.google.com/patent/CN118918059A/zh"
+        }
+      ]
+    },
+    {
+      "id": "PAT-14",
+      "patents": [
+        "US10043265B2",
+        "WO2017161132A1"
+      ],
+      "assignee": "KLA",
+      "title": "Local Adaptive Threshold Defect Detection",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "使用两个参考图分别与待测图做差，构造几何平均融合信号；在候选周边局部统计窗（例 33×33 排除 7×7 候选中心）计算三图极差并按 μ + Lσ 动态定阈值。",
+      "formulas": [
+        "S<sub>fus<\/sub> = √(|D<sub>1<\/sub>| · |D<sub>2<\/sub>|)，Δ<sub>rng<\/sub> = max(I, G<sub>1<\/sub>, G<sub>2<\/sub>) − min(I, G<sub>1<\/sub>, G<sub>2<\/sub>)，Th = μ<sub>Δ<\/sub> + Lσ<sub>Δ<\/sub>"
+      ],
+      "boundary": "原始双参考融合需两张独立参考图（不可伪造）；其「排除候选中心后再估外围局部噪声」思想可直接迁移至单 Golden 场景。",
+      "links": [
+        {
+          "label": "US10043265B2",
+          "url": "https://patents.google.com/patent/US10043265B2/en"
+        },
+        {
+          "label": "WO2017161132A1",
+          "url": "https://patents.google.com/patent/WO2017161132A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-15",
+      "patents": [
+        "US10535131B2"
+      ],
+      "assignee": "KLA",
+      "title": "Region-Adaptive Defect Detection",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "在 Golden 中使用 LSH / Kernelized LSH 检索与目标区上下文相似的 Comparative Vicinities，映射至待测图屏蔽不相关像素后，由相似区域实际灰度分布尾部设局部阈值。",
+      "formulas": [
+        "T<sub>p<\/sub> = μ<sub>sim<\/sub> + kσ<sub>sim<\/sub> 或经验分位数 Q<sub>0.997<\/sub>(R<sub>p<\/sub>)"
+      ],
+      "boundary": "适合非平稳复杂图案区，依赖高效索引；单 Golden 下可用，但检索耗时与相似区纯度需控制。",
+      "links": [
+        {
+          "label": "US10535131B2",
+          "url": "https://patents.google.com/patent/US10535131B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-16",
+      "patents": [
+        "US9734422B2",
+        "WO2016077487A1"
+      ],
+      "assignee": "KLA",
+      "title": "Digital Matched Filter",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "收集真实同类型缺陷做亚像素对齐平均构建模板 h，在正常噪声区（例 9×9 窗）估计噪声相关矩阵 M，构造数字匹配滤波器 w = M<sup>−1<\/sup>h 卷积残差图增强弱缺陷。",
+      "formulas": [
+        "w = M<sup>−1<\/sup>h，S<sub>mf<\/sub>(x) = w<sup>⊤<\/sup>r<sub>x<\/sub>（对角近似：w<sub>i<\/sub> = h<sub>i<\/sub> / (S<sub>D,i<\/sub>² + ε<sub>0<\/sub>)）"
+      ],
+      "boundary": "不同光学模式/极性需分别维护模板且不能消除对位错位。当前已对齐「光学 PSF 方案不可行」，仅在可从标定片可靠反推等效模板时作为可选对照。",
+      "links": [
+        {
+          "label": "US9734422B2",
+          "url": "https://patents.google.com/patent/US9734422B2/en"
+        },
+        {
+          "label": "WO2016077487A1",
+          "url": "https://patents.google.com/patent/WO2016077487A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-17",
+      "patents": [
+        "US20220237758A1",
+        "US11688055B2"
+      ],
+      "assignee": "Applied Materials Israel",
+      "title": "Methods and Systems for Analysis of Wafer Scan Data（协方差白化与正交形态评分）",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "对测试像素邻域（及多参考）构造差分向量与噪声协方差矩阵 Σ<sub>n<\/sub>，做白化变换 Γ<sup>⊤<\/sup>Γ = Σ<sub>n<\/sub><sup>−1<\/sup>；同时计算沿缺陷模板方向投影 g<sub>linear<\/sub> 与白化正交剩余分量 η<sub>⊥<\/sub>，联合评分 q(g, η<sub>⊥<\/sub>) 同时校验异常强度与形态吻合度。",
+      "formulas": [
+        "g<sub>linear<\/sub> = s<sup>⊤<\/sup>Σ<sub>n<\/sub><sup>−1<\/sup>d，t<sub>⊥<\/sub> = d<sub>Γ<\/sub> − (g<sub>linear<\/sub> / ‖s<sub>Γ<\/sub>‖²)s<sub>Γ<\/sub>，η<sub>⊥<\/sub> = ‖t<sub>⊥<\/sub>‖<sub>2<\/sub>",
+        "工程收缩正则化：Σ<sub>n,λ<\/sub> = (1−λ)Σ<sub>n<\/sub> + λ diag(Σ<sub>n<\/sub>) + ε<sub>0<\/sub>I"
+      ],
+      "boundary": "完整多参考高维协方差需多 Die 或离线统计库；单 Golden 下仅可先试小邻域（3×3/5×5）收缩版本，且依赖可信缺陷模板 s。",
+      "links": [
+        {
+          "label": "US20220237758A1",
+          "url": "https://patents.google.com/patent/US20220237758A1/en"
+        },
+        {
+          "label": "US11688055B2",
+          "url": "https://patents.google.com/patent/US11688055B2/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-18",
+      "patents": [
+        "US9875536B2",
+        "WO2016161181A1"
+      ],
+      "assignee": "KLA",
+      "title": "Sub-pixel and Sub-resolution Localization of Defects on Patterned Wafers",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "检出候选后执行亚像素精定位的三种途径：阈值截断差分质心、缺陷模板相关（最大 NCC / 最小 SSD）、差分图局部 DFT/带限上采样。",
+      "formulas": [
+        "x<sub>c<\/sub> = ∑ x·w(x,y) / ∑ w(x,y)，w = max(0, |r| − T<sub>0<\/sub>)",
+        "(Δx*, Δy*) = argmax NCC(r, h<sub>Δx,Δy<\/sub>) 或 argmin ‖r − h<sub>Δx,Δy<\/sub>‖<sub>2<\/sub>²"
+      ],
+      "boundary": "属于候选精定位辅助模块，非主检测器；邻近强边缘或缺陷粘连会拉偏质心，双线性放大不等价于真分辨率提升。",
+      "links": [
+        {
+          "label": "US9875536B2",
+          "url": "https://patents.google.com/patent/US9875536B2/en"
+        },
+        {
+          "label": "WO2016161181A1",
+          "url": "https://patents.google.com/patent/WO2016161181A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-19",
+      "patents": [
+        "US10957035B2",
+        "WO2020112922A1"
+      ],
+      "assignee": "KLA",
+      "title": "Defect Classification by Fitting Optical Signals to a PSF",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "对差分候选窗口以解析（sinc/多项式）或数值 PSF 拟合响应，提取最大梯度间距、过峰横截面积、归一化面积与拟合残差，区分点状 DOI 与扩展型工艺 nuisance。",
+      "formulas": [
+        "min<sub>θ,a,b<\/sub> ∑<sub>Ω<\/sub> w(x)[r(x) − a · H(x; θ) − b]²"
+      ],
+      "boundary": "已对齐「当前业务光学 PSF 方案不可行」，本阶段明确裁剪移出主线；且非圆形划伤不吻合点状 PSF 时不可直接判正常。",
+      "links": [
+        {
+          "label": "US10957035B2",
+          "url": "https://patents.google.com/patent/US10957035B2/en"
+        },
+        {
+          "label": "WO2020112922A1",
+          "url": "https://patents.google.com/patent/WO2020112922A1/en"
+        }
+      ]
+    },
+    {
+      "id": "PAT-20",
+      "patents": [
+        "US9057965B2"
+      ],
+      "assignee": "TSMC",
+      "title": "Method of Generating a Set of Defect Candidates for Wafer（版图/拼接边界过滤）",
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "embodiment": "根据掩模版图组合、Reticle Stitching 或曝光场拼接边界构造排除区域，过滤固定位置系统性边界 nuisance。",
+      "formulas": [
+        "版图/拼接边界先验 Mask ∩ 候选集 → 系统性边界误报过滤"
+      ],
+      "boundary": "仅当系统具备精确拼接/版图边界坐标先验时可用；无先验时严禁凭差分图臆测边界。对本项目「拼图误差」具直接参考价值。",
+      "links": [
+        {
+          "label": "US9057965B2",
+          "url": "https://patents.google.com/patent/US9057965B2/en"
+        }
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "SOL-01",
+      "tier": "首轮必测",
+      "name": "CGRR 外围上下文亚像素配准 + 外围亮度偏移/增益校正",
+      "refs": [
+        "R2",
+        "R5",
+        "PAT-01",
+        "PAT-02",
+        "PAT-06",
+        "PAT-07",
+        "R8"
+      ],
+      "problems": [
+        "P1",
+        "P2",
+        "P4",
+        "P5"
+      ],
+      "sources": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "logic": "用中心保护区 C（3×3 或 5×5）隔离待测像素，只用外围环 A = Ω\\C（7×7 / 9×9 / 13×13）在允许位移集（如 ±2 px 及以上）做整数位移精确搜索与亚像素细化（0.5→0.25 px；单向边缘只更新法向，平坦区继承块先验），对 Golden 最多重采样一次。随后在未饱和且一致的外围正常锚点上做中心留出加权亮度回归（平坦区固定 a=1 只估偏移 b），中心输出 float 有符号残差。现有 Sigma 用作外围不稳定权重和参考基准，<strong>不再重复叠加 σ<sub>align<\/sub>²<\/strong>；大片均匀异常靠大于异常尺度的外围锚点恢复内部同向残差。",
+      "formulas": [
+        "异方差外围代价：E<sub>A<\/sub>(t) = ∑<sub>q∈A<\/sub> [(I(x+q) − G(x+q+t) − m<sub>t<\/sub>(q))² / V<sub>t<\/sub>(q) + log V<sub>t<\/sub>(q)] − 2 log π(t)（含 log V<sub>t<\/sub> 防偏向高 Sigma 区）",
+        "O(NK) 外围环形加速：C<sub>t<\/sub>(x) = BoxSum<sub>Ω<\/sub>(Q<sub>t<\/sub>)(x) − BoxSum<sub>C<\/sub>(Q<sub>t<\/sub>)(x)",
+        "中心留出外围亮度回归：a = ∑<sub>A<\/sub> w<sub>i<\/sub>(g<sub>i<\/sub>−μ<sub>g<\/sub>)(p<sub>i<\/sub>−μ<sub>p<\/sub>) / ∑<sub>A<\/sub> w<sub>i<\/sub>[(g<sub>i<\/sub>−μ<sub>g<\/sub>)² + λ<sub>gf<\/sub>]，b = μ<sub>p<\/sub> − aμ<sub>g<\/sub>；预测 B̂(x) = a·G(x+t̂) + b",
+        "备选 Top-K 混合全方差（P2 模式）：μ = ∑ α<sub>t<\/sub>μ<sub>t<\/sub>，V = ∑ α<sub>t<\/sub>[V<sub>t<\/sub> + (μ<sub>t<\/sub>−μ)²]"
+      ],
+      "scenarios": "通用主线方案，覆盖混合图案、>1 px 拼图或局部错位、亮度漂移、孤立线端/拐角等非周期结构，以及大片均匀异常的内部覆盖。",
+      "boundaries": "若整片视野均匀变暗且没有正常锚点，曝光下降与均匀缺陷在物理上不可区分；若多 Die 平均后的 Golden 已把极细线模糊，边缘配准精度会下降；饱和像素须退出拟合，饱和区只保留暗侧极性判定。",
+      "complexity": "适合 CUDA GPU 全图并行：固定窗口可加代价经两次 BoxSum 做到 O(NK) 流式计算，无需硬门控预筛；亚像素细化与外围回归在并行线程内完成。"
+    },
+    {
+      "id": "SOL-02",
+      "tier": "首轮必测",
+      "name": "Golden 预选位移稳定配对 + 待测图取样估亮度",
+      "refs": [
+        "PAT-03",
+        "R2"
+      ],
+      "problems": [
+        "P1",
+        "P2"
+      ],
+      "sources": [
+        "D1"
+      ],
+      "logic": "不改动现有 Golden/Sigma 训练流程，仅基于现有 Golden 离线预计算每个像素的位移稳定配对偏移表：设粗对位将 x 映到 Golden 坐标 u，检查在残余位移 t 范围内 G(u+t)−G(u+d+t) 是否稳定且有真实纹理支撑（沿长直线切向偏移常通过，跨线边偏移剔除），记录稳定差中位数 Δ<sub>d<\/sub>（优先 Δ<sub>d<\/sub>≈0）。线上直接在待测图对应分离偏移处取样预测 I(x+d)+aΔ<sub>d<\/sub>，多方位取稳健中值。",
+      "formulas": [
+        "离线稳定检验：G(u+t) − G(u+d+t) ≈ Δ<sub>d<\/sub>（∀ t ∈ T，且与中心空间分离）",
+        "在线预测与残差：B̂(x) = median<sub>d<\/sub>[I(x+d) + a·Δ<sub>d<\/sub>]，r(x) = I(x) − B̂(x)（优先 Δ<sub>d<\/sub> ≈ 0 抵消共同亮度偏移并降低对增益 a 依赖）"
+      ],
+      "scenarios": "适合 Golden 与待测图错位 >1 px、绝对灰度漂移较大，但 Golden 仍保留图案相对关系的混合区域，可保护单图自参考容易误报的合法细结构。",
+      "boundaries": "局部非刚性拉伸导致两点相对位移明显变化时会失效；若多 Die 平均 Golden 把两条细线糊成平坦区，会出现处处差为零的伪配对，必须要求实际纹理梯度支持；长划伤污染同侧多个参考时须强制多方位空间分离。",
+      "complexity": "中等（离线预计算配对偏移；CUDA 线上只对少量固定偏移查表取中值，访存规整）。"
+    },
+    {
+      "id": "SOL-03",
+      "tier": "首轮必测",
+      "name": "中心留出同图相似块预测 + 外围亮度迁移 + 抗划伤方向分组",
+      "refs": [
+        "R1",
+        "L01",
+        "PAT-11"
+      ],
+      "problems": [
+        "P2",
+        "P5"
+      ],
+      "sources": [
+        "D1",
+        "D3"
+      ],
+      "logic": "承接标定片 I−NLM(I) 保留小缺陷的本地观察，并修正原 NLM 的自匹配与中心污染问题：对待判像素遮住中心保护区 C（覆盖 5 px 缺陷跨中心的情形），仅用外围 A 在同图搜索与 C 不重叠的相似位置 y；先取外围灰度差中位数估计加性亮度偏移 b，扣 b 后比较外围形状；再对多个空间分离、可信参考的 I(y)+b 取加权中位数。大划伤穿过一侧外围时按空间方向分组计代价，同一划伤上的多个参考不计为独立支持。",
+      "formulas": [
+        "外围亮度偏移：b(x, y) = median<sub>q∈A<\/sub>[I(x+q) − I(y+q)]",
+        "去偏移外围距离与预测：ρ<sub>A<\/sub>(x, y) = ∑<sub>q∈A<\/sub> g(q)[(I(x+q)−b) − I(y+q)]²，B̂(x) = weighted_median<sub>y<\/sub>(I(y) + b(x, y))"
+      ],
+      "scenarios": "适合同图有重复纹理、跨图对位困难或待测图局部亮度漂移明显（如 ±15 DN）的区域，不依赖跨图对位。",
+      "boundaries": "单图方法不能只凭罕见程度区分稀有合法小点、特殊线端与真缺陷，需由 SOL-01 或 SOL-02 联合保护；加性偏移修正不能完全消除强乘性对比度变化；平坦区退化为环形中值，在明暗双材料边界容易跳侧。",
+      "complexity": "中至高（取决于搜索半径与候选数）；在 CUDA GPU 上限定有限搜索半径可并行实现。"
+    },
+    {
+      "id": "SOL-04",
+      "tier": "首轮必测",
+      "name": "DTCWT 局部复相位估共享位移 + 外围亮度校正 + 原图中心残差",
+      "refs": [
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ],
+      "problems": [
+        "P1"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "logic": "在较大外围分组 A 中提取待测图与 Golden 的多尺度多方向双树复小波系数 c<sub>mi<\/sub>, g<sub>mi<\/sub>，保留各子带互相关复和 q<sub>m<\/sub> = ∑<sub>A<\/sub> c<sub>mi<\/sub>g<sub>mi<\/sub>* 的辐角（不取绝对值，保留位移角信息），由粗到细最小化各方向包裹相位误差的稳健加权代价求共享位移 t̂（剔除不一致外围点，单直线只更新法向）。仅重采样一次 G(x+t̂) 并做外围亮度校正，再回待测原图全分辨率计算中心有符号残差；CW-SSIM 作辅助参考排序。",
+      "formulas": [
+        "q<sub>m<\/sub> = ∑<sub>i∈A<\/sub> c<sub>mi<\/sub> g<sub>mi<\/sub>*，arg(q<sub>m<\/sub>) ≈ k<sub>m<\/sub><sup>⊤<\/sup> t (mod 2π)（已换算至本文统一位移方向 I(x) ≈ G(x+t)）",
+        "稳健共享位移：t̂ = argmin<sub>t∈T<\/sub> ∑<sub>m<\/sub> w<sub>m<\/sub> · ρ<sub>rob<\/sub>(wrap(arg q<sub>m<\/sub> − k<sub>m<\/sub><sup>⊤<\/sup> t))"
+      ],
+      "scenarios": "适合正常强边缘整体平移、伴随缓慢局部形变与明显加性亮度差、常规灰度 SSD 容易成片误报的区域。",
+      "boundaries": "单向直线缺少正交波矢，只能约束法向分量；周期纹理容易出现 2π 相位绕回，需要粗尺度与粗对位先验选对周期；平坦低纹理区复系数能量趋零，须退回灰度预测；大划伤占满全部锚点时须沿用更大范围位移。",
+      "complexity": "中等（多尺度可分离定向卷积加局部相位最小二乘，适合 CUDA GPU 并行）。"
+    },
+    {
+      "id": "SOL-05",
+      "tier": "首轮必测",
+      "name": "灰度面积开闭残差（Max-tree，bbox 宽高属性滤波）",
+      "refs": [
+        "L02"
+      ],
+      "problems": [
+        "P5"
+      ],
+      "sources": [
+        "D1"
+      ],
+      "logic": "不依赖窗口内背景配对，直接在灰度水平集（Max-tree / Min-tree）上评估连通分量：将面积或外接包围盒宽高（更贴合 1–5 px bbox 定义）小于阈值的局部亮岛压回其并入大区域的灰度，与原图相减保留独立亮峰（例如 150 DN 污染区上的 170 DN 孤点保留 20 DN）；对偶闭运算减原图提取独立暗谷。",
+      "formulas": [
+        "亮峰残差：r<sub>bright<\/sub><sup>bbox<\/sup>(x) = I(x) − γ<sub>λ<sub>bbox<\/sub><\/sub>(I)(x)（面积=1 px 孤点完整保留）",
+        "暗谷残差：r<sub>dark<\/sub><sup>bbox<\/sup>(x) = φ<sub>λ<sub>bbox<\/sub><\/sub>(I)(x) − I(x)"
+      ],
+      "scenarios": "作为低假设独立通道，处理大划伤、大亮斑或大暗斑旁相隔数像素或叠加其上的 1–5 px 小点，不依赖跨图对齐或当前滑窗方差。",
+      "boundaries": "若小点已与更亮划伤等高连通，或只是单调边缘上的细微凹陷（无独立局部极值），本方法无响应；合法孤立小焊盘与随机点噪声也会响应，需结合 Golden 参照抑制；大图分块须显式处理跨 Tile 连通性。",
+      "complexity": "中等（线性或近线性树构建，无相似块搜索；Tile 分块需加 Halo 并合并跨边界树节点）。"
+    },
+    {
+      "id": "SOL-06",
+      "tier": "按需补充",
+      "name": "非整数周期缓变斜晶格 + 同相位外围亮度校正（兼顾 R6 传统前端）",
+      "refs": [
+        "R6",
+        "L14",
+        "L15",
+        "PAT-12"
+      ],
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D1",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "logic": "由 Golden 或大上下文估计非整数二维周期向量 V = [v<sub>1<\/sub>, v<sub>2<\/sub>] 与局部原点 o（避免 4.31 px 截断为 4 px 带来的累积漂移；也可融合 R6 二次频谱、3×3 Sobel 余弦定位与总最小二乘行列交点恢复）。屏蔽待判单元后，由外围已定位正常单元拟合缓变 (V, o)，通过 u = V<sup>−1<\/sup>(x−o) 分离单元号与亚像素相位；从多方位正常单元取同相位样本，经外围亮度偏移校正后取中位数预测中心，同时对整孔消失与桥连直接评分。",
+      "formulas": [
+        "斜晶格相位分解：u = V<sup>−1<\/sup>(x − o)（⌊u⌋ 为单元索引，u − ⌊u⌋ 为单元内相位）",
+        "R6 局部精定位：sim<sub>cos<\/sub> = T<sup>⊤<\/sup>P<sub>t<\/sub> / (‖T‖<sub>2<\/sub>‖P<sub>t<\/sub>‖<sub>2<\/sub>) + 行列总最小二乘（TLS）直线交点恢复缺失格点"
+      ],
+      "scenarios": "适合混合晶圆中的规则孔阵列与栅线阵列子区，能解释 2 px 合法小孔，并直接发现整孔消失和桥连。",
+      "boundaries": "仅限周期可信区域，阵列边界、合法空位与节距跳变必须由 Golden 布局约束；若系统性缺陷重复出现在多数单元的同一相位，会发生共模漏检，必须保留独立的 Golden 分支（SOL-01）。",
+      "complexity": "周期已知或可信时为低至中等；主要难点在边界判定与局部相位精确拟合。"
+    },
+    {
+      "id": "SOL-07",
+      "tier": "按需补充",
+      "name": "局部频谱选带 + 保相位逆变换重建（r<sub>I<\/sub> 与 r<sub>Δ<\/sub> 双变体）",
+      "refs": [
+        "L12",
+        "L13",
+        "PAT-13",
+        "PAT-11"
+      ],
+      "problems": [
+        "P3"
+      ],
+      "sources": [
+        "D5"
+      ],
+      "logic": "分块完成局部照明校正后，用 Golden 或完好背景确定正常稳定载频与异常频带权重 H(u)（防止大缺陷主导滤波器），将选频权重施加到待测图复频谱或校正后差分复频谱，保相位逆变换回原图空间坐标，再回到原始灰度残差确认极性与支撑，剔除频域振铃假点。",
+      "formulas": [
+        "固定待测相位（适合新增亮点/窄线划伤）：r<sub>I<\/sub> = F<sup>−1<\/sup>[H · F(I)]",
+        "校正差分选频（保留亮暗符号与缺失证据）：r<sub>Δ<\/sub> = F<sup>−1<\/sup>[H · (F(I) − F(G̃))]"
+      ],
+      "scenarios": "适合密集重复背景上的 1 px 宽窄长划伤与小斑点（L12 在电子基板上验证过 1×5 px 窄线与 9 px 斑点检测）。",
+      "boundaries": "缺少孤立 1×1 px 晶圆点实证；单用 r<sub>I<\/sub> 对整孔完全缺失的证据较弱；存在频域振铃假点，且与正常图案共享频带的缺陷会被削弱。",
+      "complexity": "中等（分块 2D FFT，CUDA cuFFT 开销低）。"
+    },
+    {
+      "id": "SOL-08",
+      "tier": "按需补充",
+      "name": "局部自适应阈值与上下文相似参考精细化（Patch-to-Patch / R7 替代 / 条件共生）",
+      "refs": [
+        "PAT-04",
+        "PAT-05",
+        "PAT-14",
+        "PAT-15",
+        "R7",
+        "R8",
+        "L04",
+        "L05",
+        "L06",
+        "L20",
+        "L21",
+        "L22",
+        "L23",
+        "L24",
+        "L25"
+      ],
+      "problems": [
+        "P2",
+        "P4"
+      ],
+      "sources": [
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "logic": "归拢四类仅需单 Golden 的局部精细化手段，用于压制复杂非平稳区的残余误报：① 在 Golden 内搜相似上下文 Patch 再映射待测图建分布（PAT-05/PAT-15，规避跨图错位）；② 候选区小窗 Patch-to-Patch + 中心 Hole + 局部线性滤波（PAT-04，仅用于候选复核）；③ 基于 Golden 结构张量分型（平坦/单向边/二维纹理）+ 位移 Fisher 信息矩阵 λ<sub>min<\/sub>(F<sub>A<\/sub>)&gt;1/s<sub>t<\/sub>² 动态选 7/9/13 窗 + 分桶经验分位数查表（D3 针对 R7 摘要的独立工程替代，非 DLA 原文复现）；④ 外围纹理分型 + 有向条件灰度共生尾概率 p(i|j,s,d)（D5 路线 A，仅在同类正常像素充足时启用，多方向取稳健中值；Census/MIND/Gabor/Texton/散射仅作外围分型与匹配，不替代单像素残差）。",
+      "formulas": [
+        "位移 Fisher 信息动态选窗：F<sub>A<\/sub> = ∑<sub>q∈A<\/sub> (g<sub>q<\/sub>g<sub>q<\/sub><sup>⊤<\/sup>) / max(S<sub>D<\/sub>²(q), v<sub>min<\/sub>)，判据 λ<sub>min<\/sub>(F<sub>A<\/sub>) &gt; 1/s<sub>t<\/sub>²",
+        "单 Golden 组合保护阈值：Th(x) = max(T<sub>floor<\/sub>, k<sub>1<\/sub>S<sub>D<\/sub>(x), μ<sub>local<\/sub> + k<sub>2<\/sub>σ<sub>local<\/sub>)",
+        "条件灰度共生尾概率：p(i|j, s, d) = (N<sub>s,d<\/sub>(i,j)+α) / (∑<sub>k<\/sub> N<sub>s,d<\/sub>(k,j) + Lα)，p<sub>−<\/sub> = ∑<sub>i≤i0<\/sub> p，p<sub>+<\/sub> = ∑<sub>i≥i0<\/sub> p"
+      ],
+      "scenarios": "当首轮主线在复杂拐角、高频多纹理混杂区仍有残余局部误报时，按需叠加的阈值与复核模块。",
+      "boundaries": "不能把 D3 动态选窗称作 R7 DLA 原文复现；条件共生表在低样本或双峰分布下需回退到上级结构；PAT-04 原实施例 ≥200 px 区域参数不能照搬到 1–5 px 目标。",
+      "complexity": "中至高（候选 ROI 驱动，或离线构建 Golden 索引与结构张量图后线上查表）。"
+    },
+    {
+      "id": "SOL-09",
+      "tier": "按需补充",
+      "name": "数据反推等效 PSF 匹配滤波、位移正交投影与拼接边界掩膜",
+      "refs": [
+        "PAT-16",
+        "PAT-17",
+        "PAT-18",
+        "PAT-20"
+      ],
+      "problems": [
+        "P1",
+        "P4"
+      ],
+      "sources": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "logic": "三项条件触发型模块：① 若后续能从标定片已知点状缺陷反推等效经验响应模板 h，可测试对角加权或 3×3/5×5 收缩正则化协方差白化匹配滤波与正交形态偏离度（PAT-16/PAT-17），配质心/NCC/DFT 亚像素定位（PAT-18）；② 亚像素配准后测试线性小残差位移干扰正交子空间投影 T<sub>⊥<\/sub>（D3 §10.6，优先由外围估干扰）；③ 若产线可提供精确拼图或曝光场边界坐标，引入固定边界排除掩膜过滤系统性边界伪缺陷（PAT-20）。",
+      "formulas": [
+        "白化匹配统计量：T<sub>h<\/sub> = (h<sup>⊤<\/sup>Σ<sub>n<\/sub><sup>−1<\/sup>r<sub>C<\/sub>) / √(h<sup>⊤<\/sup>Σ<sub>n<\/sub><sup>−1<\/sup>h)，收缩正则化 Σ<sub>n,λ<\/sub> = (1−λ)Σ<sub>n<\/sub> + λ diag(Σ<sub>n<\/sub>) + ε<sub>0<\/sub>I",
+        "位移干扰正交投影：P = I − XX<sup>+<\/sup>（X = Σ<sub>n<\/sub><sup>−1/2<\/sup>B），T<sub>⊥<\/sub> = (PΣ<sub>n<\/sub><sup>−1/2<\/sup>h)<sup>⊤<\/sup>(PΣ<sub>n<\/sub><sup>−1/2<\/sup>r) / ‖PΣ<sub>n<\/sub><sup>−1/2<\/sup>h‖<sub>2<\/sub>"
+      ],
+      "scenarios": "用于 10–20 DN 弱点状缺陷遇到单点 SNR 瓶颈，或系统性拼图缝误报占主导时的专项对照。",
+      "boundaries": "缺少可靠经验模板时不能臆造圆形高斯 PSF；T<sub>⊥<\/sub> 分母过小时说明缺陷与边缘位移物理共线，须标为不可辨识；没有精确拼接边界先验时不能凭差分图猜测边界。",
+      "complexity": "低至中等（小矩阵 Cholesky 分解与卷积，适合 CUDA 并行）。"
+    },
+    {
+      "id": "SOL-10",
+      "tier": "本阶段裁剪",
+      "name": "光学 PSF 形态拟合分类与预标定光学 PSF 匹配滤波",
+      "refs": [
+        "PAT-19",
+        "PAT-16"
+      ],
+      "problems": [
+        "P4"
+      ],
+      "sources": [
+        "D2"
+      ],
+      "logic": "基于已知光学解析或数值 PSF 拟合候选差分响应，按最大梯度间距、过峰面积与拟合残差区分点状目标缺陷与工艺伪缺陷。",
+      "formulas": [
+        "min<sub>θ,a,b<\/sub> ∑<sub>Ω<\/sub> w(x)[r(x) − a·H(x; θ) − b]²"
+      ],
+      "scenarios": "仅适用于具备精确标定光学 PSF、且目标缺陷以衍射受限点状为主的光学系统。",
+      "boundaries": "【裁剪理由】已确认当前业务不具备光学 PSF 标定条件；保留原理与公式，待后续具备光学标定能力或数据反推等效 PSF 时再评估解禁。",
+      "complexity": "中等（候选 ROI 非线性最小二乘拟合）。"
+    },
+    {
+      "id": "SOL-11",
+      "tier": "本阶段裁剪",
+      "name": "多参考 Die / 分区多 Golden / 层级 Golden / 双参考融合 / 多物理通道",
+      "refs": [
+        "PAT-08",
+        "PAT-09",
+        "PAT-10",
+        "PAT-14",
+        "R3"
+      ],
+      "problems": [
+        "P1",
+        "P2"
+      ],
+      "sources": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "logic": "利用同片多个参考 Die（Die-to-Multi-Die）、晶圆分区多 Golden、Master/Group/Region 三层模板级联、双参考几何平均融合，或同步多物理通道联合似然，消除单参考偶然波动与晶圆径向工艺梯度。",
+      "formulas": [
+        "多参考差分向量 d(x) = [I−G<sub>1<\/sub>, …, I−G<sub>M<\/sub>]<sup>⊤<\/sup>；双参考融合 S<sub>fus<\/sub> = √(|D<sub>1<\/sub>||D<sub>2<\/sub>|)；多通道 J = (1/N<sub>ref<\/sub>)∑<sub>j<\/sub>∏<sub>c<\/sub> w<sub>cj<\/sub>"
+      ],
+      "scenarios": "适合产线开放多 Die 在线缓存、允许重构离线多模板训练，或升级多照明/多相机同步采集硬件之后。",
+      "boundaries": "【裁剪理由】已锁定在线只输入单张 Golden+Sigma 且暂不改动离线训练逻辑，当前无多参考输入；另外现有 Sigma 已包含整体对位与拼图误差，因此同步裁剪 D2 §4.2 叠加 σ<sub>align<\/sub>² 的做法。",
+      "complexity": "中高（需多 Die 扫描缓存与高维协方差估计）。"
+    },
+    {
+      "id": "SOL-12",
+      "tier": "本阶段裁剪",
+      "name": "离线大库多模态纹理样元（TEXEMS）、稀疏字典、扩散映射与 PatchMatch",
+      "refs": [
+        "L16",
+        "L17",
+        "L18",
+        "L19",
+        "R4"
+      ],
+      "problems": [
+        "P2"
+      ],
+      "sources": [
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "logic": "用大规模正常样本离线学习多模态纹理样元混合分布 p(y|z<sub>A<\/sub>) 或中心遮挡稀疏字典 Φ<sub>A<\/sub>, Φ<sub>C<\/sub>；或以全图相似块扩散映射计算多步随机游走显著性；或用 PatchMatch 近似搜索替代精确穷举。",
+      "formulas": [
+        "混合样元：w<sub>k<\/sub> ∝ π<sub>k<\/sub> p(z<sub>A<\/sub>|k)，p(y|z<sub>A<\/sub>) = ∑<sub>k<\/sub> w<sub>k<\/sub> p(y|z<sub>A<\/sub>, k)",
+        "扩散坐标：Ψ<sub>t<\/sub>(i) = (λ<sub>1<\/sub><sup>t<\/sup>ψ<sub>1<\/sub>(i), …, λ<sub>m<\/sub><sup>t<\/sup>ψ<sub>m<\/sub>(i))"
+      ],
+      "scenarios": "适合离线开放大规模多批次良品建库、纹理高度多模态的远期阶段，或搜索范围扩至多周期大尺度遇到算力瓶颈时。",
+      "boundaries": "【裁剪理由】① TEXEMS 与稀疏字典依赖额外离线良品建库，与当前不改训练的约束冲突；② 扩散映射全图谱分解开销大，且子采样延拓存在抹除 1 px 稀有孤点的文献风险（L19 §III）；③ 在当前 CUDA GPU 下，小范围 O(NK) 精确穷举比 PatchMatch 近似更稳定。",
+      "complexity": "高（离线建库、特征分解或迭代稀疏求解）。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById("kb-data").textContent);
+
+  const stripHtml = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+  const entryIndex = Object.create(null);
+  data.papers.forEach(p => {
+    const isAbs = p.verify === "仅摘要核查";
+    entryIndex[p.id] = {
+      id: p.id,
+      kind: "paper",
+      title: p.title,
+      badgeText: p.verify,
+      badgeMark: isAbs ? "▲" : "●",
+      badgeCls: isAbs ? "b-abstract" : "b-verified",
+      preview: stripHtml(p.mechanism)
+    };
+  });
+  data.patents.forEach(p => {
+    entryIndex[p.id] = {
+      id: p.id,
+      kind: "patent",
+      title: `${p.patents.join(" / ")} — ${p.title}`,
+      badgeText: "专利实施例",
+      badgeMark: "■",
+      badgeCls: "b-patent",
+      preview: stripHtml(p.embodiment)
+    };
+  });
+  data.solutions.forEach(s => {
+    const tCls = s.tier === "首轮必测" ? "b-tier-1" : (s.tier === "按需补充" ? "b-tier-2" : "b-tier-3");
+    const tMark = s.tier === "首轮必测" ? "●" : (s.tier === "按需补充" ? "◐" : "○");
+    entryIndex[s.id] = {
+      id: s.id,
+      kind: "solution",
+      title: s.name,
+      badgeText: s.tier,
+      badgeMark: tMark,
+      badgeCls: tCls,
+      preview: stripHtml(s.logic)
+    };
+  });
+
+  const defaultExpandedIds = new Set(data.solutions.filter(s => s.tier === "首轮必测").map(s => s.id));
+  const state = {
+    query: "",
+    problem: "ALL",
+    tier: "ALL",
+    viewMode: "compact",
+    expandedIds: new Set(defaultExpandedIds)
+  };
+
+  const rootEl = document.documentElement;
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeSvgEl = document.getElementById("theme-svg");
+  const themeLabelEl = document.getElementById("theme-label");
+  const ICON_MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  const ICON_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+
+  function applyTheme(theme) {
+    const t = theme === "dark" ? "dark" : "light";
+    rootEl.setAttribute("data-theme", t);
+    themeSvgEl.innerHTML = t === "dark" ? ICON_SUN : ICON_MOON;
+    themeLabelEl.textContent = t === "dark" ? "亮色" : "暗色";
+    try { localStorage.setItem("wafer-kb-theme", t); } catch (_) {}
+  }
+
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem("wafer-kb-theme"); } catch (_) {}
+    applyTheme(saved === "dark" ? "dark" : "light");
+  })();
+
+  themeToggleBtn.addEventListener("click", () => {
+    applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  const tier1Count = data.solutions.filter(s => s.tier === "首轮必测").length;
+  const tier2Count = data.solutions.filter(s => s.tier === "按需补充").length;
+  const tier3Count = data.solutions.filter(s => s.tier === "本阶段裁剪").length;
+  document.getElementById("stat-papers").textContent = data.papers.length;
+  document.getElementById("stat-patents").textContent = data.patents.length;
+  document.getElementById("stat-sol-t1").textContent = tier1Count;
+  document.getElementById("stat-sol-all").textContent = data.solutions.length;
+  document.getElementById("nav-cnt-prob").textContent = data.problems.length;
+  document.getElementById("nav-cnt-papers").textContent = data.papers.length;
+  document.getElementById("nav-cnt-patents").textContent = data.patents.length;
+  document.getElementById("nav-cnt-t1").textContent = tier1Count;
+  document.getElementById("nav-cnt-t2").textContent = tier2Count;
+  document.getElementById("nav-cnt-t3").textContent = tier3Count;
+
+  function renderProblemMap() {
+    const tbody = document.getElementById("problem-map-body");
+    tbody.innerHTML = data.problems.map(p => {
+      const relPapers = data.papers.filter(x => x.problems.includes(p.id)).map(x => `<a class="ref-chip" data-ref="${x.id}" href="#card-${x.id}">${x.id}</a>`).join("");
+      const relPatents = data.patents.filter(x => x.problems.includes(p.id)).map(x => `<a class="ref-chip" data-ref="${x.id}" href="#card-${x.id}">${x.id}</a>`).join("");
+      const relSols = data.solutions.filter(x => x.problems.includes(p.id)).map(x => `<a class="ref-chip" data-ref="${x.id}" href="#card-${x.id}">${x.id}</a>`).join("");
+      return `<tr>
+        <td><span class="badge b-prob">${p.id}</span><div style="font-weight:700;margin-top:4px;">${p.name}</div></td>
+        <td>${p.pain}</td>
+        <td>${relPapers}${relPatents}</td>
+        <td>${relSols}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function probBadges(ids) {
+    return ids.map(id => `<span class="badge b-prob">${id}</span>`).join(" ");
+  }
+
+  function matchesQuery(obj, q) {
+    if (!q) return true;
+    const hay = JSON.stringify(obj).toLowerCase();
+    return q.split(/\s+/).every(tok => hay.includes(tok));
+  }
+
+  function isCardExpanded(id) {
+    return state.viewMode === "full" || state.expandedIds.has(id);
+  }
+
+  function toggleCardElement(cardEl, forceExpand) {
+    const id = cardEl.dataset.entryId;
+    const currentlyExpanded = cardEl.classList.contains("is-expanded");
+    const next = typeof forceExpand === "boolean" ? forceExpand : !currentlyExpanded;
+    if (next) {
+      state.expandedIds.add(id);
+      cardEl.classList.add("is-expanded");
+    } else {
+      if (state.viewMode === "full") {
+        state.viewMode = "compact";
+        state.expandedIds = new Set(Object.keys(entryIndex));
+        syncViewModeButtons();
+      }
+      state.expandedIds.delete(id);
+      cardEl.classList.remove("is-expanded");
+    }
+    const btn = cardEl.querySelector(".card-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      const label = btn.querySelector(".toggle-text");
+      if (label) label.textContent = next ? "收起" : "详情";
+    }
+  }
+
+  function renderCardShell(opts) {
+    const expanded = isCardExpanded(opts.id);
+    const expCls = expanded ? " is-expanded" : "";
+    const btnText = expanded ? "收起" : "详情";
+    return `<article class="card${expCls}" id="card-${opts.id}" data-entry-id="${opts.id}">
+      <div class="card-summary-zone" data-toggle-card="${opts.id}">
+        <div class="card-head">
+          <span class="card-id">${opts.id}</span>
+          <div class="card-title">${opts.titleHtml}</div>
+          ${opts.badgesHtml}
+          <button type="button" class="card-toggle-btn" aria-expanded="${expanded ? "true" : "false"}">
+            <span class="toggle-text">${btnText}</span><span class="card-chevron">▾</span>
+          </button>
+        </div>
+        <div class="card-meta">${opts.metaHtml}</div>
+        <div class="card-preview">${opts.previewText}</div>
+      </div>
+      <div class="card-body">
+        ${opts.bodyHtml}
+      </div>
+    </article>`;
+  }
+
+  function renderPapers() {
+    const container = document.getElementById("papers-container");
+    const items = data.papers.filter(p => {
+      if (state.problem !== "ALL" && !p.problems.includes(state.problem)) return false;
+      if (state.tier === "仅摘要核查" && p.verify !== "仅摘要核查") return false;
+      return matchesQuery(p, state.query);
+    });
+
+    document.getElementById("cnt-papers").textContent = `${items.length} / ${data.papers.length} 篇`;
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state">当前筛选条件下无匹配的学术文献条目。</div>`;
+      return 0;
+    }
+
+    container.innerHTML = items.map(p => {
+      const isAbs = p.verify === "仅摘要核查";
+      const vClass = isAbs ? "b-abstract" : "b-verified";
+      const vMark = isAbs ? "▲" : "●";
+      const formulas = (p.formulas || []).map(f => `<div class="formula-box">${f}</div>`).join("");
+      const links = (p.links || []).map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("");
+      return renderCardShell({
+        id: p.id,
+        titleHtml: p.title,
+        badgesHtml: `<span class="badge ${vClass}"><span class="st-mark">${vMark}</span>${p.verify}</span> ${probBadges(p.problems)}`,
+        metaHtml: `${p.authors}（${p.year}） / <em>${p.venue}</em> ｜ 来源：${p.sources.join(" / ")} ｜ 核查：${p.verify_detail}`,
+        previewText: stripHtml(p.mechanism),
+        bodyHtml: `<div class="field-grid">
+          <div class="field-label">原文核心逻辑</div><div>${p.mechanism}</div>
+          <div class="field-label">关键公式/表达</div><div>${formulas}</div>
+          <div class="field-label">模态与边界</div><div><div class="boundary-box">${p.modality_boundary}</div></div>
+          <div class="field-label">原文出处链接</div><div class="card-links">${links}</div>
+        </div>`
+      });
+    }).join("");
+    return items.length;
+  }
+
+  function renderPatents() {
+    const container = document.getElementById("patents-container");
+    const items = data.patents.filter(p => {
+      if (state.problem !== "ALL" && !p.problems.includes(state.problem)) return false;
+      if (state.tier === "仅摘要核查") return false;
+      return matchesQuery(p, state.query);
+    });
+
+    document.getElementById("cnt-patents").textContent = `${items.length} / ${data.patents.length} 项`;
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state">当前筛选条件下无匹配的专利条目。</div>`;
+      return 0;
+    }
+
+    container.innerHTML = items.map(p => {
+      const formulas = (p.formulas || []).map(f => `<div class="formula-box">${f}</div>`).join("");
+      const links = (p.links || []).map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("");
+      return renderCardShell({
+        id: p.id,
+        titleHtml: `${p.patents.join(" / ")} — ${p.title}`,
+        badgesHtml: `<span class="badge b-patent"><span class="st-mark">■</span>专利实施例</span> ${probBadges(p.problems)}`,
+        metaHtml: `申请人：<strong>${p.assignee}</strong> ｜ 来源：${p.sources.join(" / ")}`,
+        previewText: stripHtml(p.embodiment),
+        bodyHtml: `<div class="field-grid">
+          <div class="field-label">原实施例流程</div><div>${p.embodiment}</div>
+          <div class="field-label">关键公式/机制</div><div>${formulas}</div>
+          <div class="field-label">本场景边界</div><div><div class="boundary-box">${p.boundary}</div></div>
+          <div class="field-label">专利公开链接</div><div class="card-links">${links}</div>
+        </div>`
+      });
+    }).join("");
+    return items.length;
+  }
+
+  function renderSolutionTier(containerId, countId, tierName) {
+    const container = document.getElementById(containerId);
+    const totalInTier = data.solutions.filter(s => s.tier === tierName).length;
+    const items = data.solutions.filter(s => {
+      if (s.tier !== tierName) return false;
+      if (state.problem !== "ALL" && !s.problems.includes(state.problem)) return false;
+      if (["首轮必测", "按需补充", "本阶段裁剪"].includes(state.tier) && s.tier !== state.tier) return false;
+      if (state.tier === "仅摘要核查" && !s.refs.includes("R7")) return false;
+      return matchesQuery(s, state.query);
+    });
+
+    document.getElementById(countId).textContent = `${items.length} / ${totalInTier} 项`;
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state">当前筛选条件下该分层无匹配方案。</div>`;
+      return 0;
+    }
+
+    const tierCls = tierName === "首轮必测" ? "b-tier-1" : (tierName === "按需补充" ? "b-tier-2" : "b-tier-3");
+    const tierMark = tierName === "首轮必测" ? "●" : (tierName === "按需补充" ? "◐" : "○");
+    container.innerHTML = items.map(s => {
+      const refChips = s.refs.map(r => `<a class="ref-chip" data-ref="${r}" href="#card-${r}">${r}</a>`).join("");
+      const formulas = (s.formulas || []).map(f => `<div class="formula-box">${f}</div>`).join("");
+      return renderCardShell({
+        id: s.id,
+        titleHtml: s.name,
+        badgesHtml: `<span class="badge b-eng"><span class="st-mark">◎</span>工程方案</span> <span class="badge ${tierCls}"><span class="st-mark">${tierMark}</span>${s.tier}</span> ${probBadges(s.problems)}`,
+        metaHtml: `溯源一手资料：${refChips} ｜ 来源：${s.sources.join(" / ")}`,
+        previewText: stripHtml(s.logic),
+        bodyHtml: `<div class="field-grid">
+          <div class="field-label">算法核心逻辑</div><div>${s.logic}</div>
+          <div class="field-label">数学表达</div><div>${formulas}</div>
+          <div class="field-label">适用场景</div><div>${s.scenarios}</div>
+          <div class="field-label">失效边界/理由</div><div><div class="boundary-box">${s.boundaries}</div></div>
+          <div class="field-label">算力与 CUDA</div><div>${s.complexity}</div>
+        </div>`
+      });
+    }).join("");
+    return items.length;
+  }
+
+  function syncResetButton() {
+    const active = Boolean(state.query || state.problem !== "ALL" || state.tier !== "ALL");
+    document.getElementById("btn-reset-filters").classList.toggle("visible", active);
+    document.getElementById("search-clear").classList.toggle("visible", Boolean(state.query));
+    document.querySelectorAll(".case-card[data-jump-problem]").forEach(c => {
+      c.classList.toggle("is-active", state.problem === c.dataset.jumpProblem);
+    });
+  }
+
+  function syncViewModeButtons() {
+    document.querySelectorAll(".seg-btn[data-view-mode]").forEach(b => {
+      b.classList.toggle("active", b.dataset.viewMode === state.viewMode);
+    });
+  }
+
+  function renderAll() {
+    const nP = renderPapers();
+    const nPat = renderPatents();
+    const nS1 = renderSolutionTier("sol-tier1-container", "cnt-t1", "首轮必测");
+    const nS2 = renderSolutionTier("sol-tier2-container", "cnt-t2", "按需补充");
+    const nS3 = renderSolutionTier("sol-tier3-container", "cnt-t3", "本阶段裁剪");
+    document.getElementById("filter-summary").textContent =
+      `命中：文献 ${nP} / 专利 ${nPat} / 方案 ${nS1 + nS2 + nS3}`;
+    syncResetButton();
+  }
+
+  function resetAllFilters() {
+    state.query = "";
+    state.problem = "ALL";
+    state.tier = "ALL";
+    document.getElementById("search-input").value = "";
+    document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b.dataset.val === "ALL"));
+    renderAll();
+  }
+
+  function jumpToEntry(entryId) {
+    const targetId = `card-${entryId}`;
+    let el = document.getElementById(targetId);
+    if (!el) {
+      resetAllFilters();
+      el = document.getElementById(targetId);
+    }
+    if (el) {
+      state.expandedIds.add(entryId);
+      toggleCardElement(el, true);
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("pulse");
+        void el.offsetWidth;
+        el.classList.add("pulse");
+        setTimeout(() => el.classList.remove("pulse"), 1800);
+      });
+    }
+  }
+
+  // Fig. 1 SVG node clicks jump directly to solution card
+  document.querySelectorAll(".fig-jump[data-jump]").forEach(g => {
+    g.addEventListener("click", () => jumpToEntry(g.dataset.jump));
+  });
+
+  // Fig. 2 Before/After Toggle
+  const figRing = document.getElementById("fig-ring");
+  document.querySelectorAll("[data-fig2-view]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = btn.dataset.fig2View;
+      figRing.setAttribute("data-view", v);
+      document.querySelectorAll("[data-fig2-view]").forEach(b => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    });
+  });
+
+  // Fig. 3 P1-P5 Small Multiples filter workbench
+  document.querySelectorAll(".case-card[data-jump-problem]").forEach(card => {
+    card.addEventListener("click", () => {
+      const p = card.dataset.jumpProblem;
+      state.problem = state.problem === p ? "ALL" : p;
+      document.querySelectorAll('.pill-btn[data-filter-type="problem"]').forEach(b => {
+        b.classList.toggle("active", b.dataset.val === state.problem);
+      });
+      renderAll();
+      if (state.problem !== "ALL") {
+        document.getElementById("filter-toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  // Fig. 4 Verification 3-Stage Stepper
+  const STAGE_NOTES = [
+    "<strong>阶段 0（冻结线上基线）：</strong>锁定现有线上算法（B0/A0）在标定片与真实产线图上的分层基线，同步量化本地标定片 <code>I − NLM(I)</code> 的峰值保留率与误报，拆分亮度消除和图案重建各自贡献。",
+    "<strong>阶段 1（首轮五路对比）：</strong>在 CUDA 上以同一防泄漏切分横向对比 SOL-01 至 SOL-05，输出 1 px / 2 px / 3–5 px 强边缘与大异常旁小点的分层 FROC 曲线与逐例漏检归因。",
+    "<strong>阶段 2（定向补齐标定）：</strong>针对阶段 1 暴露的短板（规则阵列、窄长划伤、复杂拐角或拼图缝）定向叠加 SOL-06 至 SOL-09，联合标定多路合并后的整体误报率，并同步补齐 R7 全文核查。"
+  ];
+  const stageDetailEl = document.getElementById("stage-detail-text");
+  document.querySelectorAll("[data-stage]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.stage);
+      document.querySelectorAll("[data-stage]").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      [0, 1, 2].forEach(i => {
+        const rect = document.querySelector(`#stage-node-${i} rect`);
+        if (rect) rect.classList.toggle("is-key", i === idx);
+      });
+      stageDetailEl.innerHTML = STAGE_NOTES[idx] || STAGE_NOTES[0];
+    });
+  });
+
+  const searchInput = document.getElementById("search-input");
+  searchInput.addEventListener("input", e => {
+    state.query = e.target.value.trim().toLowerCase();
+    renderAll();
+  });
+  document.getElementById("search-clear").addEventListener("click", () => {
+    state.query = "";
+    searchInput.value = "";
+    searchInput.focus();
+    renderAll();
+  });
+  document.getElementById("btn-reset-filters").addEventListener("click", resetAllFilters);
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (e.key === "Escape" && document.activeElement === searchInput) {
+      if (state.query) {
+        state.query = "";
+        searchInput.value = "";
+        renderAll();
+      }
+      searchInput.blur();
+    }
+  });
+
+  document.querySelectorAll(".pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const type = btn.dataset.filterType;
+      state[type] = btn.dataset.val;
+      document.querySelectorAll(`.pill-btn[data-filter-type="${type}"]`).forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll(".seg-btn[data-view-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.viewMode = btn.dataset.viewMode;
+      if (state.viewMode === "compact") {
+        state.expandedIds = new Set(defaultExpandedIds);
+      }
+      syncViewModeButtons();
+      renderAll();
+    });
+  });
+  document.getElementById("btn-expand-all").addEventListener("click", () => {
+    state.viewMode = "full";
+    state.expandedIds = new Set(Object.keys(entryIndex));
+    syncViewModeButtons();
+    renderAll();
+  });
+  document.getElementById("btn-collapse-all").addEventListener("click", () => {
+    state.viewMode = "compact";
+    state.expandedIds.clear();
+    syncViewModeButtons();
+    renderAll();
+  });
+
+  document.addEventListener("click", e => {
+    if (e.target.closest("a.ref-chip") || e.target.closest("a.ext-link")) return;
+    const zone = e.target.closest(".card-summary-zone");
+    if (!zone) return;
+    const card = zone.closest(".card");
+    if (card) toggleCardElement(card);
+  });
+
+  const tooltipEl = document.getElementById("ref-tooltip");
+  let activeTooltipChip = null;
+
+  function showTooltip(chip) {
+    const refId = chip.dataset.ref || chip.textContent.trim();
+    const info = entryIndex[refId];
+    if (!info) return;
+    activeTooltipChip = chip;
+    tooltipEl.innerHTML = `
+      <div class="ref-tooltip-head">
+        <span class="card-id" style="font-size:11px;padding:1px 6px;">${info.id}</span>
+        <span class="badge ${info.badgeCls}"><span class="st-mark">${info.badgeMark}</span>${info.badgeText}</span>
+      </div>
+      <div class="ref-tooltip-title">${info.title}</div>
+      <div class="ref-tooltip-desc">${info.preview}</div>
+    `;
+    tooltipEl.classList.add("show");
+    tooltipEl.setAttribute("aria-hidden", "false");
+
+    const rect = chip.getBoundingClientRect();
+    const tipRect = tooltipEl.getBoundingClientRect();
+    let left = Math.max(12, Math.min(rect.left, window.innerWidth - tipRect.width - 14));
+    let top = rect.top - tipRect.height - 10;
+    if (top < 10) top = rect.bottom + 10;
+    tooltipEl.style.left = `${left}px`;
+    tooltipEl.style.top = `${top}px`;
+  }
+
+  function hideTooltip() {
+    activeTooltipChip = null;
+    tooltipEl.classList.remove("show");
+    tooltipEl.setAttribute("aria-hidden", "true");
+  }
+
+  document.addEventListener("mouseover", e => {
+    const chip = e.target.closest("a.ref-chip");
+    if (chip && chip !== activeTooltipChip) showTooltip(chip);
+  });
+  document.addEventListener("mouseout", e => {
+    const chip = e.target.closest("a.ref-chip");
+    if (chip && chip === activeTooltipChip) hideTooltip();
+  });
+  window.addEventListener("scroll", hideTooltip, { passive: true });
+
+  document.addEventListener("click", e => {
+    const chip = e.target.closest("a.ref-chip");
+    if (!chip) return;
+    e.preventDefault();
+    hideTooltip();
+    const entryId = chip.getAttribute("href").replace(/^#card-/, "");
+    jumpToEntry(entryId);
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      const markDone = () => {
+        const orig = btn.textContent;
+        btn.textContent = "已复制";
+        setTimeout(() => btn.textContent = orig, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markDone).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          markDone();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        markDone();
+      }
+    });
+  });
+
+  const navLinks = Array.from(document.querySelectorAll("#sidebar-nav a.nav-link"));
+  const navTargets = navLinks
+    .map(a => ({ link: a, el: document.getElementById(a.getAttribute("href").slice(1)) }))
+    .filter(x => x.el);
+
+  function setActiveNav(id) {
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+  }
+
+  if ("IntersectionObserver" in window) {
+    const visibleMap = new Map();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) visibleMap.set(ent.target.id, ent.boundingClientRect.top);
+        else visibleMap.delete(ent.target.id);
+      });
+      if (visibleMap.size) {
+        let bestId = null, bestScore = Infinity;
+        visibleMap.forEach((top, id) => {
+          const score = Math.abs(top - 80);
+          if (score < bestScore) { bestScore = score; bestId = id; }
+        });
+        if (bestId) setActiveNav(bestId);
+      }
+    }, { rootMargin: "-10% 0px -65% 0px", threshold: [0, 0.1] });
+    navTargets.forEach(t => observer.observe(t.el));
+  }
+
+  const progressBar = document.getElementById("reading-progress");
+  const backTopBtn = document.getElementById("back-to-top");
+  function onScroll() {
+    const doc = document.documentElement;
+    const scrollTop = window.scrollY || doc.scrollTop;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    progressBar.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100).toFixed(1)}%`;
+    backTopBtn.classList.toggle("show", scrollTop > 420);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  const sidebarEl = document.getElementById("sidebar");
+  const backdropEl = document.getElementById("drawer-backdrop");
+  const closeDrawer = () => {
+    sidebarEl.classList.remove("open");
+    backdropEl.classList.remove("open");
+  };
+  document.getElementById("mobile-nav-btn").addEventListener("click", () => {
+    sidebarEl.classList.toggle("open");
+    backdropEl.classList.toggle("open");
+  });
+  backdropEl.addEventListener("click", closeDrawer);
+  navLinks.forEach(a => a.addEventListener("click", closeDrawer));
+
+  renderProblemMap();
+  renderAll();
+  onScroll();
+  if (navTargets.length) setActiveNav(navTargets[0].el.id);
+})();
+</script>
+</body>
+</html>
