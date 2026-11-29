@@ -190,9 +190,9 @@ US 2006/0222233 A1 是已放弃的公开申请，无授权（Google Patents 法�
 #### 复小波结构相似度（CW-SSIM）与可转向金字塔 {#sec-inv-cwssim}
 
 - **亮度**：CW-SSIM 对局部近似线性的增益和偏置近似不变 [@wang2005translation; @sampat2009complex]。它所用的可转向金字塔本身是线性变换，原文没有主张亮度不变；上述性质属于 CW-SSIM 这个指标，不属于金字塔。
-- **平移**：只有当位移小于小波包络时近似不变，粗尺度较稳，细尺度较敏感；共同的相位旋转被复内积的模长消掉，多尺度时还要配合尺度间的粗配准。CW-SSIM 的实现出处是 Portilla 与 Simoncelli 的复数可转向金字塔 [@portilla2000parametric]，变换与可移位性（shiftability）的出处是 Simoncelli 等 1992 年文 [@simoncelli1992shiftable]，不是 Simoncelli 与 Freeman 1995 年的会议短文。1992 年文第 588 页写道（扫描件 OCR，逐字未核）：「We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system.」 原文随后说能得到的只是较弱的性质：输入平移时，子带内的信息留在该子带内，充要条件是 Nyquist 准则。因此可移位性指无混叠、可插值，系数仍随输入平移，不是同一坐标上的系数不变。下文双树复小波的近似平移不变也不能安到 CW-SSIM 上。
+- **平移**：只有当位移小于小波包络时近似不变，粗尺度较稳，细尺度较敏感；共同的相位旋转被复内积的模长消掉，多尺度时还要配合尺度间的粗配准。CW-SSIM 的实现出处是 Portilla 与 Simoncelli 的复数可转向金字塔 [@portilla2000parametric]，变换与可移位性（shiftability）的出处是 Simoncelli 等 1992 年文 [@simoncelli1992shiftable]，不是 Simoncelli 与 Freeman 1995 年的会议短文。1992 年文第 587 页右栏写道（扫描件 OCR，逐字未核）：「We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system.」 原文随后说能得到的只是较弱的性质：输入平移时，子带内的信息留在该子带内，充要条件是 Nyquist 准则。因此可移位性指无混叠、可插值，系数仍随输入平移，不是同一坐标上的系数不变。下文双树复小波的近似平移不变也不能安到 CW-SSIM 上。
 - **会不会抹掉 1–4 px 缺陷**：原文未讨论。本文判断：金字塔本身既不吞缺陷也不吸收错位，被吞发生在 CW-SSIM 的汇总步骤，即在粗尺度和 $7\times 7$ 窗上被稀释；原文按 10% 倍乘给的例子不能直接用于局部缺陷（未验证）。
-- **结论**：CW-SSIM 有条件，可作对小畸变不敏感的相似度，不适合单独既覆盖错位又检出局部小缺陷；可转向金字塔作同坐标平移不变特征不适用，作可插值的多尺度表示、配合局部搜索或亚像素插值使用时有条件。证据等级：亮度与平移限制 A（CW-SSIM 两篇全文）；出处与可移位性 A（Portilla 与 Simoncelli 第 54、56 页，Simoncelli 等第 588 页）；局部缺陷被稀释 B。「复小波相位残差」没有独立原文。
+- **结论**：CW-SSIM 有条件，可作对小畸变不敏感的相似度，不适合单独既覆盖错位又检出局部小缺陷；可转向金字塔作同坐标平移不变特征不适用，作可插值的多尺度表示、配合局部搜索或亚像素插值使用时有条件。证据等级：亮度与平移限制 A（CW-SSIM 两篇全文）；出处与可移位性 A（Portilla 与 Simoncelli 第 54、56 页，Simoncelli 等第 587 页）；局部缺陷被稀释 B。「复小波相位残差」没有独立原文。
 
 #### Census / Rank 变换 {#sec-inv-census}
 
@@ -246,7 +246,7 @@ US 2006/0222233 A1 是已放弃的公开申请，无授权（Google Patents 法�
 - **亮度**：取决于前面的边缘提取，不是距离本身的性质；约 20 DN 点缺陷可能形不成稳定边缘。
 - **平移**：否。在位姿或平移上搜索，取最小匹配代价 [@barrow1977parametric; @huttenlocher1993comparing]。
 - **会不会抹掉 1–4 px 缺陷**：原文未讨论缺陷。本文判断：靠近已有边缘的 1–4 px 缺陷可能被当作原文所说的 small position errors 容忍掉；平坦区缺陷若没进入点集则看不见；单向 Chamfer 忽略图像中多出的片段（未验证）。
-- **部分 / 秩 Hausdorff**（Huttenlocher 等 §III，第 852–854 页，扫描件）：原文动机是遮挡或部分可见。记 $A$ 为图像点集，$B$ 为模型点集，$q=|B|$。有向部分距离（第 853 页式 (4)）为 $h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\lVert a-b\rVert$，即把每个模型点到图像点集的最近距离排序后取第 $K$ 个，而不是最大的那个；实际按分数 $0\le f_1\le 1$ 取 $K=\lfloor f_1 q\rfloor$，$K=q$ 时回到普通有向 Hausdorff 距离。双向部分距离为第 853 页式 (5)：
+- **部分 / 秩 Hausdorff**（Huttenlocher 等 §III，第 852–853 页，扫描件）：原文动机是遮挡或部分可见。记 $A$ 为图像点集，$B$ 为模型点集，$q=|B|$。有向部分距离（第 853 页式 (4)）为 $h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\lVert a-b\rVert$，即把每个模型点到图像点集的最近距离排序后取第 $K$ 个，而不是最大的那个；实际按分数 $0\le f_1\le 1$ 取 $K=\lfloor f_1 q\rfloor$，$K=q$ 时回到普通有向 Hausdorff 距离。双向部分距离为第 853 页式 (5)：
 
   $$
   H_{LK}(A,B)=\max\bigl(h_L(A,B),\ h_K(B,A)\bigr),
@@ -254,7 +254,7 @@ US 2006/0222233 A1 是已放弃的公开申请，无授权（Google Patents 法�
 
   其中下标 $L$ 作用于从图像点集到模型点集的有向距离 $h_L(A,B)$，$K$ 作用于反方向的 $h_K(B,A)$；原文写明它一般不满足度量的全部性质，只在 $A$、$B$ 中大小分别为 $L$、$K$ 的子集之间成立。式 (5) 的下标顺序已对照扫描件第 853 页原图逐符号核定。原文第 853 页写明该距离「automatically selects the $K$ “best matching” points of $B$」，因此距离最大的 $q-K$ 个模型点不进入距离，这是原文定义（A）。本文判断这带来两个方向的新风险：一是从检测图边缘点到参照边缘点的方向上，离参照最远的少量检测图边缘点可被丢掉，1–4 px 缺陷只产生少量边缘点，容易落在这一部分；二是从参照边缘点到检测图边缘点的方向上，检测图中缺失的边缘段表现为远离检测图的参照点，数量不超过截断数时同样被丢掉。两者叠加，部分 / 秩形式比完整 Hausdorff 更容易吞掉孤立小缺陷（B，未验证）；原文例子是遮挡，没有缺陷实验。
 - **Borgefors 1988 年的分层 Chamfer 匹配**：仅题录，证据等级 C，未验证，暂不下结论。
-- **结论**：边缘点集的位姿匹配，不是像素级检测分数；部分 / 秩形式作遮挡或部分可见下的位姿匹配有条件，作缺陷检测分数不适用。证据等级：单向和、小位置误差容忍与平移搜索 A；部分 / 秩定义、式 (5) 与自动选出 $K$ 个最佳匹配点 A（第 852–854 页）；推到 1–4 px 缺陷上的被吞判断 B，未验证。
+- **结论**：边缘点集的位姿匹配，不是像素级检测分数；部分 / 秩形式作遮挡或部分可见下的位姿匹配有条件，作缺陷检测分数不适用。证据等级：单向和、小位置误差容忍与平移搜索 A；部分 / 秩定义、式 (5) 与自动选出 $K$ 个最佳匹配点 A（第 852–853 页）；推到 1–4 px 缺陷上的被吞判断 B，未验证。
 
 #### 局部二值模式（LBP） {#sec-inv-lbp}
 
@@ -317,9 +317,9 @@ $$ {#eq-vshift}
 
 @eq-vshift 被任务所给资料自行注明为一阶误差传播的工程应用，不是某篇论文命名的算法。本文检索没有找到以此为题的一手论文，公式本身的出处仍空缺，证据等级为 C。Townshend 等以及 Theiler 的摘要只支持「亚像素错位就会明显损害变化检测」这一现象，不能用来核实该式 [@townshend1992impact; @theiler2008sensitivity]。$\nabla G$ 可由 $G$ 计算；但 $C_\delta$ 需要外部给定，在只有单张 $I$、$G$、$S$ 时只能标为需现场标定，所引资料没有给出标定方法。$C_\delta$ 未标定前，定量效果未验证。
 
-Kybic 给出了一种只靠两张待配准图像、不需要真值的不确定性估计：对窗口像素有放回地重采样并重复配准，用样本协方差作为 $C^{\mathrm{boot}}$，所估的是配准参数估计量的协方差 $C_{\hat\theta}$ [@kybic2010bootstrap]。原文引言写明：「只能估计所返回变换的变差，不能估计偏差。」位移均方 $\varepsilon^2=\operatorname{tr} C_{\hat\theta}$ 等于几何均方误差，前提是估计量无偏。结论是有条件可用，但不能把 $C^{\mathrm{boot}}$ 直接当作逐点 $C_\delta$ 代入 @eq-vshift，原因有三点。
+Kybic 给出了一种只靠两张待配准图像、不需要真值的不确定性估计：对窗口像素有放回地重采样并重复配准，用样本协方差作为 $C^{\mathrm{boot}}$，所估的是配准参数估计量的协方差 $C_{\hat\theta}$ [@kybic2010bootstrap]。原文引言写明：「只能估计所返回变换的变差，不能估计偏差。」位移均方 $\varepsilon^2=\operatorname{tr} C_{\hat\theta}$ 等于几何均方误差，前提是估计量无偏。本文推断（未验证）：有条件可用，但不能把 $C^{\mathrm{boot}}$ 直接当作逐点 $C_\delta$ 代入 @eq-vshift，原因有三点。
 
-第一，$C^{\mathrm{boot}}$ 描述的是一个窗口（或一块）上配准变换 $\hat\theta$ 的随机变差，不是每个像素各自的残余位移协方差。只有在「该块共用一个平移，并把配准后的随机误差当成这块的残余」时，它才能对应到块级 $C_\delta$。原文还指出，$9\times 9$ 窗口的结果很噪，$41\times 41$ 窗口空间分辨率下降，因此把局部 $C_\delta$ 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计 [@kybic2010bootstrap]。缺陷进入估计窗口会同时污染 $\hat\theta$ 和 $C^{\mathrm{boot}}$，原文没有处理异常像素。
+第一，$C^{\mathrm{boot}}$ 描述的是一个窗口（或一块）上配准变换 $\hat\theta$ 的随机变差，不是每个像素各自的残余位移协方差。只有在「该块共用一个平移，并把配准后的随机误差当成这块的残余」时，它才能对应到块级 $C_\delta$。原文还指出，$9\times 9$ 窗口的结果很噪，$41\times 41$ 窗口空间分辨率下降 [@kybic2010bootstrap]。本文推断（未验证）：把局部 $C_\delta$ 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计。缺陷进入估计窗口会同时污染 $\hat\theta$ 和 $C^{\mathrm{boot}}$，原文没有处理异常像素。
 
 第二，确定性残余（局部畸变、插值误差、尚未被配准吸收的系统偏移）不进入 $C_{\hat\theta}$。原文实验写过偏差在其实验中均可忽略，那是原文实验观察，不能当作本任务锐利边缘、1–3 px 错位上偏差可忽略的保证。
 
@@ -431,7 +431,7 @@ $$
 t(\mathbf{x})=k\,\sigma_{\mathrm{tot}}(\mathbf{x}),
 $$ {#eq-sigma-tot}
 
-其中 $t$ 为阈值（DN），$k$ 为倍数。这是本课题输入约束下的工程组合，不是某篇论文命名的结果；已核文献没有给出 $k$ 的取值，本文不设定。@eq-vshift 本身在本文检索范围内未找到一手论文。按已核对的 Kybic 2010 年文结论，不能把块级、只含方差的 $C^{\mathrm{boot}}$ 直接当作逐点 $C_\delta$ 代入 [@kybic2010bootstrap]。
+其中 $t$ 为阈值（DN），$k$ 为倍数。这是本课题输入约束下的工程组合，不是某篇论文命名的结果；已核文献没有给出 $k$ 的取值，本文不设定。@eq-vshift 本身在本文检索范围内未找到一手论文。Kybic 2010 年文估计的是所返回配准变换的变差，不估计偏差 [@kybic2010bootstrap]。本文推断（未验证）：不能把块级、只含方差的 $C^{\mathrm{boot}}$ 直接当作逐点 $C_\delta$ 代入。
 
 缺少偏差时阈值会往两个方向偏，取决于是否补偿。@eq-vshift 只反映 $\delta$ 的随机部分；边缘上若还有系统偏差，真实错位残差大于 $V_{\mathrm{shift}}$ 所示，按 $\sqrt{S^2+V_{\mathrm{shift}}}$ 抬高的阈值仍偏低，边缘虚警压不住（@sec-vshift 末尾的示例即此情形）。若为了覆盖偏差去放大 $C_\delta$ 或另加偏差项，高梯度处阈值进一步升高，约 20 DN 的边缘缺陷更容易被淹没。两种方向的定量效果都未验证。
 
