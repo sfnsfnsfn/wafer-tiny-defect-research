@@ -66,3 +66,24 @@
 ## 未核实项
 
 审稿意见第二节所列未对照原文的几处（Scharf–Friedlander 转写、Simoncelli 第 588 页引文、Selesnick 图 2、Huttenlocher 式 (5)、Kybic 引述），正文本轮未改。原文位置与原句摘录由其他组员另交 `reviews/R-002/source-excerpts.md`，是否纳入复审由审稿人决定。
+
+## M2（必须修复）：第 356 行出处
+
+依据：`b2d04ea` 的 `reviews/R-002/source-excerpts.md`「Scharf–Friedlander 1994」一节第 4 小节（第 356 行）第 2–5 条（原文 IEEE Xplore PDF，pp. 2146–2157）。行号按 `6a44709`，与 `34a9a83` 相同。公式本身未改。
+
+### 投影式的页码
+
+- 原句：「…$P_{HS}^{\perp}=I-P_{HS}$（原文式 (3.1)、(3.4)–(3.6)，第 2148 页）。」
+- 新句：「…$P_{HS}^{\perp}=I-P_{HS}$（原文式 (3.1)，第 2147 页；式 (3.4)–(3.6)，第 2148 页）。」
+- 依据：摘录第 2 条，式 (3.1) $P_{HS}=[\mathbf H,\mathbf S]\bigl[[\mathbf H,\mathbf S]^{\mathsf T}[\mathbf H,\mathbf S]\bigr]^{-1}[\mathbf H,\mathbf S]^{\mathsf T}$ 在第 2147 页右栏文末。摘录第 3 条，式 (3.4)–(3.6) 在第 2148 页右栏。
+
+### 噪声极大似然估计的式号
+
+- 原句：「两种假设下噪声的极大似然估计为 $\hat{\mathbf{n}}_1=P_{HS}^{\perp}\mathbf{y}$、$\hat{\mathbf{n}}_0=P_S^{\perp}\mathbf{y}$（§VII，第 2153 页式 (7.1)–(7.3)）。」
+- 新句：「两种假设下噪声的极大似然估计为 $\hat{\mathbf{n}}_1=P_{HS}^{\perp}\mathbf{y}$、$\hat{\mathbf{n}}_0=P_S^{\perp}\mathbf{y}$（§VII，第 2153 页式 (7.2)）。」
+- 依据：摘录第 4 条，第 2153 页式 (7.1) 是假设，式 (7.2) 给出 $\hat{\mathbf n}_1=(I-P_{HS})\mathbf y$、$\hat{\mathbf n}_0=(I-P_S)\mathbf y$，式 (7.3) 是 $L_1$。第 2154 页式 (8.1) 后也写「the MLE’s are those of (7.2)」。
+
+### 同句中未改的出处
+
+- $L_1=\bigl(\lVert\hat{\mathbf n}_0\rVert^2-\lVert\hat{\mathbf n}_1\rVert^2\bigr)/\sigma^2$ 正文本来就标「式 (4.3)，第 2149 页」，没有引 (7.3)，未改。摘录第 5 条：原文式 (4.3) 为 $L_1(\mathbf y)=2\ln\hat l(\mathbf y)=\frac{1}{\sigma^2}\bigl[\lVert\hat{\mathbf n}_0\rVert_2^2-\lVert\hat{\mathbf n}_1\rVert_2^2\bigr]$。正文略去 $2\ln\hat l(\mathbf y)=$ 和范数下标 2，所写的式子与式 (4.3) 相等。
+- 式 (4.4) 第 2149 页（摘录第 4 小节第 5 条）与 §VIII 第 2154 页式 (8.2)（摘录第 5 小节）出处一致，未改。

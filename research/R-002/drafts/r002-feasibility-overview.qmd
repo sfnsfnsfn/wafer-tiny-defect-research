@@ -353,7 +353,7 @@ H_0:\ \mathbf{y}\sim\mathcal{N}[\mathbf{S}\phi,\ \sigma^2 I]\qquad\text{vs}\qqua
 H_1:\ \mathbf{y}\sim\mathcal{N}[\mu\mathbf{H}\theta+\mathbf{S}\phi,\ \sigma^2 I],
 $$ {#eq-msd-hyp}
 
-其中 $\mathbf{y}\in\mathbb{R}^N$ 是观测向量；$\mathbf{H}$、$\mathbf{S}$ 是已知的满秩矩阵，列分别张成信号子空间 $\langle H\rangle$ 和干扰子空间 $\langle S\rangle$，两者线性无关但不必正交；$\theta$、$\phi$ 是信号与干扰在相应基下的坐标；噪声协方差为 $\sigma^2 I$。这里的 $\mathbf{S}$ 是干扰子空间的基矩阵，不是 Sigma 图。记 $P_S$ 为到 $\langle S\rangle$ 的正交投影、$P_S^{\perp}=I-P_S$，$P_{HS}$ 为到 $\langle H\rangle+\langle S\rangle$ 的正交投影、$P_{HS}^{\perp}=I-P_{HS}$（原文式 (3.1)、(3.4)–(3.6)，第 2148 页）。两种假设下噪声的极大似然估计为 $\hat{\mathbf{n}}_1=P_{HS}^{\perp}\mathbf{y}$、$\hat{\mathbf{n}}_0=P_S^{\perp}\mathbf{y}$（§VII，第 2153 页式 (7.1)–(7.3)）。$\sigma^2$ 已知时，对数广义似然比为 $L_1=\bigl(\lVert\hat{\mathbf{n}}_0\rVert^2-\lVert\hat{\mathbf{n}}_1\rVert^2\bigr)/\sigma^2$（式 (4.3)，第 2149 页）；$\sigma^2$ 未知时，改用式 (4.4)，其子空间形式即 CFAR 形式（§VIII，第 2154 页式 (8.2)）：
+其中 $\mathbf{y}\in\mathbb{R}^N$ 是观测向量；$\mathbf{H}$、$\mathbf{S}$ 是已知的满秩矩阵，列分别张成信号子空间 $\langle H\rangle$ 和干扰子空间 $\langle S\rangle$，两者线性无关但不必正交；$\theta$、$\phi$ 是信号与干扰在相应基下的坐标；噪声协方差为 $\sigma^2 I$。这里的 $\mathbf{S}$ 是干扰子空间的基矩阵，不是 Sigma 图。记 $P_S$ 为到 $\langle S\rangle$ 的正交投影、$P_S^{\perp}=I-P_S$，$P_{HS}$ 为到 $\langle H\rangle+\langle S\rangle$ 的正交投影、$P_{HS}^{\perp}=I-P_{HS}$（原文式 (3.1)，第 2147 页；式 (3.4)–(3.6)，第 2148 页）。两种假设下噪声的极大似然估计为 $\hat{\mathbf{n}}_1=P_{HS}^{\perp}\mathbf{y}$、$\hat{\mathbf{n}}_0=P_S^{\perp}\mathbf{y}$（§VII，第 2153 页式 (7.2)）。$\sigma^2$ 已知时，对数广义似然比为 $L_1=\bigl(\lVert\hat{\mathbf{n}}_0\rVert^2-\lVert\hat{\mathbf{n}}_1\rVert^2\bigr)/\sigma^2$（式 (4.3)，第 2149 页）；$\sigma^2$ 未知时，改用式 (4.4)，其子空间形式即 CFAR 形式（§VIII，第 2154 页式 (8.2)）：
 
 $$
 L_2(\mathbf{y})=\frac{\lVert\hat{\mathbf{n}}_0\rVert^2}{\lVert\hat{\mathbf{n}}_1\rVert^2}
