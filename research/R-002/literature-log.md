@@ -2551,23 +2551,27 @@ Case 1 同一段没有讨论双侧备择 \(\mu_i\neq 0\)、且不取绝对值的
 | 编号 | 出处 | 阅读 |
 |---|---|---|
 | I7-b 补读 | Borgefors, G. (1988). Hierarchical Chamfer Matching: A Parametric Edge Matching Algorithm. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 10(6), 849–865, November 1988. DOI 10.1109/34.9107（Crossref 已再核题名、卷期页；无 `abstract` 字段） | 本批仍未取得全文。尝试过芝加哥课程镜像、作者页推测路径等，HTTP 未能取回 PDF。本批也没有打开到可核查的摘要页，故**不转写摘要内容**，保持仅题录，不根据题名写金字塔各层如何处理 1–4 px 细节。 |
-| I7-c 补读 | Huttenlocher, D. P., Klanderman, G. A., Rucklidge, W. J. (1993). Comparing Images Using the Hausdorff Distance. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 15(9), 850–863, September 1993. DOI 10.1109/34.232073（Crossref 已再核） | 全文为扫描件（Cornell 作者页 PDF：`https://www.cs.cornell.edu/~dph/papers/HKR-TPAMI-93.pdf`，14 页）。批次 2 已读第 850–851 页（摘要、引言、定义 (1)–(3)）。本批补读第 852–854 页的 **§III Comparing Portions of Shapes**（部分/秩 Hausdorff）。公式按 OCR 与前后文互相印证后转写；式 (5) 的下标左右顺序在扫描件上不够清楚，不写成已逐符号核死。 |
+| I7-c 补读 | Huttenlocher, D. P., Klanderman, G. A., Rucklidge, W. J. (1993). Comparing Images Using the Hausdorff Distance. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 15(9), 850–863, September 1993. DOI 10.1109/34.232073（Crossref 已再核） | 全文为扫描件（Cornell 作者页 PDF：`https://www.cs.cornell.edu/~dph/papers/HKR-TPAMI-93.pdf`，14 页）。批次 2 已读第 850–851 页（摘要、引言、定义 (1)–(3)）。本批补读第 852–854 页的 **§III Comparing Portions of Shapes**（部分/秩 Hausdorff）。公式按 OCR 与前后文互相印证后转写。**补核（2026-11-30）：** 对照第 853 页扫描件原图，式 (5) 的下标顺序已核死，见下面「补核」小节。 |
 
 I7-c §III 原文要点（第 852–854 页）：
 
 - 动机是遮挡或传感器未检出完整物体时，仍要能比较形状的**一部分**，因此扩展 Hausdorff 定义，使可以比较两个点集的部分（第 852–853 页）。
-- **有向部分距离**（§III.A Partial Distances Based on Ranking）：先按「到另一集合最近点的距离」给模型点排序，再取第 \(K\) 个，而不是取最大的那个。式 (4) 写作
+- **有向部分距离**（§III.A Partial Distances Based on Ranking，第 853 页）：先按「到另一集合最近点的距离」给模型点排序，再取第 \(K\) 个，而不是取最大的那个。式 (4) 写作
   \[
   h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\|a-b\|,
   \]
-  其中 \(K^{\mathrm{th}}\) 表示该组距离里第 \(K\) 个（OCR 对算子符号略糊，定义句与「rather than the largest ranked one」一致）。实际计算时常先给定分数 \(0<f_1\le 1\)，取 \(K=\lfloor f_1 q\rfloor\)（\(q=|B|\)）。当 \(K=q\) 时回到普通有向 Hausdorff。原文强调：不必预先指定模型的哪一部分，算法会自动选出与图像最接近的 \(K\) 个模型点。
-- **双向部分距离**：第 853 页定义为两个有向部分距离的最大，称为 partial bidirectional Hausdorff “distance”，式 (5)。后文 Claim 1、2 使用带两个整数参数的 \(H_{K,L}(A,B)\)，并讨论大小与 \(K\)、\(L\) 有关的子集。OCR 未能把式 (5) 的下标左右顺序核死，引用时写「两个有向部分距离的最大」，不擅自固定下标次序。原文写明该函数一般不满足度量的全部性质（三角不等式在最小化子集不同时可能不成立）。
+  其中 \(K^{\mathrm{th}}_{b\in B}\) 表示该组距离里第 \(K\) 个。实际计算时常先给定分数 \(0\le f_1\le 1\)，取 \(K=\lfloor f_1 q\rfloor\)（\(q=|B|\)）。当 \(K=q\) 时，「all the points are considered」，回到普通有向 Hausdorff。原文强调：不必预先指定模型的哪一部分；该距离度量的是「the \(K\) points of the model set that are closest to points of the image set」，算法会自动选出与图像最接近的 \(K\) 个模型点。
+- **双向部分距离**（第 853 页）：称为 partial bidirectional Hausdorff “distance”。**补核（2026-11-30）已对照扫描件原图核死式 (5)**：
+  \[
+  H_{LK}(A,B)=\max\bigl(h_L(A,B),\,h_K(B,A)\bigr).
+  \]
+  下标顺序是 \(L\) 在前、\(K\) 在后，且分别作用在两个有向距离上：第一个下标 \(L\) 对应 \(h_L(A,B)\)，第二个下标 \(K\) 对应 \(h_K(B,A)\)。原文写作 \(H_{LK}\)，中间没有逗号。后文 Claim 1、2 用的也是 \(H_{LK}(A,B)\)，并讨论大小与 \(L\)、\(K\) 有关的子集。此前按 OCR 曾写成 \(H_{K,L}\) 且未固定左右顺序，以本式为准。原文写明该函数一般不满足度量的全部性质（三角不等式在最小化子集不同时可能不成立）。
 - 第 854 页之后转入网格点上的最小 Hausdorff，不再属于本批补读的 §III 定义范围。
 
 机制判断（待核对；只补充 §III，不改 I7-a 已写内容）：
 
 - **亮度不变、平移不变、只用 I、G、S**：与批次 2 已写一致。算子作用在已提取的点集上；是否对亮度不变取决于边缘提取。平移靠 \(M_T\) 或在平移上搜索，不是特征本身平移不变。可对 I、G 各提边缘再比较，原文不用 S。
-- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：批次 2 已核的完整 Hausdorff，原文摘要说对边缘检测造成的 small position errors 相当容忍；**部分/秩形式会不会把缺陷抹掉，原文未讨论**（原文例子是遮挡和部分可见，不是晶圆缺陷）。**推断、未验证**：\(h_K\) 和双向部分距离在设计上会丢掉排序最差的那一部分点；若 1–4 px 缺陷只在图像里增加少量孤立边缘点，而这些点落在被丢掉的秩里，它们可以不进入距离——这是从「忽略一部分最差点」推出的机制风险，不是原文实验。
+- **1–3 px（极端 4 px）残余错位下，会不会把 1–4 px 缺陷一起抹掉**：批次 2 已核的完整 Hausdorff，原文摘要说对边缘检测造成的 small position errors 相当容忍。部分/秩形式会不会把**本任务尺度的缺陷**抹掉，**原文未讨论**（原文例子是遮挡和部分可见，不是晶圆缺陷）。关于部分距离本身如何处理「排在后面的点」，第 853 页原文已经写明，不再标「推断」：有向部分距离 \(h_K(B,A)\) 取第 \(K\) 个而不是最大的那个；仅当 \(K=q\) 时「all the points are considered」，否则只计入「the \(K\) points of the model set that are closest to points of the image set」。双向式 (5) 对 \(h_L(A,B)\) 同样只取 \(A\) 中排序后的第 \(L\) 个。也就是第 \(K\)（或 \(L\)）个以外、距离更大的那些点不计入该有向距离。至于 1–4 px 缺陷若在图像里只增加少量孤立边缘点，会不会正好落在不被计入的那一段，原文没有实验，**推断、未验证**。
 
 #### Census 与自相似补缺
 
@@ -2616,10 +2620,28 @@ I3-d 原文要点：
 
 #### 本批核实汇总
 
-- 全文已读到相关段落：I9-b；I1-a/I1-b 的参考文献核实；I1-g；I1-h（扫描件+OCR）；I7-c §III（第 852–854 页）；I3-c（作者稿 §1–§4，重点 §3.1）；I3-d（作者稿 §1–§5）。1995 年 ICIP 短文已读，仅作出处辨别。
-- 仍未取得全文：I9-a（Kingsbury 2001）、I7-b（Borgefors 1988）、I2-f（Modified Census，仅摘要）。这三项不把未见页写成已核公式或定量结论。
+- 全文已读到相关段落：I9-b；I1-a/I1-b 的参考文献核实；I1-g；I1-h（扫描件+OCR）；I7-c §III（第 852–854 页；式 (5) 下标已于 2026-11-30 对照第 853 页原图核死，见补核）；I3-c（作者稿 §1–§4，重点 §3.1）；I3-d（作者稿 §1–§5）。1995 年 ICIP 短文已读，仅作出处辨别。
+- 仍未取得全文：I9-a（Kingsbury 2001，仅题录）、I7-b（Borgefors 1988，仅题录）、I2-f（Modified Census，仅摘要）。2026-11-30 又公开渠道试了一轮，仍未取到 PDF，不再追，见补核。这三项不把未见页写成已核公式或定量结论。
 - 本批不做：I5 出版项、Modersitzki FAIR、Sifre–Mallat；专利侧全部条目。
 - 仍须分开写的两点：CW-SSIM 的实现是 Portilla 2000 的复数可转向金字塔，变换出处是 Simoncelli 等 1992，不是 Kingsbury 的 DTCWT，也不是 1995 年那篇被 CW-SSIM 直接引用。DTCWT 的近似平移不变现在有 I9-b 全文支撑，但仍不能安到 CW-SSIM 头上。
+
+#### 补核（2026-11-30，论文研究员）
+
+本小节接在 `e839c97` 之后，只改本批（不变特征批次 3，论文侧）已写条目，插在本小节末尾、数学专家的批次 3 机制核对之前。不改机制核对原文和对照表。机制核对里「式 (5) 下标未验证」是按补核前的写法记录的；本次已对照第 853 页原图核死，供核对人自行决定是否修订。
+
+**1. I7-c 式 (5) 下标顺序。** 对照 Cornell 作者页扫描件第 853 页原图（不是只靠 OCR）核死。原文式 (5) 为
+\[
+H_{LK}(A,B)=\max\bigl(h_L(A,B),\,h_K(B,A)\bigr).
+\]
+下标是 \(L\) 在前、\(K\) 在后；\(L\) 作用于 \(h_L(A,B)\)，\(K\) 作用于 \(h_K(B,A)\)。原文写作 \(H_{LK}\)，中间没有逗号。式 (4) 仍为 \(h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\|a-b\|\)。上面「I7-c §III 原文要点」和阅读栏已按此修订，并写明此前 OCR 未固定左右顺序、且曾误写成 \(H_{K,L}\)。
+
+「排序最差的那一部分点会被丢掉」这一句：第 853 页原文有等价表述，已改写成原文，并去掉该句上的「推断」标注。原文原句包括：取第 \(K\) 个「rather than the largest ranked one」；当 \(K=q\) 时「all the points are considered」，否则度量的是「the \(K\) points of the model set that are closest to points of the image set」。会不会因此抹掉 1–4 px 缺陷，原文仍未讨论；这一层仍标「推断、未验证」。
+
+**2. I9-a、I7-b、I2-f 全文再试一轮（仅公开渠道，一轮为限）。** 本轮仍未取到可分页引用的全文 PDF，不再追。最终阅读层级如下。
+
+- **I9-a（Kingsbury 2001）：仍为仅题录。** 本轮再试剑桥信号组页面（HTTP 500、空文件）、CiteSeerX 文献号 10.1.1.61.2446（未返回 PDF）、Wayback CDX（无可用 200 记录）、Semantic Scholar API（404）。不根据题名或检索摘要片段把近似平移不变写成已在本篇核到的定理。I9-b 全文不能代替本篇。
+- **I7-b（Borgefors 1988）：仍为仅题录。** 本轮再试芝加哥课程镜像（HTTPS 无响应 / HTTP 500）、作者页 `https://user.it.uu.se/~gbo21123/publications.html`（题录存在，无 PDF 链接）、doi.org/10.1109/34.9107（未能打开可核查的摘要页）。Crossref 无 `abstract` 字段。不转写未见页面上的摘要或金字塔各层细节。
+- **I2-f（Fröba & Ernst 2004）：仍为仅摘要。** 本轮未取到公开全文 PDF。摘要仍以先前已打开的 DOI/IEEE 条目为准，不把 2006 年 Küblbeck–Ernst 的后续期刊文当成这一篇的全文。改造公式仍不转写。
 
 #### 机制核对（数学专家，对应不变特征批次 3 论文侧）
 
