@@ -202,14 +202,14 @@ Scharf 与 Friedlander 的匹配子空间检测器（matched subspace detector�
 
 ##### 平移的一阶干扰子空间 {#sec-detect-tangent}
 
-把 MSD 的干扰子空间用到图像平移上，可以做如下构造：
+把 MSD 的干扰子空间用到图像平移上，可以做如下构造。设检测图是参考图平移后再加噪声，$I(\mathbf{x})\approx G(\mathbf{x}-\delta)+n(\mathbf{x})$，对 $G$ 做一阶泰勒展开：
 
 $$
 G(\mathbf{x}-\delta)\approx G(\mathbf{x})-\delta^{\mathsf T}\nabla G(\mathbf{x}),\qquad
 \langle S\rangle=\operatorname{span}\Bigl\{\frac{\partial G}{\partial x},\ \frac{\partial G}{\partial y}\Bigr\},
 $$ {#eq-tangent-subspace}
 
-即把参考图的两个方向导数当作干扰方向，先投影掉再检测。文献记录没有找到把这一构造作为晶圆或光学缺陷检测方案写出的一手论文，它是从 MSD 原文 [@scharf1994matched] 和 Tangent Distance / Lucas–Kanade 一类一阶模型外推出来的，构造本身未验证。
+即把参考图的两个方向导数当作干扰方向，先投影掉再检测。这一步展开只在 $\delta$ 足够小、$G$ 在 $\delta$ 范围内近似线性时成立。文献记录没有找到把这一构造作为晶圆或光学缺陷检测方案写出的一手论文，它是从 MSD 原文 [@scharf1994matched] 和 Tangent Distance / Lucas–Kanade 一类一阶模型外推出来的，构造本身未验证。
 
 它不是亮度不变的，除非另加常数或增益方向；对平移只在一阶近似成立的小位移范围内局部不变，靠的是子空间吸收。构造只用 $I$、$G$，$S$ 可用于白化或阈值。锐利边缘、点扩散函数约 1 px 时，1–3 px（极端 4 px）已超出单次线性化，错位吸收不全，边缘仍可能误报。落在高梯度边缘上的 1–4 px、约 20 DN 缺陷，其灰度差与「边缘沿法向平移」相似，投影到 $\langle\nabla G\rangle$ 之后残差可以变得很小，即缺陷被吞；平坦区 $\nabla G\approx 0$，子空间几乎不起作用，那里的缺陷不会被这一机制吞掉，但那里也没有平移需要吸收。
 
