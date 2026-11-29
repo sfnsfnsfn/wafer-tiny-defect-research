@@ -217,7 +217,7 @@ L_2(\mathbf{y})=\frac{\lVert\hat{\mathbf{n}}_0\rVert^2}{\lVert\hat{\mathbf{n}}_1
 L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\bigr)\mathbf{y}}{\mathbf{y}^{\mathsf T}P_{HS}^{\perp}\mathbf{y}}.
 $$ {#eq-msd-cfar}
 
-右式是原文式 (8.3) 的第一种写法：分子是消掉 $\langle S\rangle$ 之后落在信号方向上的能量，分母是剩余能量。$L_2$ 对 $\mathbf{y}$ 的正尺度变换不变。
+右式是原文式 (8.3) 的第一种写法，原文还给出两种等价形式。分子是消掉 $\langle S\rangle$ 之后落在信号方向上的能量，分母是剩余能量。$L_2$ 对 $\mathbf{y}$ 的正尺度变换不变。
 
 亮度方面，CFAR MSD 对整体尺度不变，因此对全局增益不变；偏置只有把常数向量放进干扰子空间时才被吸收。平移方面，MSD 本身不是平移不变的，只有把平移或其线性近似写进 $\langle S\rangle$ 时，才对落在 $\langle S\rangle$ 里的那部分位移不变（见 @sec-detect-tangent）。只用 $I$、$G$、$S$ 可以成立：把局部窗里的 $I-G$ 当作观测，$S$ 当作已知的（通常是对角的）噪声标准差，子空间由 $G$ 构造，不需要多张 Die 图或训练样本。单独使用时它对 1–3 px（极端 4 px）残余错位没有吸收机制，锐利边缘上会直接留下错位残差。
 
