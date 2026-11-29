@@ -1,4 +1,4 @@
-% R-002 参考文献。只录书目信息，来源：research/R-002/literature-log.md（research-workspace 1141611；检测与阈值批次 1：1fdb116；不变特征批次 1：eec0243；不变特征批次 2：b709d8b；不变特征专利补充：dd2338f；位置误差处理批次 2：32b0f85、ac15584、3cffc2e；检测与阈值批次 2：5c0131f；位置误差处理批次 3：0b1dcaa；位置误差处理批次 4：d14b2fd，P10-c 仅题录未单列）。
+% R-002 参考文献。只录书目信息，来源：research/R-002/literature-log.md（research-workspace 1141611；检测与阈值批次 1：1fdb116；不变特征批次 1：eec0243；不变特征批次 2：b709d8b；不变特征批次 3 论文侧：e839c97、6821709，对照表 v1.8 9bdc111；不变特征专利补充：dd2338f；位置误差处理批次 2：32b0f85、ac15584、3cffc2e；检测与阈值批次 2：5c0131f；位置误差处理批次 3：0b1dcaa；位置误差处理批次 4：d14b2fd，P10-c 仅题录未单列）。
 % 只收 literature-log 标明已用 Crossref 或官方站核对过、且至少读过摘要的题录（P3-b、P3-c、D2-a、D2-b 等仅题录条目暂不录入；P2-c、D2-c 已于 3cffc2e 补读摘要后录入）；note 字段记录 log 编号与阅读状态，不写结论。
 
 @inproceedings{wohlberg2009improved,
@@ -410,7 +410,7 @@
   number = {9},
   pages = {850--863},
   doi = {10.1109/34.232073},
-  note = {log I7-c；只读第 850--851 页}
+  note = {log I7-c；全文为扫描件（作者页 PDF），读第 850--854 页（含 §III 部分/秩 Hausdorff，不变特征批次 3 e839c97 补读）；引句经 OCR，式 (5) 下标顺序：调研补核 6821709 称已对照第 853 页原图核定，对照表 v1.8 仍记未核定}
 }
 
 @article{borgefors1986distance,
@@ -973,4 +973,70 @@
   holder = {NuFlare},
   url = {https://patents.google.com/patent/US20130250095A1/en},
   note = {log 批次 7（P11-c 被引链，未编号）；优先权 JP2012-066065（2012-03-22）；申请 US13/792,364（2013-03-11）；授权件 US 9,235,883 B2（2016-01-12）只核题录；公开文本权利要求 1–5 与说明书相关段落；发明人仅核到姓}
+}
+
+@article{selesnick2005dual,
+  title = {{The Dual-Tree Complex Wavelet Transform}},
+  author = {Selesnick, I. W. and Baraniuk, R. G. and Kingsbury, N. C.},
+  journal = {IEEE Signal Processing Magazine},
+  year = {2005},
+  volume = {22},
+  number = {6},
+  pages = {123--151},
+  doi = {10.1109/MSP.2005.1550194},
+  note = {log I9-b；全文（作者课上副本 PDF，页码印作 123--151）}
+}
+
+@article{portilla2000parametric,
+  title = {{A Parametric Texture Model Based on Joint Statistics of Complex Wavelet Coefficients}},
+  author = {Portilla, J. and Simoncelli, E. P.},
+  journal = {International Journal of Computer Vision},
+  year = {2000},
+  volume = {40},
+  number = {1},
+  doi = {10.1023/a:1026553619983},
+  note = {log I1-g（新编号）；全文（作者重印本 PDF）；页码 Crossref 为 49--70，重印本首页印作 49--71，log 分列未取舍，故 pages 留空}
+}
+
+@article{simoncelli1992shiftable,
+  title = {{Shiftable Multiscale Transforms}},
+  author = {Simoncelli, E. P. and Freeman, W. T. and Adelson, E. H. and Heeger, D. J.},
+  journal = {IEEE Transactions on Information Theory},
+  year = {1992},
+  volume = {38},
+  number = {2},
+  pages = {587--607},
+  doi = {10.1109/18.119725},
+  note = {log I1-h（新编号）；全文为扫描件，引句经 OCR，逐字未核}
+}
+
+@inproceedings{shechtman2007matching,
+  title = {{Matching Local Self-Similarities across Images and Videos}},
+  author = {Shechtman, E. and Irani, M.},
+  booktitle = {2007 IEEE Conference on Computer Vision and Pattern Recognition},
+  year = {2007},
+  pages = {1--8},
+  doi = {10.1109/CVPR.2007.383198},
+  note = {log I3-c；全文（作者 PDF，无 IEEE 页眉，按章节阅读摘要与 §1--§4）}
+}
+
+@inproceedings{buades2005nonlocal,
+  title = {{A Non-Local Algorithm for Image Denoising}},
+  author = {Buades, A. and Coll, B. and Morel, J.-M.},
+  booktitle = {2005 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR'05)},
+  year = {2005},
+  volume = {2},
+  pages = {60--65},
+  doi = {10.1109/CVPR.2005.38},
+  note = {log I3-d；全文（课程副本 PDF，无 IEEE 页眉，按章节阅读摘要与 §1--§5）；Crossref issued 为空，年份按会议名称；不是同年 SIAM 长文}
+}
+
+@inproceedings{froba2004face,
+  title = {{Face Detection with the Modified Census Transform}},
+  author = {Fröba, B. and Ernst, A.},
+  booktitle = {Sixth IEEE International Conference on Automatic Face and Gesture Recognition, 2004. Proceedings.},
+  year = {2004},
+  pages = {91--96},
+  doi = {10.1109/AFGR.2004.1301514},
+  note = {log I2-f（新编号）；仅摘要（DOI/IEEE 条目），未取得全文，改造公式未转写；与 I2-a 不是同一篇}
 }
