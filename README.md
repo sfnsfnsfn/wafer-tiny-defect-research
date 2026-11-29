@@ -8,7 +8,9 @@
 
 ## 最终 HTML 文档（`html/`）
 
-暂无。R-001（参考比对下的微小缺陷检测）正在独立审稿，通过后加入。
+| 文件 | 摘要 | 来源 |
+|---|---|---|
+| [r001-reference-comparison-detection.html](html/r001-reference-comparison-detection.html) | 《超小晶圆缺陷的参考图比较检测：I + G + S → mask 的错位容忍统计检验》。独立审稿 v2 结论为“通过”。 | 资料组 R-001，2026-11-29 |
 
 ## 资料目录
 
