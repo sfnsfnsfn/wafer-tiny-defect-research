@@ -3,7 +3,7 @@
 分工：「位置误差处理」由论文研究员负责，「不变特征」由算法工程师负责，「检测与阈值」由数学专家负责，「机制核对」由数学专家负责。
 约束：只做文献调研；不编造 DOI、专利号或数字；没读到全文的标「仅摘要」，未核实的标「未验证」；不考虑深度学习；方法要能只用 I、G、S 各一张图成立。
 
-- 日志版本：v0.17，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
+- 日志版本：v0.18，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
 - 修订记录：
   - v0.1（2026-11-29）：论文研究员 写入「位置误差处理」第 1 批（LCRA 系列、共位移、Tangent Distance/LK、配准不确定性；提交 `1141611`）。
   - v0.2（2026-11-29）：数学专家 补写「位置误差处理」批次 1 的机制核对（提交 `cf98523`）。
@@ -22,6 +22,7 @@
   - v0.15（2026-11-30）：算法工程师 在不变特征批次 3 专利侧检索覆盖说明之后、数学专家机制核对之前，追加「US 2006/0222233 A1 授权关系核读」。只追加，不改他人原文与对照表 v1.9。已有编号只引用、不重录。
   - v0.16（2026-11-30）：算法工程师 在 US 2006/0222233 A1 授权关系核读之后、数学专家机制核对之前，追加「两条美国公开文本著录补记」（US 2006/0222233 A1 与 US 2012/0155740 A1 的题名、发明人全名、申请人/受让人、公开日、申请号与可打开链接，供 bib 键 sugihara2006us20060222233、samsung2012us20120155740 同步）。只追加，不改他人原文与对照表 v1.9。已有编号只引用、不重录。
   - v0.17（2026-11-30）：论文研究员 补读 US 6,587,581 B1（P10-e）权利要求 21、44 与说明书 FIG. 6b 相关段（Google Patents），P10-e 本发明做法改为「校正量不超过预设上限（封顶校正）」并逐字摘录原文，阅读范围同步补全；总表底稿 P10-e 行同步。证据等级仍为 B，结论不变。
+  - v0.18（2026-11-30）：论文研究员 按 Waffle 裁定，把 US 6,587,581 B1（P10-e）的阅读范围收为本次逐字核过的部分，并在题录表阅读栏、本发明做法段、总表底稿行三处统一为同一写法；本次逐字重读了摘要、权利要求 1–5、21、22、27、44、45、背景段全文、发明内容中关于校正上限的一句、说明书 FIG. 6a/6b 相关段。背景段只有已有技术（简单差分「large differential value is regarded as a defect」、差分极性比较、LPPM）的判定与亮度容忍，没有本发明的判定规则或校正上限。R-002 bib `matsuyama2003visual` note 同步为同一写法。证据等级仍为 B，结论不变。
 
 
 ## 位置误差处理（论文研究员）
@@ -627,7 +628,7 @@
 | P10-b | US 9,235,885 B2. Amzaleg, M., Dodzin, N. B. D., Gatt, V., Hanani, Y., Rozenman, E. *System, a method and a computer program product for patch-based defect detection*. 受让人 Applied Materials Israel Ltd.，申请 2013-01-31（US 13/756,399），公开 US 2014/0212021 A1（2014-07-31），授权 2016-01-12。它在 P10-a 的被引列表（同族被引）中 | 摘要、权利要求 1、说明书中对位和阈值相关段落（Google Patents） |
 | P10-c | 本田敏文 et al. 的英文版：Honda, T., Obara, K., Harada, M., Igarashi, H. (2012). Model-based defect detection in multidimensional vector spaces. *Electronics and Communications in Japan* 95(9), 44–53. DOI 10.1002/ecj.11390（Crossref 已核，online 2012-08-22） | 仅题录（内容以 P9-b 日文全文为准） |
 | P10-d | US 4,347,001 A. Levy, K., Sandland, P. *Automatic photomask inspection system and apparatus*. 受让人 KLA Instruments Corp.，申请 1979-04-03（US 06/026,784），授权 1982-08-31。说明书首句写明它是 Ser. No. 892,972（即 US 4,247,203，P9-c）的部分继续申请（CIP） | 说明书全文检索关键词，并读背景与对位段落（Google Patents） |
-| P10-e | US 6,587,581 B1. Matsuyama, Y., Takagi, Y., Hiroi, T., Tanaka, M., Kuni, A., Azuma, J., Maeda, S. *Visual inspection method and apparatus therefor*. 受让人 Hitachi, Ltd.，优先权 1997-01-10，申请 1998-01-12，授权 2003-07-01 | 摘要、权利要求 1–5、背景段（Google Patents）；2026-11-30 补读权利要求 21、44（及 44 所依的权利要求 27）、发明内容中关于校正上限的一段、说明书 FIG. 6a/6b 相关段 |
+| P10-e | US 6,587,581 B1. Matsuyama, Y., Takagi, Y., Hiroi, T., Tanaka, M., Kuni, A., Azuma, J., Maeda, S. *Visual inspection method and apparatus therefor*. 受让人 Hitachi, Ltd.，优先权 1997-01-10，申请 1998-01-12，授权 2003-07-01 | 摘要；权利要求 1–5、21、22、27、44、45；背景段（Background of the Invention，含 Field of the Invention 与 Description of Related Art）；发明内容（Summary of the Invention）中关于校正上限的一句；说明书 FIG. 6a/6b 相关段（Google Patents，2026-11-30 逐字核对） |
 | P10-f | US 7,181,060 B2. Honda, T., Okuda, H., Ozawa, Y., Kitahashi, K. *Defect inspection method*. 受让人 Hitachi, Ltd.，优先权 2001-07-18，申请 2002-02-20，公开 US 2003/0015659 A1，授权 2007-02-20 | 摘要、权利要求 1、说明书 FIG. 3–5 相关段落（Google Patents） |
 | P10-g | WO 2021/074944 A1. 梁馨, 山本淳二, 広井高志. 欠陥検査方法及び欠陥検査装置 [Defect inspection method and defect inspection device]. 申请人 株式会社日立ハイテク，PCT/JP2019/040364，申请 2019-10-15，公开 2021-04-22；Google 页面状态为 Ceased | 摘要、权利要求 1–4（日文原文加 Google 机译）、说明书背景和实施例 1 相关段落（Google 机译） |
 
@@ -657,7 +658,7 @@
   - 背景段指出的局限：
     - 亮度差一旦超过规定水平，就无法只检出真缺陷而不产生误检；
     - 电子束图像（扫描畸变、充电）和 CMP 后的光学图像中，图像之间的“滑移”可能大于工艺带来的细微图形起伏，所以难以直接套用 LPPM 和差分极性比较法。
-  - 本发明的做法（摘要、权利要求 1、4、5、21、44，说明书 FIG. 6b 相关段）：
+  - 本发明的做法（阅读范围：摘要；权利要求 1–5、21、22、27、44、45；背景段（Background of the Invention，含 Field of the Invention 与 Description of Related Art）；发明内容（Summary of the Invention）中关于校正上限的一句；说明书 FIG. 6a/6b 相关段（Google Patents，2026-11-30 逐字核对））：
     - 先对两幅图的对应区域做亮度校正，并预设校正量上限，校正量不超过预设上限（封顶校正），以免把真缺陷的亮度差校掉；超出上限的那部分亮度差留在图里，孔底残留在限幅校正后仍可作为亮度差检出（说明书 FIG. 6b 相关段）。原文：
       - 权利要求 21：“wherein a limit value for an amount of correcting brightness levels is furnished in advance, and said correcting brightness levels step is performed not to exceed said limit value.”
       - 权利要求 44（装置，依权利要求 27）：“wherein a limit value for an amount of brightness correction is furnished in advance, and said brightness correction is performed not to exceed said limit value.”
@@ -3007,7 +3008,7 @@ H_{LK}(A,B)=\max\bigl(h_L(A,B),\,h_K(B,A)\bigr).
 | P10-b | US 9,235,885 B2（只在 G 上判相似） | 比较在 I 内部做；I–G 增益差不直接进入（机制推理）。 | 否。假设常整数平移，局部 δ 不在模型里。 | 相似度只在 G 上算，再映射到 I 上选像素比较。 | 缺陷不影响参照选择；局部 δ 下映射偏差未验证。 | 避免缺陷污染参照选择的第二种出处，不是共位移估计。有条件。 | B（权利要求 1 与对位前提段落） |
 | P10-c | 本田 2012 英文版 | 同 P9-b。 | 同 P9-b。 | 同 P9-b。 | 同 P9-b。 | 仅题录；内容以 P9-b 为准。DOI 10.1002/ecj.11390。 | 同 P9-b（题录已核，正文未读） |
 | P10-d | Levy US 4,347,001 A（CIP） | 同 P9-c。 | 同 P9-c。 | 同 P9-c。 | 「错配 1 µm 就要舍弃更小缺陷」（一手）。全文无 ±2½ px。 | 确认「Levy ±2½ px」不是 Levy 原文，应写「P7-b 称」。 | B（说明书全文检索与背景段） |
-| P10-e | US 6,587,581 B1（日立，亮度/畸变校正） | 有上限的校正，不是不变。 | 否。显式畸变校正。 | 先亮度校正（校正量不超过预设上限，封顶校正），再畸变校正，然后比较。 | 「LPPM 原设计不超过 1 px」是对 P9-a 的二手转述，未验证。 | 作 LPPM 使用条件的背景；有条件。 | B（摘要、权利要求 1–5 与 21、44、背景段、说明书 FIG. 6b 相关段） |
+| P10-e | US 6,587,581 B1（日立，亮度/畸变校正） | 有上限的校正，不是不变。 | 否。显式畸变校正。 | 先亮度校正（校正量不超过预设上限，封顶校正），再畸变校正，然后比较。 | 「LPPM 原设计不超过 1 px」是对 P9-a 的二手转述，未验证。 | 作 LPPM 使用条件的背景；有条件。 | B（摘要；权利要求 1–5、21、22、27、44、45；背景段（Background of the Invention，含 Field of the Invention 与 Description of Related Art）；发明内容（Summary of the Invention）中关于校正上限的一句；说明书 FIG. 6a/6b 相关段（Google Patents，2026-11-30 逐字核对）） |
 | P10-f | US 7,181,060 B2（斜方图 + LPPM） | 另行校正。 | LPPM 容忍局部错位。 | 斜方图差和后再做局部摂動差分。 | 噪声使摂動差分信号下降（原文）。 | LPPM 变体，主要贡献在信噪比；有条件。 | B（摘要、权利要求 1、FIG. 3–5 相关段落） |
 | P10-g | WO 2021/074944 A1（多 die 重构参考） | 未展开。 | 否。按帧估计位移后补偿，不是容忍。 | 多颗 die 累积亚像素样本，重构参考图再差分。 | 背景称摂動差分会漏检允许区内缺陷（与 P9-b 同向）。 | 需要多颗 die，不适用作为直接方案；只作吞缺陷的补充出处。 | B（权利要求日文已读；说明书背景为机译，不以机译升 A） |
 | P11-a | 松山等 1988（IAPR 会议全文，LPPM） | ±α 灰度摂動，α 无数值；不是增益、偏置不变。 | 容忍「小于 1 像素」的残余；8 个方向各平移 ±1 px。不是群不变。 | 比较前先按边缘对齐；LPPM 再用 ±1 px 平移后的极性变化消去小于 1 像素的未匹配区。 | 原文用极性规则保留符号不变的缺陷；未讨论把摂動加大到 3–4 px 是否吞窄缺陷（见 P9-b）。按原设计覆盖不了 1–3 px 残余。 | LPPM 原设计的一手全文；有条件，不能当作覆盖 1–3 px 残余的方案。窗口边长原文未写。 | A（摘要与正文；MVA 存档 PDF 已核） |
