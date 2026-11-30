@@ -418,7 +418,8 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 圆环把局部偏置（例如错位造成的大块偏移）减掉，但边缘的正负对仍会响应；
   - 式 (22) 说明 1 px 缺陷可检出的对比度最高，是最难的尺度。
-- **全文**：有（预印本，版本号未记录）。**等级 A**。
+- **全文**：有（预印本，40 页；首页第 1 行为「This is a preprint version. The original publication is available at www.springerlink.com」，全文未标版本号，每页页脚为期刊题录「J. Math. Imaging Vision, vol 33:3, pp. 313-337, 2009」）。**等级 A**。
+- 更正（2026-11-30，按 Waffle 13:40 对 review-v5 B3 的裁定）：原记「版本号未记录」改为可核对的事实。依据本地 `sources/grosjean2009_jmiv_preprint.pdf`（40 页，sha256 ec52a631…e007f9）的 pdftotext 全文：「version」共 5 处，第 1 处即首页「This is a preprint version」，其余 4 处是「rescaled version(s)」（Theorem 1、2）和「electronic version / printed versions of this paper」，都不是版本号；无 HAL、arXiv 编号。
 
 **B1-4 Rousseeuw & Croux 1993（鲁棒尺度）**
 - **题录**：*JASA* 88(424):1273–1283，doi:10.1080/01621459.1993.10476408。
