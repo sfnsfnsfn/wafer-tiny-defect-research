@@ -9,6 +9,7 @@
   - 37 条与 `research/R-001/refs.bib` 同键条目逐字一致（脚本比对 37/37）。
   - 两份 bib 都能用 `quarto pandoc -f bibtex -t csljson` 解析，分别为 41 条和 37 条。
 - 行号：「改前」指 `40fbd75` 中的行号，「改后」指本次提交中的行号（已按提交前文件逐一核对）。
+- 2026-11-30 按 Waffle 要求补充核对 Maeda 2013 p.330 的 S/N 数字，并再次访问 Hamamatsu 2006 的 ndt.net 链接，只改本报告，见文末「补充核对（2026-11-30）」。
 
 ## 1. 逐条裁定的执行结果
 
@@ -172,13 +173,13 @@ Hamamatsu 2006 在正文中没有出现，正文不需要因它改动；第 9 �
 
 ## 3. 未核实项与未完成项
 
-1. Maeda 2013：除放大核对的 p.326 式 (1) 与 K、p.328 式 (3)、p.329 Fig. 8 与 §4.1 外，其余页面是整页浏览，没有逐句转写；p.330 的 S/N 数字本次未重新放大核对，照 routes v1.2 的 E11 记录。
+1. Maeda 2013：除已放大核对的 p.326 式 (1) 与 K、p.328 式 (3)、p.329 Fig. 8 与 §4.1，以及 2026-11-30 再次放大核对的 p.330 全部 S/N 数字（已核实，见文末「补充核对（2026-11-30）」A 节）外，其余页面仍是整页浏览，没有逐句转写。
 2. US10043265B2：Table 以外的说明书正文与权利要求按裁定不在阅读范围内，其中的 33×33、排除候选、最小信号水平、多通道组合四点为未核实。
 3. Keys 1981：原文闭源，未读，未入 bib；正文数字只做了算术复算，核的定义没有一手出处。
-4. 版本未记录的 10 条全文文献（见裁定 5），以及 Grosjean 2009、Buades 2005 预印本的具体版本号，记录中查不到，没有推测。Hamamatsu 2006 的版本也未记录。
+4. 版本未记录的 10 条全文文献（见裁定 5），以及 Grosjean 2009、Buades 2005 预印本的具体版本号，记录中查不到，没有推测。Hamamatsu 2006 仍无独立版本号；2026-11-30 已确认 ndt.net 在线 PDF 与本地文件逐字节相同（见文末「补充核对（2026-11-30）」B 节）。
 5. 两份 bib 只做了 csljson 解析检查；R-001 正文没有重新 render 和 validate，因为 qmd 由技术文档工程师改，render 应在他改完正文后一起做。
 6. `make_refs_bib.py` 仍按旧格式生成 note，重新运行会覆盖两份 bib 的本次改动；不在本次授权范围，未改。`impl_review.md` 未排查。
-7. Hamamatsu 2006：记录「4 页」与本地 8 页不符的原因查不到；ndt.net 链接本次返回 403，未复查在线版本是否与本地文件相同。
+7. Hamamatsu 2006：记录「4 页」与本地 8 页不符的原因仍查不到（Waffle 已裁定以本地 8 页为准，原「4 页」作废）。ndt.net 链接已于 2026-11-30 再次访问：带浏览器 User-Agent 为 HTTP 200，下载文件与本地 PDF 逐字节相同（已核实，见文末「补充核对（2026-11-30）」B 节）；不带 User-Agent 仍为 HTTP 403，与此前记录一致。
 8. Onishi 等 2003 IEICE 扩展版（归类总表第 13 种名称栏）：出版方页面有验证码，题录仍未核实，未入 bib。
 9. `sources/refs_check.log` 只覆盖原 40 条（PASS 40），Hamamatsu 无 DOI，没有进该脚本，也没有重跑。按 Waffle 2026-11-30 裁定不重跑：**这份日志反映的是 v1 报告（`40fbd75`）时的状态**，不反映 `70ca011` 及以后 bib 的改动。
 
@@ -268,3 +269,98 @@ Hamamatsu 2006 在正文中没有出现，正文不需要因它改动；第 9 �
 4. Rousseeuw 1993 改为 C，同意。
 5. Hamamatsu 2006 按本地 PDF 更正为 8 页，同意；原「4 页」作废。
 6. `make_refs_bib.py` 不保留（由算法工程师查引用后处理），bib 今后手工维护。
+
+
+## 补充核对（2026-11-30）
+
+- 依据：Waffle 要求「请把 Maeda p.330 的 S/N 数字放大核对一遍，然后再试一次 Hamamatsu 的 ndt.net 链接。核对结果写进 v2 报告，单独提交。」
+- 范围：只改本报告；不改 bib、qmd、routes、anchor 及其他人的文件。若记录或 bib 需要改动，只在本节列出，交 Waffle 定。
+- 时间均记 Asia/Shanghai（UTC+8）。
+
+### A. Maeda 2013（`maeda2013highly`）p.330 的 S/N 数字
+
+- 原文：本地 `research/R-001/sources/maeda2013_jjspe.pdf`（gitignore；副本在 `/workspace/wafer-tiny-defect-research` 工作树）。J-STAGE 扫描版，无 OCR，7 页，sha256 `9f4942427dd03c8ad132fb6711dcd6a55d44a297324b8c77d850dfc9bbd76d04`，与 routes.md 第 289 行及本报告裁定 2 节已记哈希一致。
+- 印刷页码与 PDF 页序：页脚已核对。PDF 第 1 页印「325」，第 5 页印「329」，第 6 页印「330」，第 7 页印「331」。**印刷页码 330 对应 PDF 第 6 页。**
+- 方法：用 `pdftoppm` 以 300 dpi 渲染 PDF 第 6 页（图像 3038×4300），再分区、局部放大阅读。看不清的写「看不清」，不估读。散点图上没有印刷坐标的点一律不估读。
+
+#### A.1 该页上读到的全部 S/N 数字
+
+**左栏 Fig. 11**（分层门限的 Die-to-Golden 比较；图题：S/N evaluation results of stratified_thresholding of die-to-golden die comparison；括注：Sixteen defects that are difficult to detect with conventional die-to-die comparison are evaluated.）
+
+- Difference image 下方印刷：`S/N = 29/17`。数字清晰，不是估读。原文未在该处给出 29÷17 的小数。
+- 右侧散点图：横轴印刷为 `S/N (die-to-die)`，纵轴印刷为 `S/N (segmented area)`，图下有 `S/N of detected defects`；两轴刻度为 0、4、8、12、16。各点没有印刷坐标，**不估读**（看不清具体数值）。
+- 同图还有 SEM image（标尺 4.5 µm）及 Golden / Detected / Difference 三幅例图，不含其他印刷 S/N 数字。
+
+**左栏 Fig. 12**（自参考比较示例；图题：Evaluation results of self-reference comparison）。分图字母顺序为 (a)(b)(c) 一行，(d)(f)(h) 一行，(e)(g) 一行。
+
+- (d) 图注印刷：`Difference image of golden image and detected image (S/N = 59/94)`。数字清晰。
+- (f) 图注印刷：`Difference image of self comparison image and detected image (S/N = 35/28)`。数字清晰。35/28 = 1.25（算术等式，原文图注未印 1.25）。
+- (h) 图注为 Threshold image for die-to-golden die comparison，无 S/N 数字。
+- (e) 为 Difference waveform (a –b)，纵轴为 Brightness difference，无印刷 S/N 数字。
+- (g) 为 Difference waveform (c–d)。图中黄色横幅印刷文字为：`Defect is visible:S/N=1.16 [only golden image comparison : S/N<0.63]`（`visible:` 后无空格，`comparison` 与冒号之间有空格）。数字 1.16 与 < 0.63 清晰，属图中印刷文字，不是从波形估读。
+
+**左栏正文**（图 12 图题之下，至页脚「330 精密工学会誌 Vol.79, No.4, 2013」）
+
+- 差图像中缺陷部的 S/N（原文括注：N 为非缺陷部的最大差）印刷为 `59/94= 0.63`（等号后有空格）。59/94 = 0.62766…，按两位小数为 0.63，与原文印刷一致。
+- 随后写：实効的な S/N は，上述した S/N=0.63 から S/N=36/31=1.16 となり (S/N>1)。36/31 = 1.16129…，按两位小数为 1.16，与原文印刷一致。`(S/N>1)` 是紧随其后的条件表述，不是另一组测量值。
+- 正文指明：59/94 = 0.63 属于 Golden（Die-to-Golden）差图；36/31 = 1.16 属于自参考比较。图 12 (e) 为 a–b 波形，图 12 (f) 为自参考差图，图 12 (g) 为 (f) 的 c–d 波形。这些分图指认与上面的图注一致。
+
+**右栏**
+
+- 开头有定性句「S/N が低く」，没有数字。
+- §4.3、§5 结言（本页范围内）没有其他 S/N 数字。§4.3 中的 20%、75–85% 等不是 S/N，不在本次核对范围内。
+
+#### A.2 与 routes.md v1.3 的 E11 记录比对
+
+E11 正文在 routes.md 第 312 行；修订记录在第 647 行。第 312 行写：正文印刷为 S/N = 59/94 = 0.63（Golden 比较）→ 36/31 = 1.16（自参考）；图中横幅标注为 S/N = 1.16、only golden S/N < 0.63；但 Fig. 12(f) 图注写 S/N = 35/28。原文内部不一致（E11），引用时以正文 36/31 = 1.16 为准并注明图注差异。
+
+- 上述各组数字与本次放大阅读**一致**。正文与 Fig. 12(f) 图注 35/28 的不一致，原文确实存在。
+- 第 312 行对横幅是摘述，未写出前缀「Defect is visible:」，也未标明横幅在 (g)；数字本身无误。
+- E11 未写 Fig. 12(d) 图注中的 59/94（与正文一致），也未写 Fig. 11 差图下的印刷 `S/N = 29/17`。这不是数字冲突。
+
+第 308–311 行的 2.2、3.0、21/180、26/69、26/13、0.12、2.0、14/16、3/16 出自 p.327 / p.329，不在本页，本次未再核对。
+
+#### A.3 与正文 `docs/R-001/r001-reference-comparison-detection.qmd` 比对
+
+正文引用 Maeda p.330 S/N 的地方如下。
+
+- 第 483 行：正文印刷 59/94 = 0.63、36/31 = 1.16；Fig. 12 (g) 图中标注 “S/N=1.16 [only golden image comparison: S/N<0.63]”；Fig. 12 (f) 图注 S/N = 35/28（= 1.25），与正文 36/31 不一致；以正文 36/31 = 1.16 和“< 0.63”为准。**数字与本次阅读一致。** 35/28 = 1.25 是正确的算术，原文图注未印 1.25。引文略去了前缀「Defect is visible:」，并把原文 `comparison :`（冒号前有空格）写成了 `comparison:`；数字无误。该行把 (g) 横幅称为「图中读数（看图读数）」——横幅是图中印刷文字，不是从波形估读。
+- 第 568 行：Fig. 12 的 1.16 和“< 0.63”为图中读数，p.330 正文的 59/94 = 0.63、36/31 = 1.16 与图注 35/28 不一致。**数字与本次阅读一致。**
+- 第 481 行只写方法与实验条件，没有 p.330 的 S/N 数字。
+- 第 487 行的 14/16 出自 p.329，不在本页，本次未再核对。
+
+核对完成后，远端新增提交 `2dab603`：技术文档工程师把重写草稿放在 `research/R-001/drafts/r001-reference-comparison.qmd`；`docs/R-001/r001-reference-comparison-detection.qmd` 的行号未变。草稿里同一段数字在第 636 行，未核实段在第 1285 行，数字和引文措辞与上面的 docs 稿一致，结论相同。草稿也没有引用 Fig. 11 的 `S/N = 29/17`。
+
+#### A.4 交 Waffle 定（本项）
+
+1. Fig. 11 差图下有印刷 `S/N = 29/17`，routes.md 的 E11、正文 qmd 都未引用。`assessment.md` 第 464 行已写「Fig. 11 的散点图本身是图中读数，本文不引用其中的点」，但没有提到这组印刷数字。是否在记录或正文中补记，请定。本次不改这些文件。
+2. `assessment.md` 第 456 行仍写「p.330 的 S/N 数字未重新放大核对」。本次已经放大核对。是否请数学专家改这一句，请定。本次不改该文件。
+3. 正文第 483 行（重写草稿第 636 行）对 Fig. 12 (g) 横幅的引文略有删节和空格出入（见 A.3）；若要求引文与原文逐字一致，请技术文档工程师在定稿时改。数字不必改。
+
+### B. Hamamatsu 2006（`hamamatsu2006statistical`）ndt.net 链接
+
+- 地址（与 `anchor.md`、两份 bib 的 url 字段一致）：https://www.ndt.net/article/apcndt2006/papers/28.pdf
+- 本地文件：`research/R-001/sources/hamamatsu2006_apcndt.pdf`，8 页，sha256 `444693b41fee63b3494cadefb3ead21f0d02fa80cb9c55ae1185b48396731350`。
+- 访问时间：2026-11-30 10:21:34 CST（Asia/Shanghai，UTC+8）。响应头 Date 为 2026-11-30 02:21:34 GMT，与此时钟一致。
+
+**不带 User-Agent**（curl 8.14.1 默认 `curl/8.14.1`）：HTTP 403，Content-Type `text/html; charset=iso-8859-1`，正文为 403 Forbidden 短页，耗时 0.152 s，无重定向。与本报告第 3 节原先「返回 403」的记录一致。
+
+**带常规浏览器 User-Agent**（`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36`）：HTTP 200，无重定向，Content-Type `application/pdf`，Content-Length 252061，耗时 0.546 s。Last-Modified 为 2023-04-03 21:34:33 GMT（即 2023-04-04 05:34:33 CST），与本地 PDF 的 CreationDate 一致。
+
+下载文件与本地 PDF **逐字节相同**（`cmp` 一致，sha256 均为 `444693b41fee63b3494cadefb3ead21f0d02fa80cb9c55ae1185b48396731350`）。页数为 8 页。
+
+题名、作者与 bib 的对照（以这次下载并已与本地确认相同的 PDF 为准，首页用 pdftotext 阅读）：
+
+- 首页题名：STATISTICAL THRESHOLD METHOD FOR SEMICONDUCTOR INSPECTION。与 bib 的 title 字段一致。
+- 首页作者 6 人，顺序为 Akira Hamamatsu、Hisae Shibuya、Yoshimasa Oshima、Shunji Maeda、Hidetoshi Nishiyama、Minori Noguchi。与 bib 的 author 字段一致。
+- PDF 元数据题名为 Statistical Threshold Method for Semiconductor Wafer Inspection（多一词 Wafer），作者只列 5 人（无 Noguchi，顺序也与首页不同）。这一点与两份 bib 的 annote 已记内容一致，无需改 bib。
+- 仍无 DOI，也没有独立的出版社版本号。现在可以确定：2026-11-30 该地址提供的就是本地这份由 NDT.net 生成的 8 页 PDF。
+
+另用 WebFetch 访问同一地址，也取得了该 PDF 的文本抽取结果；题名与 6 位作者与上面一致。书目对照以 curl 下载的 PDF（及与之相同的本地文件）为准，不用 WebFetch 的 OCR 文字。
+
+没有寻找或使用其他来源。
+
+### 本节自查（GROUP_RULE 第 3、6 节）
+
+- 第 3 节：未新增 bib 条目，未改证据等级；未编造 DOI 或数字；看不清的散点坐标写明不估读；算术（59/94、36/31、35/28）只用于核对照原文已印出的小数或正文已写的 1.25，已标明性质。
+- 第 6 节：只记录本次实际读到和访问到的结果；否定与范围照实写（例如不带 UA 仍为 403、Fig. 11 散点不估读）；发现与记录、正文的出入只写在本报告里，未改他人文件。
