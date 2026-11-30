@@ -209,7 +209,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - Algorithm 1（p.1516，§3.2）第 6–9 步原文：“6: 𝒲^{s′}_{ch} ⇐ exp(−ρ(p^{s}_{ch}, p^{s′}_{ch})² / 2ε_{ch}) {ρ—Euclidean metric; 𝒲^{s′}_{ch} refers to k(x, x_i), k(y, y_i) and k(z, z_i)} 7: J_s = Σ_{∀s′} Π_{∀ch} 𝒲^{s′}_{ch} 8: if log(J_s) < τ then 9: s ∈ 𝒜 {𝒜 is a set of defect}”。第 1、4 步：s 取遍源图像素，s′ 取遍参考图中 s 的搜索邻域 𝒩_s；第 3、5 步的 patch 为 [s_x × s_y] 邻域窗。
   - p.1516 正文：“Finally, the detection is performed by thresholding the log likelihood values (steps 8 and 9). In our experiments the threshold was set to detect the outliers of the log-likelihood values. It should be noticed that the parameter that controls the trade-off between miss-detection and false detection rates is not the threshold, but the choice of similarity parameter, as will be discussed in Section 4.”
   - p.1517 脚注 1：“In our experiments we used the following procedure: the likelihood image is normalized in the range of [0,1] and pixels with likelihood values above 0.95 are considered to be defects (this value was empirically chosen to achieve the best PD-FAR ratio for all the algorithms).”
-  - 注：脚注 1 的「above 0.95」与 Algorithm 1 的「log(J_s) < τ」方向如何对应，原文未写（全文 normaliz 2 处、0.95 1 处，均在此脚注）。
+  - 注：脚注 1 的「above 0.95」与 Algorithm 1 的「log(J_s) < τ」方向如何对应，原文未写（全文 normaliz 1 处、0.95 1 处，均在此脚注）。
 - **映射**：多通道 SEM 联合核权重。若本任务只有单通道 I，可只取其单通道形式。
 - **影响 [推断]**：Fig. 3 是"最小值包络邻域 r 与 1–4 px 缺陷检出"之间权衡的直接实证，支持 §0 的"吞缺陷"判断。
 - **全文**：有（作者 PDF，technion，见 `anchor.md` §4）。**等级 A**。
@@ -681,3 +681,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - 2026-11-30（论文研究员，随归类文件 4c565e5、ef12a75）：B4-2 [事实] 去掉「约」，写 (3/κ1)×(3/κ1) px，与归类文件第 2 种原理逐字一致；出处页码仍为 p.157。
 - 2026-11-30（论文研究员，按 Waffle 11:46 裁定第 5 项）：A-B12 Reed & Yu 1990「全文」行补「Academia.edu 有第三方上传的 PDF，来源不合规，未使用」。等级不变。
 - 2026-11-30（论文研究员，按 Waffle 11:46 裁定第 1 项）：A-B12 映射行「可做多通道 RX」改为「可做多通道 CFAR 检验」，[事实] 行删去「RX 检测器」名称一句，摘要里没有的名称不再使用；同一行「单通道退化为局部 z 检验」待 Waffle 与数学专家定，未动。
+- 2026-11-30（论文研究员）：A-F1 注中检索计数 normaliz 由 2 处改为 1 处（pdftotext 全文复核：normalized 1 处）。
