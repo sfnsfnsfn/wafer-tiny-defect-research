@@ -1,0 +1,150 @@
+$schema: formula_plan
+version: 1
+updated_at: "2026-11-30T11:08:48+08:00"
+theme_summary: "有图案晶圆在残余错位和亮度起伏下，用保护区外的证据预测正常灰度，再在原坐标做有符号残差。"
+paradigm_ids: []
+plain_zh: "待测灰度等于错位后的均值参照、缺陷信号与正常波动之和；共用位移只由保护区外的像素估计；有符号残差是原坐标灰度减去预测灰度。"
+equations:
+  - tag: 1
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "残余配准误差下的晶圆微小缺陷检测.md §1.1 观测模型"
+    latex: 'I(\mathbf{x})=G(\mathbf{x}+\mathbf{d})+D(\mathbf{x})+n(\mathbf{x})'
+    original_latex: 'I(\mathbf{x})=G(\mathbf{x}+\boldsymbol{\delta})+D(\mathbf{x})+n(\mathbf{x})'
+    role: other
+  - tag: 2
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "残余配准误差下的晶圆微小缺陷检测.md §2.2 局部共位移匹配"
+    latex: '\mathbf{d}_{\mathrm{s}}=\arg\min_{\mathbf{d}\in\mathcal{S}}\sum_{\mathbf{q}\in\Omega\setminus\Omega_{\mathrm{c}}}\rho_{\kappa}\!\left(\frac{I(\mathbf{q})-G(\mathbf{q}+\mathbf{d})}{\sqrt{V(\mathbf{q}+\mathbf{d})}}\right)'
+    original_latex: '\hat{\mathbf{d}}=\arg\min_{\mathbf{d}\in\mathcal{S}}\sum_{\mathbf{q}\in\Omega\setminus\Omega_{c}}\rho_{\kappa}((I(\mathbf{q})-G(\mathbf{q}+\mathbf{d}))/\sqrt{V(\mathbf{q}+\mathbf{d})})'
+    role: assign
+  - tag: 3
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "残余配准误差下的晶圆微小缺陷检测.md §2.2 中心带符号残差"
+    latex: 'e(\mathbf{x})=I(\mathbf{x})-G(\mathbf{x}+\mathbf{d}_{\mathrm{s}})'
+    original_latex: 'e(\mathbf{x})=I(\mathbf{x})-G(\mathbf{x}+\hat{\mathbf{d}})'
+    role: score
+  - tag: 4
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "有图案晶圆1-5px微缺陷检测_五种算法思路与可行性评估.md §⑤ 外围校正 Golden"
+    latex: 'B(\mathbf{x})=a\,G(\mathbf{u})+b'
+    role: score
+  - tag: 5
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "有图案晶圆1-5px微缺陷检测_五种算法思路与可行性评估.md §① 以及平移稳定特征文档 §3 构造算例"
+    latex: 'B(\mathbf{x})=\mathrm{median}_{k}\!\left(I(\mathbf{y}_{k})+b_{k}\right)'
+    role: score
+  - tag: 6
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "有图案晶圆微缺陷检测_平移稳定特征局部统计与传统纹理模型.md §3 构造算例；与式 (3)(5) 同一残差定义"
+    latex: 'e(\mathbf{x})=I(\mathbf{x})-B(\mathbf{x})'
+    role: score
+  - tag: 7
+    origin: source
+    source_kind: md
+    verified: true
+    source_ref: "残余配准误差下的晶圆微小缺陷检测.md §10.1 Golden 与 Sigma"
+    latex: 'G=\frac{1}{M}\sum_{m=1}^{M}I_{m},\quad S^{2}=\frac{1}{M-1}\sum_{m=1}^{M}(I_{m}-G)^{2}'
+    role: other
+omitted:
+  - ref: "残余配准误差文档 §2.1 逐像素最小差"
+    reason: "文献中的逐像素最小差异会把缺陷匹配到邻近正常灰度，不作为本案必要步骤"
+  - ref: "残余配准误差文档 §3 切空间法方程"
+    reason: "亚像素精化只作为优选，且最终使用重采样残差，不把切空间投影写入主式"
+  - ref: "平移稳定特征文档中的 CW-SSIM、散射、TEXEMS 与扩散映射"
+    reason: "文献对照或区域描述，不进入本案必要的逐像素预测"
+  - ref: "五种算法思路 §④ 灰度面积开闭"
+    reason: "仅作为大斑旁独立小峰的优选补充通道，不写入主式"
+symbols:
+  - symbol: 'I(\mathbf{x})'
+    meaning_zh: 待测图在坐标 x 的灰度
+    unit_zh: 灰度
+  - symbol: 'G(\mathbf{x})'
+    meaning_zh: 均值参照图在坐标 x 的灰度
+    unit_zh: 灰度
+  - symbol: 'S'
+    meaning_zh: 由正常晶粒估计的标准差图
+    unit_zh: 灰度
+  - symbol: '\mathbf{x}'
+    meaning_zh: 待测图上的像素坐标
+    unit_zh: 像素
+  - symbol: '\mathbf{d}'
+    meaning_zh: 局部残余位移，列方向为正的第一分量
+    unit_zh: 像素
+  - symbol: '\mathbf{d}_{\mathrm{s}}'
+    meaning_zh: 由保护区外像素估计的共用位移
+    unit_zh: 像素
+  - symbol: '\mathcal{S}'
+    meaning_zh: 有界整数位移候选集合
+    unit_zh: 像素
+  - symbol: 'D(\mathbf{x})'
+    meaning_zh: 经成像后的缺陷信号
+    unit_zh: 灰度
+  - symbol: 'n(\mathbf{x})'
+    meaning_zh: 正常工艺变化、采集噪声和参照图误差
+    unit_zh: 灰度
+  - symbol: '\Omega'
+    meaning_zh: 外窗口
+    unit_zh: 像素集合
+  - symbol: '\Omega_{\mathrm{c}}'
+    meaning_zh: 中心保护区，覆盖缺陷及成像模糊范围
+    unit_zh: 像素集合
+  - symbol: 'V(\mathbf{q})'
+    meaning_zh: 位置 q 的预测残差方差
+    unit_zh: 灰度的平方
+  - symbol: '\rho_{\kappa}'
+    meaning_zh: 转折为 κ 的 Huber 损失
+    unit_zh: 无量纲
+  - symbol: '\kappa'
+    meaning_zh: Huber 转折，作用于标准化残差
+    unit_zh: 无量纲
+  - symbol: 'e(\mathbf{x})'
+    meaning_zh: 原坐标上的有符号残差，正为偏亮
+    unit_zh: 灰度
+  - symbol: 'a'
+    meaning_zh: 由外围估计的增益
+    unit_zh: 无量纲
+  - symbol: 'b'
+    meaning_zh: 由外围估计的加性亮度偏移
+    unit_zh: 灰度
+  - symbol: 'B(\mathbf{x})'
+    meaning_zh: 预测的正常灰度
+    unit_zh: 灰度
+  - symbol: '\mathbf{u}'
+    meaning_zh: 粗对齐后在均值参照图上的采样坐标
+    unit_zh: 像素
+  - symbol: '\mathbf{y}_{k}'
+    meaning_zh: 第 k 个空间上分开的正常参考位置
+    unit_zh: 像素
+  - symbol: 'b_{k}'
+    meaning_zh: 第 k 个参考相对当前窗口的亮度偏移
+    unit_zh: 灰度
+  - symbol: 'M'
+    meaning_zh: 参与均值参照图的正常晶粒张数
+    unit_zh: 张
+  - symbol: 'I_{m}'
+    meaning_zh: 第 m 张正常晶粒图像
+    unit_zh: 灰度
+numeric_example:
+  given:
+    'I(\mathbf{x})': 126
+    'I(\mathbf{y}_{1})+b_{1}': 143
+    'I(\mathbf{y}_{2})+b_{2}': 145
+    'I(\mathbf{y}_{3})+b_{3}': 146
+    'I(\mathbf{y}_{4})+b_{4}': 147
+  compute_zh: "四个已换算到当前亮度的预测取中位数 (145+146)/2=145.5；残差 126-145.5=-19.5。数字来自设计说明中的构造算例，不是量产测量。"
+  result:
+    'B(\mathbf{x})': 145.5
+    'e(\mathbf{x})': -19.5
+notes_zh: "式 (1)(2)(3)(7) 相对设计说明只把带帽子的估计量改成 d_s，原式留在 original_latex。式 (4)(5)(6) 按设计说明的文字公式转录。未把文献中的逐像素最小差、切空间投影和纹理描述子写入主式。"
