@@ -436,12 +436,15 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 
 **B3-1 Huttenlocher, Klanderman, Rucklidge 1993**
 - **题录**：Comparing images using the Hausdorff distance，*IEEE TPAMI* 15(9):850–863，doi:10.1109/34.232073。
-- **[事实]**（p.1，看图阅读）
-  - 式 (1)–(2)：H = max(h(A, B), h(B, A))，h 为二值点集上的 max–min；
-  - 对小的位置误差有容忍。
+- **[事实]**（2026-11-30 论文研究员读完全文 14 页 pp. 850–863：本地 `sources/huttenlocher1993_tpami.pdf`，扫描版无文字层，sha256 429dd2b9…4478，按 300 dpi 页面图像加 OCR 逐页阅读）
+  - 式 (1)–(2)（p.850）：对两个有限点集 A、B，H(A, B) = max(h(A, B), h(B, A))，h(A, B) = max_{a∈A} min_{b∈B} ‖a − b‖，‖·‖ 为某一范数；
+  - 对小的位置误差有容忍（p.850 摘要 “quite tolerant of small position errors such as those that occur with edge detectors”；p.855 “very insensitive to small errors in pixel locations”）；
+  - 平移下的最小 Hausdorff 距离 M_T(A, B) = min_t H(A, B ⊕ t)（式 (3)，p.851）；部分距离取第 K 名而不取最大值（式 (4)，p.853，K = ⌊f₁q⌋）；
+  - 栅格实现：二值数组 A[k, l]、B[k, l] 与距离变换 D、D′，F[x, y] 为平移下的 Hausdorff 距离（式 (6)，p.854）；Algorithm 1（pp. 857–858）列出 F[x, y] ≤ τ 的平移；
+  - 实验均为由边缘算子得到的二值图（p.858–859、p.861）。
 - **映射**：二值版本只能用于边缘图比较，与灰度 I/G 不直接对应。
 - **影响 [推断]**：可作为"错位容忍"的理论框架；灰度版即 Onishi 包络（A-B5）。
-- **全文**：扫描版，只看了首页。**等级 C**（只看首页，首页含定义式，首页以外未读）。更正（2026-11-30）：原记「等级 A（限首页原句）」，按 Waffle 2026-11-30 裁定改 C。
+- **全文**：有（IEEE 扫描版 14 页，pp. 850–863，无文字层，按页面图像加 OCR 读完全文）。**等级 A**。
 
 **B3-2** Onishi 2002，见 A-B5。
 
@@ -695,3 +698,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - 2026-11-30（论文研究员，按 Waffle 11:52 裁定第 4 项）：A-F1 Zontak 2009 SigPro 全文版本由「作者 PDF，technion」改为「Elsevier ARTICLE IN PRESS 版」，B7-2 Bovolo 2009 由「版本未记录」改为「IEEE Xplore 版」，均按本地文件首页与页脚确认；两份 R-001 bib 的 note 同步。
 - 2026-11-30（论文研究员，按 Waffle 11:52 裁定）：A-B12 映射行「单通道退化为局部 z 检验」是恒等式，改写为「单通道（p = 1）时该统计量等于 z²（推导）」并写出式子，去掉「推断、未验证」标注；多通道一句仍标 [推断]。
 - 2026-11-30（论文研究员，按 Waffle 11:52 裁定第 1 项）：A-F2 Zontak & Cohen 2009 MLSP、A-B11 Rosin & Ioannidis 2003 补 [原文判定步骤]（MLSP 式 (2) p.1、式 (3)(6) p.2、p.6 图 5 图注、p.3 SHT 的 η；Rosin p.2345、p.2347、p.2348），均对本地 PDF 核对。
+- 2026-11-30（论文研究员，按 Waffle 11:52 裁定第 2 项）：B3-1 Huttenlocher 等 1993 读完全文 14 页，等级 C 升 A，阅读范围改为全文；[事实] 页码由「p.1」改为 p.850，补式 (3)、(4)、(6) 与 Algorithm 1 的出处；两份 R-001 bib 的 note 同步。
