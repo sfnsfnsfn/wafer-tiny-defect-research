@@ -498,7 +498,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **[原文判定步骤]**（2026-11-30 论文研究员核对本地 `sources/bovolo2009_tgrs.pdf`，IEEE Xplore 出版版，14 页，sha256 ba564b8e…6c4690，文字层）：
   - p.2659 脚注 1：“It is worth noting that in this paper, we do not present a change-detection technique, but we focus the analysis on the RN properties and on the definition of a method for an adaptive estimation of it.”
   - p.2659 §II（所沿用的文献 [14] CVA 极坐标框架）：式 (1) “XD = X2 − X1”；式 (4) “Cn = {ρ, ϑ : 0 < ρ ≤ T and 0 ≤ ϑ < 2π}”，“This circle is centered at the origin and has a radius equal to the optimal (in the sense of the theoretical Bayesian decision theory) threshold T that separates unchanged from changed pixels.”；式 (5) “Ac = {ρ, ϑ : T ≤ ρ < ρmax and 0 ≤ ϑ < 2π}”；“different kinds of change can be isolated with a pair of threshold values (ϑk1 and ϑk2) in the direction domain”，式 (6) “Sk = {ρ, ϑ : ρ ≥ T and ϑk1 ≤ ϑ ≤ ϑk2, 0 ≤ ϑk1 < ϑk2 ≤ 2π}”。
-  - p.2666 §V（式 (9) 后）：T “can be retrieved either manually or in an automatic way through one of the algorithms proposed in the literature [21], [22]”；p.2666–2667 §VI：“a proper threshold value T on the magnitude variable was retrieved according to a trial-and-error procedure.”
+  - p.2666 §V（式 (9) 后）：T “can be retrieved either manually or in an automatic way through one of the algorithms proposed in the literature [21], [22]”；p.2666 §VI：“a proper threshold value T on the magnitude variable was retrieved according to a trial-and-error procedure.”
   - p.2667 §VI：“such a distribution was thresholded, and the direction intervals in Ac, where p̂RN(ϑ|ρ ≥ T) was higher than a given threshold, were recognized as dominated from RN. Then, the RN maps were derived on the basis of the results obtained by thresholding p̂RN(ϑ|ρ ≥ T)”。
 - **影响 [推断]**：1–4 px 缺陷在粗尺度上同样消失，所以多尺度区分法**不适用**于本任务。只取"配准噪声集中在边缘"这一结论，可用来支持按梯度或 S 分层的门限（A-L2）。
 - **全文**：有（版本未记录）。**等级 A**。
@@ -669,4 +669,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - A-L6 Hamamatsu 2006：按 Waffle 2026-11-30 新裁定补入两个 bib（键 `hamamatsu2006statistical`，无 DOI），2026-11-30 重读本地全文 8 页文字层；删去 §6「无 DOI、未入 bib」一条。
   - 计数改为 41 条：A 22，B 0，C 19。
 - 2026-11-30（论文研究员，审稿意见 review-v4 第七节 S6）：B4-2 Guizar-Sicairos 2008 的 [事实] 改为与 `reviews-mech/sec9-classification-math.md` 第 2 种原理（数学专家 7701805）逐字一致，把一步法 O(MNκ) 与两步法 O(MNκ^{1/2}) 分开写；出处页码核为 p.157；全文版本补为期刊版。等级不变。
-- 2026-11-30（论文研究员，按 Waffle 对 M1 对照表第五节第 6 项的裁定）：A-F1 Zontak & Cohen 2009 SigPro 补 [原文判定步骤]（Algorithm 1 第 6–9 步 p.1516、p.1516 门限说明、p.1517 脚注 1）；B7-2 Bovolo 等 2009 补 [原文判定步骤]（p.2659 脚注 1 与式 (1)、(4)–(6)，p.2666–2667 的 T 取法与 RN 方向区间门限）。逐字摘录，注明页码、版本与核对日期；等级不变（A）。
+- 2026-11-30（论文研究员，按 Waffle 对 M1 对照表第五节第 6 项的裁定）：A-F1 Zontak & Cohen 2009 SigPro 补 [原文判定步骤]（Algorithm 1 第 6–9 步 p.1516、p.1516 门限说明、p.1517 脚注 1）；B7-2 Bovolo 等 2009 补 [原文判定步骤]（p.2659 脚注 1 与式 (1)、(4)–(6)，p.2666 的 T 取法，p.2667 的 RN 方向区间门限）。逐字摘录，注明页码、版本与核对日期；等级不变（A）。
