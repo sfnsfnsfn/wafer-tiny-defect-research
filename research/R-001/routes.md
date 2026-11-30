@@ -205,6 +205,11 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **[事实]**
   - Fig. 3（p.1513）：对 Onishi 类"邻域内最小差"做了邻域 [−1,1] … [−5,5] 的对比。邻域越大，图案变化引起的误报越少，但缺陷也被抑制。
   - 式 (7)：多通道联合相似度。
+- **[原文判定步骤]**（2026-11-30 论文研究员核对本地 `sources/zontak2009_sigpro.pdf`，Elsevier 排版 PDF，页眉 ARTICLE IN PRESS，10 页，sha256 75975450…8ace3d；Algorithm 1 与脚注按页面图像核对，其余按文字层）：
+  - Algorithm 1（p.1516，§3.2）第 6–9 步原文：“6: 𝒲^{s′}_{ch} ⇐ exp(−ρ(p^{s}_{ch}, p^{s′}_{ch})² / 2ε_{ch}) {ρ—Euclidean metric; 𝒲^{s′}_{ch} refers to k(x, x_i), k(y, y_i) and k(z, z_i)} 7: J_s = Σ_{∀s′} Π_{∀ch} 𝒲^{s′}_{ch} 8: if log(J_s) < τ then 9: s ∈ 𝒜 {𝒜 is a set of defect}”。第 1、4 步：s 取遍源图像素，s′ 取遍参考图中 s 的搜索邻域 𝒩_s；第 3、5 步的 patch 为 [s_x × s_y] 邻域窗。
+  - p.1516 正文：“Finally, the detection is performed by thresholding the log likelihood values (steps 8 and 9). In our experiments the threshold was set to detect the outliers of the log-likelihood values. It should be noticed that the parameter that controls the trade-off between miss-detection and false detection rates is not the threshold, but the choice of similarity parameter, as will be discussed in Section 4.”
+  - p.1517 脚注 1：“In our experiments we used the following procedure: the likelihood image is normalized in the range of [0,1] and pixels with likelihood values above 0.95 are considered to be defects (this value was empirically chosen to achieve the best PD-FAR ratio for all the algorithms).”
+  - 注：脚注 1 的「above 0.95」与 Algorithm 1 的「log(J_s) < τ」方向如何对应，原文未写（全文 normaliz 2 处、0.95 1 处，均在此脚注）。
 - **映射**：多通道 SEM 联合核权重。若本任务只有单通道 I，可只取其单通道形式。
 - **影响 [推断]**：Fig. 3 是"最小值包络邻域 r 与 1–4 px 缺陷检出"之间权衡的直接实证，支持 §0 的"吞缺陷"判断。
 - **全文**：有（作者 PDF，technion，见 `anchor.md` §4）。**等级 A**。
@@ -490,6 +495,11 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **[事实]**：性质 1–4 指出：
   - 配准噪声集中在边界和细节处，在更粗的尺度上消失；
   - 真实变化随尺度变化缓慢。
+- **[原文判定步骤]**（2026-11-30 论文研究员核对本地 `sources/bovolo2009_tgrs.pdf`，IEEE Xplore 出版版，14 页，sha256 ba564b8e…6c4690，文字层）：
+  - p.2659 脚注 1：“It is worth noting that in this paper, we do not present a change-detection technique, but we focus the analysis on the RN properties and on the definition of a method for an adaptive estimation of it.”
+  - p.2659 §II（所沿用的文献 [14] CVA 极坐标框架）：式 (1) “XD = X2 − X1”；式 (4) “Cn = {ρ, ϑ : 0 < ρ ≤ T and 0 ≤ ϑ < 2π}”，“This circle is centered at the origin and has a radius equal to the optimal (in the sense of the theoretical Bayesian decision theory) threshold T that separates unchanged from changed pixels.”；式 (5) “Ac = {ρ, ϑ : T ≤ ρ < ρmax and 0 ≤ ϑ < 2π}”；“different kinds of change can be isolated with a pair of threshold values (ϑk1 and ϑk2) in the direction domain”，式 (6) “Sk = {ρ, ϑ : ρ ≥ T and ϑk1 ≤ ϑ ≤ ϑk2, 0 ≤ ϑk1 < ϑk2 ≤ 2π}”。
+  - p.2666 §V（式 (9) 后）：T “can be retrieved either manually or in an automatic way through one of the algorithms proposed in the literature [21], [22]”；p.2666–2667 §VI：“a proper threshold value T on the magnitude variable was retrieved according to a trial-and-error procedure.”
+  - p.2667 §VI：“such a distribution was thresholded, and the direction intervals in Ac, where p̂RN(ϑ|ρ ≥ T) was higher than a given threshold, were recognized as dominated from RN. Then, the RN maps were derived on the basis of the results obtained by thresholding p̂RN(ϑ|ρ ≥ T)”。
 - **影响 [推断]**：1–4 px 缺陷在粗尺度上同样消失，所以多尺度区分法**不适用**于本任务。只取"配准噪声集中在边缘"这一结论，可用来支持按梯度或 S 分层的门限（A-L2）。
 - **全文**：有（版本未记录）。**等级 A**。
 
@@ -659,3 +669,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - A-L6 Hamamatsu 2006：按 Waffle 2026-11-30 新裁定补入两个 bib（键 `hamamatsu2006statistical`，无 DOI），2026-11-30 重读本地全文 8 页文字层；删去 §6「无 DOI、未入 bib」一条。
   - 计数改为 41 条：A 22，B 0，C 19。
 - 2026-11-30（论文研究员，审稿意见 review-v4 第七节 S6）：B4-2 Guizar-Sicairos 2008 的 [事实] 改为与 `reviews-mech/sec9-classification-math.md` 第 2 种原理（数学专家 7701805）逐字一致，把一步法 O(MNκ) 与两步法 O(MNκ^{1/2}) 分开写；出处页码核为 p.157；全文版本补为期刊版。等级不变。
+- 2026-11-30（论文研究员，按 Waffle 对 M1 对照表第五节第 6 项的裁定）：A-F1 Zontak & Cohen 2009 SigPro 补 [原文判定步骤]（Algorithm 1 第 6–9 步 p.1516、p.1516 门限说明、p.1517 脚注 1）；B7-2 Bovolo 等 2009 补 [原文判定步骤]（p.2659 脚注 1 与式 (1)、(4)–(6)，p.2666–2667 的 T 取法与 RN 方向区间门限）。逐字摘录，注明页码、版本与核对日期；等级不变（A）。
