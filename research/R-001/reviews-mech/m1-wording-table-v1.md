@@ -193,6 +193,20 @@
 - 是（节号）：L875
 - 是（两项删去的依据）：L1285
 
+
+### 定位核对（页码、式号、节号；2026-11-30 补）
+
+只核下列 6 项的页码、式号、节号（L64 另核引语逐字）；L130、L146 的阅读范围不在本小表范围内。原文为共享目录 `sources/` 下的 PDF，均有文字层，用 pdftotext 核对。
+
+| 稿件行号 | 核的项目 | 拟换句中的写法 | 原文实际 | 结论 |
+|---|---|---|---|---|
+| L64 | 页码、引语 | Fig. 3（p.1513），引语 “Differences caused by pattern variations may be reduced by increasing the size of the local registration neighborhood, but then the differences associated with defects are also suppressed.” | `zontak2009_sigpro.pdf` 第 3 页页眉 “Signal Processing 89 (2009) 1511–1520”，首页 1511，故第 3 页为 p.1513；引语在该页，逐字一致（断行连字符合并后） | 一致 |
+| L130 | 式号（只核式号） | 核权重重建与权重和判据（式 (1)–(6)） | `zontak2009_mlsp.pdf`：式 (1) 特征映射、式 (2) 核权重重建源图像（第 1 页），式 (3)–(5) 权重与 Parzen 估计、式 (6) 权重和判据（第 2 页）；式 (7)、(8) 为三通道联合度量，不在所引范围 | 一致 |
+| L146 | 节号（只核节号） | 全局门限（原文比较 8 种算法） | 拟换句未写节号；`rosin2003_prl.pdf` 摘要与正文均写 “eight different thresholding algorithms”，4000 多张图、[20, 1000] pixels 面积范围也在原文 | 无节号可核；算法数 8 一致 |
+| L570 | 式号 | 同 L130（式 (1)–(6)） | 同 L130 | 一致 |
+| L685 | 页码 | （p.872） | `genovese2002_nimg.pdf` 第 3 页页眉印 872，c(V) 两种取法（(i) c(V) = 1；(ii) c(V) = Σ1/i）在该页 | 一致 |
+| L875 | 节号 | 同 L146 | 同 L146 | 无节号可核；算法数 8 一致 |
+
 ## 七、小结
 
 | 改法类别 | 行数 |
