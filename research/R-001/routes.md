@@ -173,6 +173,10 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **题录**：Evaluation of global image thresholding for change detection，*Pattern Recognition Letters* 24(14):2345–2356，doi:10.1016/S0167-8655(03)00060-6。
 - **[事实]**：在 4000 多张监控图上比较 8 种全局门限，Kapur、Yager、Rosin 等表现较好；评测时用了 [20, 1000] px 的目标尺寸过滤。
 - **影响 [推断]**：评测口径（≥ 20 px 的目标）与 1–4 px 缺陷不符，结论不能直接迁移。只作"全局门限不适合微小目标"的旁证。
+- **[原文判定步骤]**（2026-11-30 论文研究员核对本地 `sources/rosin2003_prl.pdf`，Elsevier 排版 PDF，12 页，pp. 2345–2356，sha256 47fceda5…6ced1，文字层）：
+  - p.2345 摘要：“we test the performance of eight different thresholding algorithms using more than 4000 images”。
+  - p.2347：逐一列出 8 种算法，例如 “The Ridler and Calvard (1978) algorithm uses an iterative clustering approach. … Pixels above and below the threshold are assigned to the white and black classes respectively.”；Kapur 等 “to converge to a single threshold value”。
+  - p.2348：“Thresholding was applied to the difference image”；§3.1 “Performance will be evaluated quantitatively by comparing the thresholded result against a ground truth image which specifies the true areas of change.”
 - **全文**：有（版本未记录）。**等级 A**。
 
 ### A-B12 Reed & Yu 1990
@@ -221,6 +225,12 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 对照方法为 SHT Mahalanobis（A-B8）和 Onishi（A-B5）。
   - 复杂度 O(n·m·d)。CUDA 实现在 GeForce 8800 GT 上约 75 kpps（d = 11×11，m = 49×49）。
 - **影响 [推断]**：11×11 patch 对 1 px 缺陷稀释严重（k = 121，所需 Δ/σ_d ≈ 10.0（精确非中心 χ²），按 §0 方法计算）。
+- **[原文判定步骤]**（2026-11-30 论文研究员核对本地 `sources/zontak2009_mlsp.pdf`，6 页，sha256 b14ea5c8…b488，文字层；会议论文 pp. 1–6，PDF 页即页码）：
+  - 式 (2)（p.1）：“a reconstructed source image is obtained by” Î_src(s) = Σ_{s′∈N_s} W(s, s′) I_ref(s′) / Σ_{s′∈N_s} W(s, s′)，N_s 为 s 的 k 个空间近邻。
+  - 式 (3)（p.2）：W(s, s′) = exp(−ρ(s, s′)²/ε)，ρ² = ‖ξ_G(s) − ξ_G(s′)‖²。
+  - p.2：“Features originated form defects will have low similarity to the pattern and hence can be identified.” “Thus, the detection is obtained according to the total similarity measure:” 式 (6)：Σ_{s′∈N_s} W(s, s′) ≠ 0 ⇒ s ∉ A；Σ_{s′∈N_s} W(s, s′) → 0 ⇒ s ∈ A，“where A denotes a set of defect regions.”
+  - p.6 图 5 图注：“The same threshold was used for all the cases above to detect outliers.” 门限数值原文未写（全文检索 threshold 2 处、outlier 1 处、τ 0 处）。
+  - p.3：“η is a distance threshold, which could be determined statistically according to the desired false detection rate [13].” 这是对照方法 SHT 对差分图做的马氏距离检验 d²(X) = (X − M)ᵀΣ⁻¹(X − M) ≶ η² 的门限，不是本文核方法的门限。
 - **全文**：有（版本未记录）。**等级 A**。
 
 ### A-F3 Ehret, Davy, Morel, Delbracio 2019（JMIV）
@@ -684,3 +694,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - 2026-11-30（论文研究员）：A-F1 注中检索计数 normaliz 由 2 处改为 1 处（pdftotext 全文复核：normalized 1 处）。
 - 2026-11-30（论文研究员，按 Waffle 11:52 裁定第 4 项）：A-F1 Zontak 2009 SigPro 全文版本由「作者 PDF，technion」改为「Elsevier ARTICLE IN PRESS 版」，B7-2 Bovolo 2009 由「版本未记录」改为「IEEE Xplore 版」，均按本地文件首页与页脚确认；两份 R-001 bib 的 note 同步。
 - 2026-11-30（论文研究员，按 Waffle 11:52 裁定）：A-B12 映射行「单通道退化为局部 z 检验」是恒等式，改写为「单通道（p = 1）时该统计量等于 z²（推导）」并写出式子，去掉「推断、未验证」标注；多通道一句仍标 [推断]。
+- 2026-11-30（论文研究员，按 Waffle 11:52 裁定第 1 项）：A-F2 Zontak & Cohen 2009 MLSP、A-B11 Rosin & Ioannidis 2003 补 [原文判定步骤]（MLSP 式 (2) p.1、式 (3)(6) p.2、p.6 图 5 图注、p.3 SHT 的 η；Rosin p.2345、p.2347、p.2348），均对本地 PDF 核对。
