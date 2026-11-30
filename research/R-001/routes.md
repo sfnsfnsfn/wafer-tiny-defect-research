@@ -440,10 +440,10 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 **B4-2 Guizar-Sicairos, Thurman, Fienup 2008**
 - **题录**：Efficient subpixel image registration algorithms，*Opt. Lett.* 33(2):156–158，doi:10.1364/OL.33.000156。
 - **[事实]**
-  - 先用 FFT 上采样 κ0 = 2，再在 1.5×1.5 px 区域上用矩阵乘 DFT 精细化；
-  - 精度 1/κ，复杂度 O(MNκ^{1/2})，精度最终受噪声限制。
+  - 先用 FFT 上采样 κ0 = 2 得初值；一步法在初值周围 1.5×1.5 px 区域上用矩阵乘 DFT 按 κ 上采样，复杂度 O(MNκ)；两步法先在 1.5×1.5 px 区域按 κ1 ≈ κ^{1/2} 上采样，再在约 (3/κ1)×(3/κ1) px 的更小区域按 κ 上采样，复杂度降为 O(MNκ^{1/2})；三种做法精度都是 1/κ，精度最终受噪声限制。
+  - 出处（2026-11-30 论文研究员对照本地 `sources/guizar2008_ol.pdf` 核对，文件在 `/workspace/wafer-tiny-defect-research/research/R-001/sources/`，未入库）：κ0 = 2、一步法（1.5×1.5 px、O(MNκ)）、两步法（κ1 ≈ κ^{1/2}、3/κ1 × 3/κ1、O(MNκ^{1/2})）、精度 κ^{−1} 对 FFT 法与一步、两步 DFT 法相同、“Ultimately the registration accuracy will be limited by noise.” 均在 p.157；p.156 为传统 FFT 上采样法的步骤与复杂度。
 - **映射**：同 B4-1，计算更省。
-- **全文**：有（版本未记录）。**等级 A**。
+- **全文**：有（*Opt. Lett.* 期刊版 PDF，3 页，`sources/guizar2008_ol.pdf`，sha256 87fb62c4…7091）。**等级 A**（阅读范围：pp.156–158 全文）。
 
 **旁证**：Hiroi 1994、2002（A-B1、A-B2）。
 
@@ -658,3 +658,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - Huttenlocher 1993 只看首页，按 Waffle 2026-11-30 裁定改 C；Rousseeuw 1993 阅读范围相同，按同一理由改 C，待 Waffle 确认。
   - A-L6 Hamamatsu 2006：按 Waffle 2026-11-30 新裁定补入两个 bib（键 `hamamatsu2006statistical`，无 DOI），2026-11-30 重读本地全文 8 页文字层；删去 §6「无 DOI、未入 bib」一条。
   - 计数改为 41 条：A 22，B 0，C 19。
+- 2026-11-30（论文研究员，审稿意见 review-v4 第七节 S6）：B4-2 Guizar-Sicairos 2008 的 [事实] 改为与 `reviews-mech/sec9-classification-math.md` 第 2 种原理（数学专家 7701805）逐字一致，把一步法 O(MNκ) 与两步法 O(MNκ^{1/2}) 分开写；出处页码核为 p.157；全文版本补为期刊版。等级不变。
