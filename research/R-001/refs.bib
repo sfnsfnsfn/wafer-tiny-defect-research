@@ -1,6 +1,7 @@
-% R-001 S2 refs.bib  v1.0  2026-11-29 (UTC+8)
-% 只收 Crossref 已查到 DOI 的文献和 Google Patents 已查到号码的专利。
-% 书目字段由 Crossref 元数据生成；证据等级定义见 routes.md。
+% 文献库 refs.bib，2026-11-30 (UTC+8) 修订
+% 收录范围：至少读过摘要的文献；书目字段按 Crossref 元数据、Google Patents 或原文首页核对，无 DOI 的条目在 annote 中写明。
+% 证据等级定义见 GROUP_RULE 第 3 节（A 全文原句或实验；B 由全文作出的机制推理；C 仅摘要或仅引文，未验证）。每条 note 写「阅读范围＋现行等级」。
+% 2026-11-30 更正：guizar2008subpixel 页码改为 156--158；只读首页的 huttenlocher1993hausdorff、rousseeuw1993mad 改记 C；新增 hamamatsu2006statistical（无 DOI）。
 
 @article{zontak2010defect,
   title = {{Defect detection in patterned wafers using anisotropic kernels}},
@@ -11,7 +12,7 @@
   number = {2},
   pages = {129--141},
   doi = {10.1007/s00138-008-0146-y},
-  note = {R-001 S2 证据等级 A（锚点，S1 已读全文）}
+  note = {阅读范围：全文（作者主页公开版 MVA_Feb2010.pdf，13 页，首页印同一 DOI）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{hiroi1994precise,
@@ -21,7 +22,7 @@
   booktitle = {Proceedings of 1994 IEEE Workshop on Applications of Computer Vision},
   pages = {26--34},
   doi = {10.1109/acv.1994.341284},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{hiroi2002pattern,
@@ -31,7 +32,7 @@
   booktitle = {Sixth IEEE Workshop on Applications of Computer Vision, 2002. (WACV 2002). Proceedings.},
   pages = {257--263},
   doi = {10.1109/acv.2002.1182191},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{xie2000golden,
@@ -43,7 +44,7 @@
   number = {3},
   pages = {149--156},
   doi = {10.1007/s001380050133},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{guan2003golden,
@@ -55,7 +56,7 @@
   number = {5-6},
   pages = {314--321},
   doi = {10.1007/s00138-002-0086-x},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{onishi2002pattern,
@@ -66,7 +67,7 @@
   volume = {3},
   pages = {2208--2213},
   doi = {10.1109/iecon.2002.1185315},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要（IECON 版）；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{buades2005review,
@@ -78,7 +79,7 @@
   number = {2},
   pages = {490--530},
   doi = {10.1137/040616024},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（HAL 预印本 hal-00271141，版本号未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{buades2005denoising,
@@ -88,7 +89,7 @@
   booktitle = {Proceedings. IEEE Conference on Advanced Video and Signal Based Surveillance, 2005.},
   pages = {70--74},
   doi = {10.1109/avss.2005.1577245},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{goldman2004anomaly,
@@ -100,7 +101,7 @@
   number = {7},
   pages = {1225--1229},
   doi = {10.1016/j.sigpro.2004.04.004},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{radke2005image,
@@ -112,7 +113,7 @@
   number = {3},
   pages = {294--307},
   doi = {10.1109/tip.2004.838698},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（接受稿）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{rosin2002thresholding,
@@ -124,7 +125,7 @@
   number = {2},
   pages = {79--95},
   doi = {10.1006/cviu.2002.0960},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：期刊版仅摘要（另读过 ICCV 1998 会议版，会议版不在本条）；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{rosin2003evaluation,
@@ -136,7 +137,7 @@
   number = {14},
   pages = {2345--2356},
   doi = {10.1016/s0167-8655(03)00060-6},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{reed1990adaptive,
@@ -148,7 +149,7 @@
   number = {10},
   pages = {1760--1770},
   doi = {10.1109/29.60107},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{dom1995recent,
@@ -160,7 +161,7 @@
   number = {1},
   pages = {5--19},
   doi = {10.1007/bf01213634},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{zontak2009multichannel,
@@ -172,7 +173,7 @@
   number = {8},
   pages = {1511--1520},
   doi = {10.1016/j.sigpro.2009.02.010},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（作者 PDF，technion）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{zontak2009kernel,
@@ -182,7 +183,7 @@
   booktitle = {2009 IEEE International Workshop on Machine Learning for Signal Processing},
   pages = {1--6},
   doi = {10.1109/mlsp.2009.5306256},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{tsai2012shift,
@@ -194,7 +195,7 @@
   number = {1},
   pages = {128--137},
   doi = {10.1109/tii.2011.2166797},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{kim2014feature,
@@ -206,7 +207,7 @@
   number = {2},
   pages = {415--429},
   doi = {10.1007/s10044-012-0305-7},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{ehret2019anomalies,
@@ -218,7 +219,7 @@
   number = {5},
   pages = {710--743},
   doi = {10.1007/s10851-019-00885-0},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（预印本 arXiv 1808.02564v2；页码按预印本）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{mishne2013multiscale,
@@ -230,7 +231,7 @@
   number = {1},
   pages = {111--123},
   doi = {10.1109/jstsp.2012.2232279},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{cai2025dynamic,
@@ -241,7 +242,7 @@
   volume = {74},
   pages = {1--11},
   doi = {10.1109/tim.2025.3604128},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{theiler2012local,
@@ -253,7 +254,7 @@
   number = {8},
   pages = {3107--3116},
   doi = {10.1109/tgrs.2011.2179942},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（作者版 PDF，brendt.wohlberg.net）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{matsuyama1988precise,
@@ -265,7 +266,7 @@
   pages = {401--404},
   url = {https://www.mva-org.jp/Proceedings/CommemorativeDVD/1988/papers/1988401.pdf},
   annote = {题名、作者、会议名、地点、年份据原文首页页眉与标题区核对；页码 401--404 据 MVA 官方论文集存档（文件编号 1988401，PDF 共 4 页），原文页面文字层未印页码；期刊扩展版见 matsuyama1990precise},
-  note = {无 DOI，书目据原文首页核对}
+  note = {阅读范围：全文 4 页正文与图（MVA 官方存档 PDF）；无 DOI，书目据原文首页核对；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{matsuyama1990precise,
@@ -278,7 +279,7 @@
   pages = {99--112},
   annote = {Crossref 作者字段把第四作者记为 'Nonmembers Yasuo Nakagawa,'，此处按题录更正为 Nakagawa, Yasuo},
   doi = {10.1002/scj.4690210910},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{maeda2013highly,
@@ -290,7 +291,7 @@
   number = {4},
   pages = {325--331},
   doi = {10.2493/jjspe.79.325},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文 pp. 325--331（J-STAGE 扫描版，无 OCR，2026-11-30 按页面图像逐页阅读）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{benjamini1995fdr,
@@ -302,7 +303,7 @@
   number = {1},
   pages = {289--300},
   doi = {10.1111/j.2517-6161.1995.tb02031.x},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{genovese2002fdr,
@@ -314,7 +315,7 @@
   number = {4},
   pages = {870--878},
   doi = {10.1006/nimg.2001.1037},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{grosjean2009acontrario,
@@ -326,7 +327,7 @@
   number = {3},
   pages = {313--337},
   doi = {10.1007/s10851-008-0111-4},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（预印本，版本号未记录；页码按预印本）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{rousseeuw1993mad,
@@ -338,7 +339,7 @@
   number = {424},
   pages = {1273--1283},
   doi = {10.1080/01621459.1993.10476408},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：仅首页（扫描版），首页以外未读；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{huttenlocher1993hausdorff,
@@ -350,7 +351,7 @@
   number = {9},
   pages = {850--863},
   doi = {10.1109/34.232073},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：仅首页（扫描版），首页以外未读；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{guizar2008subpixel,
@@ -360,9 +361,9 @@
   journal = {Optics Letters},
   volume = {33},
   number = {2},
-  pages = {156},
+  pages = {156--158},
   doi = {10.1364/ol.33.000156},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{foroosh2002phase,
@@ -374,7 +375,7 @@
   number = {3},
   pages = {188--200},
   doi = {10.1109/83.988953},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{farneback2003polynomial,
@@ -385,7 +386,7 @@
   pages = {363--370},
   series = {Lecture Notes in Computer Science, Image Analysis (SCIA 2003)},
   doi = {10.1007/3-540-45103-x_50},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @inproceedings{deshpande1999maxmedian,
@@ -396,7 +397,7 @@
   volume = {3809},
   pages = {74--83},
   doi = {10.1117/12.364049},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{chen2014lcm,
@@ -408,7 +409,7 @@
   number = {1},
   pages = {574--581},
   doi = {10.1109/tgrs.2013.2242477},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{dai1998misregistration,
@@ -420,7 +421,7 @@
   number = {5},
   pages = {1566--1577},
   doi = {10.1109/36.718860},
-  note = {R-001 S2 证据等级 B}
+  note = {阅读范围：仅摘要；证据等级 C（GROUP_RULE 第 3 节）}
 }
 
 @article{bovolo2009registration,
@@ -432,7 +433,7 @@
   number = {8},
   pages = {2658--2671},
   doi = {10.1109/tgrs.2009.2017014},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @article{bruzzone2000difference,
@@ -444,7 +445,7 @@
   number = {3},
   pages = {1171--1182},
   doi = {10.1109/36.843009},
-  note = {R-001 S2 证据等级 A}
+  note = {阅读范围：全文（版本未记录）；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @misc{kla2018us10043265b2,
@@ -454,7 +455,7 @@
   howpublished = {US Patent US10043265B2, granted 2018-08-07, assignee KLA Tencor Corp},
   number = {US10043265B2},
   url = {https://patents.google.com/patent/US10043265B2/en},
-  note = {R-001 S2 证据等级 A（说明书正文及 Table 1--3 已读）}
+  note = {阅读范围：摘要加说明书 Table 1--3（Google Patents 页面），权利要求未读；A 只覆盖 Table 1--3 原文；证据等级 A（GROUP_RULE 第 3 节）}
 }
 
 @misc{amat2023us11688055b2,
@@ -464,5 +465,16 @@
   howpublished = {US Patent US11688055B2, granted 2023-06-27, assignee Applied Materials Israel Ltd.},
   number = {US11688055B2},
   url = {https://patents.google.com/patent/US11688055B2/en},
-  note = {R-001 S2 证据等级 A（说明书相关段落已读，未通读权利要求）}
+  note = {阅读范围：说明书相关段落（Summary、FIG. 2--4E，以及含 registration 的段落）加权利要求 1--20（Google Patents 页面）；不是通读说明书全文；证据等级 A（GROUP_RULE 第 3 节）}
+}
+
+@inproceedings{hamamatsu2006statistical,
+  title = {{Statistical Threshold Method for Semiconductor Inspection}},
+  author = {Hamamatsu, Akira and Shibuya, Hisae and Oshima, Yoshimasa and Maeda, Shunji and Nishiyama, Hidetoshi and Noguchi, Minori},
+  year = {2006},
+  booktitle = {12th Asia-Pacific Conference on NDT (A-PCNDT 2006)},
+  address = {Auckland, New Zealand},
+  url = {https://www.ndt.net/article/apcndt2006/papers/28.pdf},
+  annote = {无 DOI（CiteSeerX 10.1.1.216.4606 不是 DOI）；无页码。题名、作者按原文首页著录；PDF 元数据题名作 Statistical Threshold Method for Semiconductor Wafer Inspection、作者只列 5 人，与首页不一致。全文版本未记录（本地 PDF 由 NDT.net 生成）。},
+  note = {阅读范围：全文 8 页文字层（2026-11-30 阅读，图只看到文字残留）；证据等级 A（GROUP_RULE 第 3 节）}
 }

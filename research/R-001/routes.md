@@ -1,6 +1,6 @@
 # R-001 S2 扩展检索：方法路线清单
 
-- 版本：v1.2（v1.1 按 assessment.md §8 勘误 E3–E10 修订；v1.2 补 E11 与 Matsuyama 1988 bib 条目，见 §8 修订记录）
+- 版本：v1.3（v1.1 按 assessment.md §8 勘误 E3–E10 修订；v1.2 补 E11 与 Matsuyama 1988 bib 条目；v1.3 按 2026-11-30 Waffle 对文献核对报告的裁定，证据等级改用 GROUP_RULE 第 3 节现行定义并更正阅读范围，见 §8 修订记录）
 - 日期：2026-11-29（北京时间 UTC+8）
 - 角色：论文研究员（S2）
 - 前置：G1 已通过。数学专家确认锚点为 Zontak & Cohen 2010，*Machine Vision and Applications* 21(2):129–141，doi:10.1007/s00138-008-0146-y。基线编号沿用 `anchor.md`（R1–R8、L01–L25、E1 [1]–[22]、PAT-01–20）。
@@ -9,9 +9,14 @@
 ## 0. 阅读约定
 
 ### 证据等级
-- **A**：DOI 或专利号已核实，相关段落的全文已读（含作者接受稿或预印本，均注明版本）。
-- **B**：书目已经 Crossref 核实，但只读了摘要或出版方摘要页（标"仅摘要"）。
-- **C**：书目未核实（标"未核实"），不进 refs.bib。
+等级定义以 GROUP_RULE 第 3 节为准（2026-11-30 起，本文件不再使用其他定义）：
+- **A**：全文中的原句或实验。阅读范围只到部分页或部分段落时，A 只覆盖已读部分。
+- **B**：由全文作出的机制推理。
+- **C**：仅摘要或仅引文，未验证。
+
+只有题录（未读到摘要）或题录本身未核实的文献不评等级，不进 refs.bib。全文版本（期刊版、预印本、作者稿等）记录里有的照写，没有的写「版本未记录」。
+
+更正（2026-11-30）：本文件 v1.2 及以前的等级定义已被 GROUP_RULE 第 3 节取代，原文已删去（见 git 历史）。按现行定义，原记为 B 的条目都是仅摘要，一律改记 C；原「等级 C，不入 bib」改称「题录未核实，不入 bib」；原记为 A 的全文文献仍为 A，但只读了首页的 Rousseeuw 1993、Huttenlocher 1993 改记 C（见 B1-4、B3-1）。
 
 ### 三类陈述
 每条文献的内容分三类写，不混在一起：
@@ -72,7 +77,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 若能把 1–3 px 的残余错位压到约 0.16 px，后续逐像素 z 检验的边缘误报会大幅减少。
   - 但本任务的残余错位是"已配准后仍剩下的"，说明全局配准已到瓶颈（局部畸变或图案变形），这种全局亚像素方法未必够用。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-B2 Hiroi, Shishido, Watanabe 2002
 - **题录**：Pattern alignment method based on consistency among local registration candidates for LSI wafer pattern inspection，*Proc. 6th IEEE WACV*，pp. 257–263，doi:10.1109/ACV.2002.1182191。
@@ -83,7 +88,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 对"局部 1–3 px"的错位比全局配准更对症。
   - 但块尺度以下的形变仍会残留。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-B3 Xie & Guan 2000
 - **题录**：A golden-template self-generating method for patterned wafer inspection，*MVA* 12(3):149–156，doi:10.1007/s001380050133。
@@ -94,13 +99,13 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 自生成模板与 I 在同一张图上，不存在 die 间错位；
   - 但要求图案严格周期，对一般逻辑区不适用。
-- **全文**：Brunel 机构库有公开稿，但下载时 TLS 中断，未取得。仅摘要。**等级 B**。
+- **全文**：Brunel 机构库有公开稿，但下载时 TLS 中断，未取得。仅摘要。**等级 C**。
 
 ### A-B4 Guan, Xie, Li 2003
 - **题录**：A golden-block-based self-refining scheme for repetitive patterned wafer inspections，*MVA* 13(5–6):314–321，doi:10.1007/s00138-002-0086-x。
 - **[事实]（摘要）**：维护一个"golden block"库，检测中自我更新和精炼。
 - **映射与影响**：同 A-B3，局限于重复图案。
-- **全文**：同上未取得，仅摘要。**等级 B**。
+- **全文**：同上未取得，仅摘要。**等级 C**。
 
 ### A-B5 Onishi, Sasa, Nagai, Tatsumi 2002
 - **题录**：A pattern defect inspection method by parallel grayscale image comparison without precise image alignment，*IECON 02*，vol. 3，pp. 2208–2213，doi:10.1109/IECON.2002.1185315。
@@ -111,7 +116,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - D = max(0, I − U − t·S, L − I − t·S)。
   - 与 E1 基线包络同构。
 - **影响 [推断]**：见 §0 的"吞缺陷"机制。r = 1 时对 1 px 错位有效；r = 3 时会吞掉高梯度区的 1–4 px 缺陷。
-- **全文**：无，仅摘要。期刊扩展版（IEICE Trans. Inf. & Syst. E86-D(11):1531–1545, 2003）出版方页面有验证码，**书目未核实，未入 bib**。**等级 B**（IECON 版）。
+- **全文**：无，仅摘要。期刊扩展版（IEICE Trans. Inf. & Syst. E86-D(11):1531–1545, 2003）出版方页面有验证码，**书目未核实，未入 bib**。**等级 C**（IECON 版，仅摘要）。
 
 ### A-B6 Buades, Coll, Morel 2005（MMS）
 - **题录**：A review of image denoising algorithms, with a new one，*Multiscale Model. Simul.* 4(2):490–530，doi:10.1137/040616024。
@@ -135,7 +140,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **[事实]（摘要）**：利用孔径问题，NL-means 可直接在时空邻域里找相似 patch，不必先估计运动。
 - **映射**：为"不配准、用搜索窗吸收错位"提供原理依据，把多 die 当作"序列帧"。
 - **影响 [推断]**：与 A-B6 相同的利弊。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-B8 Goldman & Cohen 2004
 - **题录**：Anomaly detection based on an iterative local statistics approach，*Signal Processing* 84(7):1225–1229，doi:10.1016/j.sigpro.2004.04.004。
@@ -145,7 +150,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 迭代把集合划分为 A_{k−1} = B_k ∪ A_k，配合形态学后处理；应用于声呐图像。
 - **映射 [工程设想]**：多 die 构成像素级样本，S 给出方差，(I − G)²/S² 即一维 Mahalanobis。若扩展到 3×3 邻域向量，需要协方差估计。
 - **影响 [推断]**：协方差模型不显式考虑错位，边缘处方差被低估，会误报；它适合作 z 检验的统计门限框架。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 ### A-B9 Radke, Andra, Al-Kofahi, Roysam 2005
 - **题录**：Image change detection algorithms: a systematic survey，*IEEE TIP* 14(3):294–307，doi:10.1109/TIP.2004.838698。
@@ -162,25 +167,25 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 比较四类门限：正态噪声模型（LMedS/MAD 估计）、强度分布、Poisson 空间模型、稳定 Euler 数；
   - 空间类方法表现最好。
 - **映射**：MAD 噪声模型即 S 的来源。空间类（Euler 数、Poisson）门限面向团块，对 1 px 目标的适用性存疑 [推断]。
-- **全文**：期刊版无公开全文，只读了会议版。按"期刊版仅摘要"计。**等级 B**。
+- **全文**：期刊版无公开全文，只读了会议版。按"期刊版仅摘要"计。**等级 C**。
 
 ### A-B11 Rosin & Ioannidis 2003
 - **题录**：Evaluation of global image thresholding for change detection，*Pattern Recognition Letters* 24(14):2345–2356，doi:10.1016/S0167-8655(03)00060-6。
 - **[事实]**：在 4000 多张监控图上比较 8 种全局门限，Kapur、Yager、Rosin 等表现较好；评测时用了 [20, 1000] px 的目标尺寸过滤。
 - **影响 [推断]**：评测口径（≥ 20 px 的目标）与 1–4 px 缺陷不符，结论不能直接迁移。只作"全局门限不适合微小目标"的旁证。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 ### A-B12 Reed & Yu 1990
 - **题录**：Adaptive multiple-band CFAR detection of an optical pattern with unknown spectral distribution，*IEEE TASSP* 38(10):1760–1770，doi:10.1109/29.60107。
 - **[事实]（摘要）**：多波段 CFAR（即 RX 检测器）。在局部均值和协方差未知时构造广义似然比，虚警率恒定。
 - **映射**：单通道情况下退化为 (x − μ)/σ 的局部 z 检验。若 I 有多通道（多焦面、多照明），可做多通道 RX，参考 Zontak 2009 SigPro 的多通道联合。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-B13 Dom & Brecher 1995
 - **题录**：Recent advances in the automatic inspection of integrated circuits for pattern defects，*MVA* 8(1):5–19，doi:10.1007/BF01213634。
 - **[事实]（摘要）**：IC 图案缺陷检测综述，涵盖参考比较、设计规则等路线。
 - **映射**：只作背景，不提供具体算子。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ---
 
@@ -202,7 +207,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 式 (7)：多通道联合相似度。
 - **映射**：多通道 SEM 联合核权重。若本任务只有单通道 I，可只取其单通道形式。
 - **影响 [推断]**：Fig. 3 是"最小值包络邻域 r 与 1–4 px 缺陷检出"之间权衡的直接实证，支持 §0 的"吞缺陷"判断。
-- **全文**：有。**等级 A**。
+- **全文**：有（作者 PDF，technion，见 `anchor.md` §4）。**等级 A**。
 
 ### A-F2 Zontak & Cohen 2009（MLSP）
 - **题录**：Kernel-based detection of defects on semiconductor wafers，*IEEE MLSP 2009*，pp. 1–6，doi:10.1109/MLSP.2009.5306256。
@@ -211,7 +216,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 对照方法为 SHT Mahalanobis（A-B8）和 Onishi（A-B5）。
   - 复杂度 O(n·m·d)。CUDA 实现在 GeForce 8800 GT 上约 75 kpps（d = 11×11，m = 49×49）。
 - **影响 [推断]**：11×11 patch 对 1 px 缺陷稀释严重（k = 121，所需 Δ/σ_d ≈ 9.9，按 §0 方法计算）。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 ### A-F3 Ehret, Davy, Morel, Delbracio 2019（JMIV）
 - **题录**：Image anomalies: a review and synthesis of detection methods，*JMIV* 61(5):710–743，doi:10.1007/s10851-019-00885-0。
@@ -224,7 +229,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - Table 2（预印本 p.24）：在随机均匀纹理加单个异常的合成数据集上，NFA = 10⁻² 时 Zontak 方法的 TP pixels、TP anomalies 均为 0%（FP 也为 0）。数据集不是晶圆图像，只作为锚点按原参数灵敏度不足的旁证。
 - **映射 [工程设想]**：取 σ = S（逐像素）或 S 的局部中位数，h ∝ σ，按 τ_ε 设门限。这样锚点方法就有了以 S 为尺度、可控误报数的门限。
 - **影响 [推断]**：见 §0。8×8 patch（k = 64）时，1 px 缺陷需要约 9σ_d，所以应配合小 patch（3×3）或缺陷形状核。
-- **全文**：有（预印本）。**等级 A**。
+- **全文**：有（预印本 arXiv 1808.02564v2，见上方「[事实]」行）。**等级 A**。
 
 ### A-F4 Tsai, Chiang, Tsai 2012
 - **题录**：A shift-tolerant dissimilarity measure for surface defect detection，*IEEE TII* 8(1):128–137，doi:10.1109/TII.2011.2166797。
@@ -234,25 +239,25 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 在 357 张 LED 晶粒图上报告 100% 正确率。
 - **映射**：局部位移场 → 按位移补偿 G → d。见 B6。
 - **影响 [推断]**：光流会把 1–4 px 缺陷当作局部位移吸收，需要交换步骤或位移平滑约束。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-F5 Kim & Yoo 2014
 - **题录**：Defect detection using feature point matching for non-repetitive patterned images，*Pattern Analysis and Applications* 17(2):415–429，doi:10.1007/s10044-012-0305-7。
 - **[事实]（摘要）**：在晶圆 SEM 非重复图案上，用角点特征匹配替代像素比较，对对准误差不敏感。
 - **影响 [推断]**：角点稀疏，对 1 px 点缺陷的定位分辨率不足，更适合作为局部配准的特征来源。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-F6 Mishne & Cohen 2013（L19）
 - **题录**：Multiscale anomaly detection using diffusion maps，*IEEE JSTSP* 7(1):111–123，doi:10.1109/JSTSP.2012.2232279。
 - **[事实]（摘要）**：基于扩散映射的多尺度异常检测，同组。
 - **影响**：只作基线记录。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 ### A-F7 Cai et al. 2025（R7）
 - **题录**：doi:10.1109/TIM.2025.3604128，*IEEE TIM* 74:1–11。
 - **[事实]（摘要）**：动态窗口加噪声感知门限。
 - **影响**：只作基线记录。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 **向前补记**：Maeda 2013（A-L2）也引用了 Zontak，列在横向。
 
@@ -276,11 +281,12 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 文献唯一明确用孤立单像素异常做评估的错位容忍方法，与本任务最贴近；
   - r = 1 对应 1 px 错位；
   - 3 px 错位要求 r = 3，"偶然匹配"即 §0 的"吞缺陷"，应配合 QFLCRA 亚像素以减小所需 r。
-- **全文**：有。**等级 A**。
+- **全文**：有（作者版 PDF，brendt.wohlberg.net，见 `anchor.md` §4）。**等级 A**。
 
 ### A-L2 Maeda, Sakai, Urano 2013
 - **题录**：Highly-sensitive combined inspection method for LSI patterns based on die-to-golden die comparison with stratified thresholding and self-reference comparison，*精密工学会誌* 79(4):325–331，doi:10.2493/jjspe.79.325。
 - **[事实]**（扫描版，逐页看图，pp. 325–330）
+  - 更正（2026-11-30）：v1.1 修订记录与 `anchor.md` §7 曾写「只核对了 pp. 327–330 的勘误相关段落」，与本行不一致。2026-11-30 论文研究员重新打开本地 `sources/maeda2013_jjspe.pdf`（J-STAGE 扫描版，7 页，sha256 9f4942427dd0…6d04），按页面图像逐页阅读 pp. 325–331；其中 p.326 式 (1)（GoldenI(x,y) = median{D₁(x,y), D₂(x,y), …, D_{2K+1}(x,y)}）与 K = 2、p.328 式 (3)、p.329 Fig. 8 与 §4.1 实验条件（8bit、700 nm、512×1024、2n+1 = 7、270 nm 划痕）放大核对，与本节转述一致。p.331 为结言末段与参考文献。
 
   **Golden die 与变化量**
   - 式 (1)（p.326）：golden die 取 2K + 1 个 die 的中值，K = 2。
@@ -312,7 +318,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 分层门限让高 V（边缘或错位区）自动提高门限，平坦区保持高灵敏度。这正是 1–3 px 错位下的主要矛盾。
   - 代价是边缘处的 1–4 px 缺陷灵敏度下降；自参考比较在一定程度上补回。
   - 注意：Maeda 的 V 包含错位贡献，因为它取自多 die 差异；本任务的 S 若取自已配准的多 die，同样会含错位贡献。这是好事，但 S 必须与检测时同等配准条件下估计。
-- **全文**：有（扫描，看图阅读，无 OCR）。**等级 A**。
+- **全文**：有（J-STAGE 扫描版，看图阅读，无 OCR；2026-11-30 本次阅读 pp. 325–331，见上方更正）。**等级 A**。
 
 ### A-L3 Matsuyama, Iwata, Kubota, Nakagawa 1988 与 1990
 - **1988 题录**：MVA'88 pp. 401–404，**无 DOI**；v1.2 起入 bib（`matsuyama1988precise`，书目据官方 PDF 核实）；全文已在 `sources/`。
@@ -325,11 +331,12 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 符号一致性条件比单纯取 min 更严格：只要有一个平移方向反号就判 0，所以更抑制误报，也更易漏检；
   - 只覆盖 ±1 px，对 2–3 px 错位不足。
-- **全文**：1988 有（无 DOI）；1990 仅摘要。**1988 等级 A**（v1.2 起入 bib，`matsuyama1988precise`）；**1990 等级 B**。
+- **全文**：1988 有（无 DOI）；1990 仅摘要。**1988 等级 A**（v1.2 起入 bib，`matsuyama1988precise`；阅读范围：全文 4 页正文与图，MVA 官方存档 PDF）；**1990 等级 C**（仅摘要）。
 
 ### A-L4 US10043265B2（KLA）
 - **题录**：System, method and computer program product for identifying fabricated component defects using a local adaptive threshold。Huang, Jiang, Zhang；授权 2018-08-07；Google Patents 已核。
 - **[事实]**（说明书）
+  - 更正（2026-11-30，按 Waffle 裁定）：本条阅读范围按最窄记录写为「摘要加说明书 Table 1–3，权利要求未读」。下列各点中，Table 1、Table 2、Table 3 三条在已读范围内；「候选像素需超过最小信号水平」「局部区域 33×33，排除候选像素或其周围的方框」「多通道时噪声按几何均值或立方根组合」出自 Table 以外的说明书正文，不在现行阅读范围内，按未核实对待。
   - Table 1：Signal = sqrt(|T − R1| · |T − R2|)，T 为待检，R1、R2 为两个参考。
   - 候选像素需超过最小信号水平。
   - 局部区域 33×33，排除候选像素或其周围的方框。
@@ -340,11 +347,12 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 若用两个参考（如 G 和相邻 die，或 G 的两种配准版本），几何均值信号要求 I 同时偏离两个参考，可以抑制单参考的错位误报。
   - 局部 Range 门限是 S 的"空间局部版"。
 - **影响 [推断]**：几何均值对 1 px 缺陷无稀释，是逐像素操作；局部统计排除了候选区，避免缺陷自身抬高门限。
-- **全文**：有。**等级 A**。
+- **全文**：摘要加说明书 Table 1–3（Google Patents 页面）；权利要求未读。（更正 2026-11-30：原写「有」。）**等级 A**（限 Table 1–3 原文）。
 
 ### A-L5 US11688055B2（AMAT Israel）
 - **题录**：Methods and systems for analysis of wafer scan data。Shwartz, Almog；授权 2023-06-27；Google Patents 已核。
-- **[事实]**（说明书相关段落，未通读权利要求）
+- **[事实]**（说明书相关段落：Summary 与 FIG. 2–4E 段落）
+  - 更正（2026-11-30，按 Waffle 裁定）：原写「未通读权利要求」。按 `research/R-002/literature-log.md` 第 992 行、第 1652 行的后续阅读，阅读范围更新为：说明书 Summary 与 FIG. 2–4E 段落（本节），说明书中含 registration、die-to-die registration、cell-to-cell registration 的段落，以及权利要求 1–20。不是通读说明书全文。
   - 用噪声协方差 K 白化；
   - 线性 LRT：G_linear 为白化差分向量 d 在白化缺陷核 s 上的投影；
   - 对偏离 s̃ 轴的垂直距离加罚分；
@@ -355,10 +363,12 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 匹配滤波按缺陷形状聚能，避免 §0 的 patch 稀释；
   - 罚分项正好区分"错位导致的正负对"和"单极性点缺陷"。
-- **全文**：有。**等级 A**（部分阅读）。
+- **全文**：说明书相关段落加权利要求 1–20（Google Patents 页面，见上方更正）。**等级 A**（限已读段落与权利要求）。
 
 ### A-L6 R8 Hamamatsu 2006（APCNDT）
-- **[事实]**：内容见 `anchor.md`。**无 DOI，未入 bib**。
+- **[事实]**：内容见 `anchor.md`。**无 DOI**。
+- **全文**：本地 `sources/hamamatsu2006_apcndt.pdf` 共 8 页（sha256 444693b4…6731350）。2026-11-30 重读全部 8 页文字层（图只看到文字残留，未看图像）。**等级 A**。bib 键 `hamamatsu2006statistical`。
+- 更正（2026-11-30）：原记「未入 bib」；按 Waffle 2026-11-30 新裁定（总表每一行都要有 bib 条目）补入两个 bib。anchor §4 原记「已获取（4 页）」，与本地文件 8 页不符，以本地文件为准；版本未记录（文件由 NDT.net 生成，PDF 元数据题名多一个 Wafer、作者列 5 人，与首页 6 人不一致，著录按首页）。
 
 ---
 
@@ -373,13 +383,13 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 缺陷占比极小时，BH 门限接近 Bonferroni（z ≈ 5.3 量级），对 20 DN 缺陷要求 S ≲ 3.8 DN；
   - 错位造成的边缘大 z 会占满"发现"名额，必须先做错位处理（A-L1 或 A-L2）。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **B1-2 Genovese, Lazar, Nichols 2002**
 - **题录**：*NeuroImage* 15(4):870–878，doi:10.1006/nimg.2001.1037。
 - **[事实]**：在独立或正相关条件下 c(V) = 1；否则 c(V) = Σ1/i。
 - **映射**：S 由多 die 估计，相邻像素 z 有空间相关（光学 PSF），可用 c(V) = 1，或保守地用 Σ1/i。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **B1-3 Grosjean & Moisan 2009（a contrario 斑点检测）**
 - **题录**：*JMIV* 33(3):313–337，doi:10.1007/s10851-008-0111-4。
@@ -391,7 +401,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **影响 [推断]**
   - 圆环把局部偏置（例如错位造成的大块偏移）减掉，但边缘的正负对仍会响应；
   - 式 (22) 说明 1 px 缺陷可检出的对比度最高，是最难的尺度。
-- **全文**：有（预印本）。**等级 A**。
+- **全文**：有（预印本，版本号未记录）。**等级 A**。
 
 **B1-4 Rousseeuw & Croux 1993（鲁棒尺度）**
 - **题录**：*JASA* 88(424):1273–1283，doi:10.1080/01621459.1993.10476408。
@@ -399,7 +409,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - MAD（b = 1.4826）的高斯效率为 37%，且隐含对称假设；
   - Sn = 1.1926·med_i med_j |x_i − x_j|，效率 58%；Qn 效率 82%。
 - **映射**：S 的估计器选择。die 数少时 MAD 方差大，Qn 或 Sn 更稳 [推断]。
-- **全文**：扫描版，只看了首页。**等级 A**（相关结论在首页摘要与引言）。
+- **全文**：扫描版，只看了首页。**等级 C**（只看首页，首页以外未读）。更正（2026-11-30）：原记「等级 A（限首页原句）」；Waffle 裁定 Huttenlocher 1993 只看首页记 C，本条阅读范围相同，按同一理由改 C，待 Waffle 确认。
 
 ### B2 局部 min/max 包络
 - 代表文献已在 A 线：LCRA（A-L1）、LPPM（A-L3）、E1 基线。
@@ -414,7 +424,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 对小的位置误差有容忍。
 - **映射**：二值版本只能用于边缘图比较，与灰度 I/G 不直接对应。
 - **影响 [推断]**：可作为"错位容忍"的理论框架；灰度版即 Onishi 包络（A-B5）。
-- **全文**：扫描版，只看了首页。**等级 A**（首页含定义式）。
+- **全文**：扫描版，只看了首页。**等级 C**（只看首页，首页含定义式，首页以外未读）。更正（2026-11-30）：原记「等级 A（限首页原句）」，按 Waffle 2026-11-30 裁定改 C。
 
 **B3-2** Onishi 2002，见 A-B5。
 
@@ -425,7 +435,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **[事实]**：基于多相分解模型，给出相位相关峰的闭式 sinc/Dirichlet 解析，要求无混叠。
 - **映射**：分块估计 I 与 G 的亚像素位移 → 重采样 G → d。
 - **影响 [推断]**：分块配准能把块内的平移错位降到亚像素；块内的非刚性形变和图案本身的差异不受影响。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **B4-2 Guizar-Sicairos, Thurman, Fienup 2008**
 - **题录**：Efficient subpixel image registration algorithms，*Opt. Lett.* 33(2):156–158，doi:10.1364/OL.33.000156。
@@ -433,7 +443,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 先用 FFT 上采样 κ0 = 2，再在 1.5×1.5 px 区域上用矩阵乘 DFT 精细化；
   - 精度 1/κ，复杂度 O(MNκ^{1/2})，精度最终受噪声限制。
 - **映射**：同 B4-1，计算更省。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **旁证**：Hiroi 1994、2002（A-B1、A-B2）。
 
@@ -447,7 +457,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 假设位移缓变。
 - **映射**：稠密位移场 → warp G → d。
 - **影响 [推断]**：位移缓变假设下，1–4 px 缺陷不足以单独形成位移，但邻域窗口小时会被部分吸收。应用大窗口或强平滑，并在 warp 后再做 B1 检验。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **B5-2** Tsai 2012，见 A-F4。
 
@@ -457,13 +467,13 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **题录**：Max-mean and max-median filters for detection of small targets，*Proc. SPIE* 3809:74–83，doi:10.1117/12.364049。
 - **[事实]（摘要）**：用 max-mean 或 max-median 滤波估计背景，相减后阈值化，目标只有几个像素。
 - **映射 [工程设想]**：在 d 或 z 上再做一次方向中值背景去除，用来抑制错位残差的线状结构。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 **B6-2 Chen, Li, Wei, Xia, Tang 2014（LCM）**
 - **题录**：A local contrast method for small infrared target detection，*IEEE TGRS* 52(1):574–581，doi:10.1109/TGRS.2013.2242477。
 - **[事实]（摘要）**：局部对比度度量（中心块与 8 个周边块比较），增强小目标、抑制背景。
 - **影响 [推断]**：单幅图方法没有利用 G，作为对 z 图的后处理可能有益；单独用于有图案的晶圆背景会大量误报。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 **旁证**：匹配滤波的传统形式见 A-L5 白化 LRT；Reed–Yu CFAR 见 A-B12。
 
@@ -473,7 +483,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - **题录**：The effects of image misregistration on the accuracy of remotely sensed change detection，*IEEE TGRS* 36(5):1566–1577，doi:10.1109/36.718860。
 - **[事实]（摘要）**：要使变化检测误差 < 10%，需要配准误差 < 1/5 px。
 - **影响 [推断]**：定量说明 1–3 px 错位远超可忽略范围。
-- **全文**：无，仅摘要。**等级 B**。
+- **全文**：无，仅摘要。**等级 C**。
 
 **B7-2 Bovolo, Bruzzone, Marchesi 2009**
 - **题录**：Analysis and adaptive estimation of the registration noise distribution in multitemporal VHR images，*IEEE TGRS* 47(8):2658–2671，doi:10.1109/TGRS.2009.2017014。
@@ -481,13 +491,13 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 配准噪声集中在边界和细节处，在更粗的尺度上消失；
   - 真实变化随尺度变化缓慢。
 - **影响 [推断]**：1–4 px 缺陷在粗尺度上同样消失，所以多尺度区分法**不适用**于本任务。只取"配准噪声集中在边缘"这一结论，可用来支持按梯度或 S 分层的门限（A-L2）。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **B7-3 Bruzzone & Prieto 2000**
 - **题录**：Automatic analysis of the difference image for unsupervised change detection，*IEEE TGRS* 38(3):1171–1182，doi:10.1109/36.843009。
 - **[事实]**：用 EM 估计差分图的两类分布，得到贝叶斯门限，再用 MRF 加入空间上下文。
 - **影响 [推断]**：MRF 的平滑倾向会删除孤立的 1 px 缺陷；EM 的两类分布在缺陷占比极小时难以估计。不推荐作为主路线。
-- **全文**：有。**等级 A**。
+- **全文**：有（版本未记录）。**等级 A**。
 
 **旁证**：LCRA（A-L1）原本即遥感方法；Townshend 1992 为 E1 [1]。
 
@@ -508,42 +518,42 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 
 | 编号 | 文献 | 线 | 方向 | 输入可映射 | 1–3 px 错位 | 1–4 px 缺陷 | 全文 | 等级 |
 |---|---|---|---|---|---|---|---|---|
-| A-B1 | Hiroi 1994 | A 向后 | 亚像素配准 | G 预处理 | 改善（全局） | 中性 | 仅摘要 | B |
-| A-B2 | Hiroi 2002 | A 向后 | 局部配准 | G 预处理 | 改善（局部） | 中性 | 仅摘要 | B |
-| A-B3 | Xie 2000 | A 向后 | 自生成模板 | 替代 G | 无错位，限周期图案 | 可 | 仅摘要 | B |
-| A-B4 | Guan 2003 | A 向后 | golden block | 替代 G | 同上 | 可 | 仅摘要 | B |
-| A-B5 | Onishi 2002 | A 向后 | 灰度形态容差 | I,G,S | r ≥ 错位时容忍 | r 大时吞缺陷 | 仅摘要 | B |
+| A-B1 | Hiroi 1994 | A 向后 | 亚像素配准 | G 预处理 | 改善（全局） | 中性 | 仅摘要 | C |
+| A-B2 | Hiroi 2002 | A 向后 | 局部配准 | G 预处理 | 改善（局部） | 中性 | 仅摘要 | C |
+| A-B3 | Xie 2000 | A 向后 | 自生成模板 | 替代 G | 无错位，限周期图案 | 可 | 仅摘要 | C |
+| A-B4 | Guan 2003 | A 向后 | golden block | 替代 G | 同上 | 可 | 仅摘要 | C |
+| A-B5 | Onishi 2002 | A 向后 | 灰度形态容差 | I,G,S | r ≥ 错位时容忍 | r 大时吞缺陷 | 仅摘要 | C |
 | A-B6 | Buades 2005 MMS | A 向后 | NL 权重 | I,G,S | 搜索窗吸收 | patch 稀释 | 有（预印本） | A |
-| A-B7 | Buades 2005 AVSS | A 向后 | 无运动估计 | I, 多 die | 同上 | 同上 | 仅摘要 | B |
+| A-B7 | Buades 2005 AVSS | A 向后 | 无运动估计 | I, 多 die | 同上 | 同上 | 仅摘要 | C |
 | A-B8 | Goldman 2004 | A 向后 | Mahalanobis SHT | I,G,S | 不处理 | 可 | 有 | A |
 | A-B9 | Radke 2005 | A 向后 | 综述/显著性检验 | I,G,S | 要求 < 1/5 px | 可 | 有（接受稿） | A |
-| A-B10 | Rosin 2002 | A 向后 | 门限 | S | 不处理 | 空间法存疑 | 期刊仅摘要 | B |
+| A-B10 | Rosin 2002 | A 向后 | 门限 | S | 不处理 | 空间法存疑 | 期刊仅摘要 | C |
 | A-B11 | Rosin 2003 | A 向后 | 全局门限评测 | d | 不处理 | 评测口径不符 | 有 | A |
-| A-B12 | Reed & Yu 1990 | A 向后 | CFAR/RX | I,G,S | 不处理 | 可 | 仅摘要 | B |
-| A-B13 | Dom 1995 | A 向后 | 综述 | — | — | — | 仅摘要 | B |
+| A-B12 | Reed & Yu 1990 | A 向后 | CFAR/RX | I,G,S | 不处理 | 可 | 仅摘要 | C |
+| A-B13 | Dom 1995 | A 向后 | 综述 | — | — | — | 仅摘要 | C |
 | A-F1 | Zontak 2009 SigPro (R3) | A 向前 | 多通道核 | I,G | 搜索窗 | Fig. 3 权衡 | 有 | A |
 | A-F2 | Zontak 2009 MLSP | A 向前 | 核检测 | I,G | 搜索窗 | 11×11 稀释 | 有 | A |
 | A-F3 | Ehret 2019 | A 向前 | NFA 门限 | I,G,S | 继承 Zontak | patch 稀释可量化 | 有（预印本） | A |
-| A-F4 | Tsai 2012 | A 向前 | 光流相异度 | I,G | 补偿 | 可能被流走 | 仅摘要 | B |
-| A-F5 | Kim & Yoo 2014 | A 向前 | 特征点匹配 | I,G | 不敏感 | 分辨率不足 | 仅摘要 | B |
-| A-F6 | Mishne 2013 (L19) | A 向前 | 扩散映射 | — | — | — | 仅摘要 | B |
-| A-F7 | Cai 2025 (R7) | A 向前 | 动态窗口 | — | — | — | 仅摘要 | B |
+| A-F4 | Tsai 2012 | A 向前 | 光流相异度 | I,G | 补偿 | 可能被流走 | 仅摘要 | C |
+| A-F5 | Kim & Yoo 2014 | A 向前 | 特征点匹配 | I,G | 不敏感 | 分辨率不足 | 仅摘要 | C |
+| A-F6 | Mishne 2013 (L19) | A 向前 | 扩散映射 | — | — | — | 仅摘要 | C |
+| A-F7 | Cai 2025 (R7) | A 向前 | 动态窗口 | — | — | — | 仅摘要 | C |
 | A-L1 | LCRA 2012 | A 横向 | min 包络 + 亚像素 | I,G,S | r = 1 显著改善，至 3 px 有仿真 | 孤立单像素已仿真；r 大时偶然匹配 | 有 | A |
-| A-L2 | Maeda 2013 | A 横向 | 分层门限 + 自参考 | I,G,S 直接对应 | 高 V 区自动提门限 | 分层门限：亚像素缺陷 14/16 | 有（扫描） | A |
-| A-L3 | Matsuyama 1990 | A 横向 | LPPM | I,G | ±1 px | 符号一致条件 | 仅摘要（1988 有全文） | B |
-| A-L4 | US10043265B2 | A 横向 | 几何均值 + 局部 Range | I,G,(R2) | 双参考抑制 | 逐像素无稀释 | 有 | A |
-| A-L5 | US11688055B2 | A 横向 | 白化 LRT + 罚分 | I,G,S | 罚分抑制边缘对 | 形状匹配聚能 | 有（部分） | A |
+| A-L2 | Maeda 2013 | A 横向 | 分层门限 + 自参考 | I,G,S 直接对应 | 高 V 区自动提门限 | 分层门限：亚像素缺陷 14/16 | pp. 325–331（扫描，2026-11-30 重读） | A |
+| A-L3 | Matsuyama 1990 | A 横向 | LPPM | I,G | ±1 px | 符号一致条件 | 仅摘要（1988 有全文） | C |
+| A-L4 | US10043265B2 | A 横向 | 几何均值 + 局部 Range | I,G,(R2) | 双参考抑制 | 逐像素无稀释 | 摘要＋Table 1–3，权利要求未读 | A（限 Table 1–3） |
+| A-L5 | US11688055B2 | A 横向 | 白化 LRT + 罚分 | I,G,S | 罚分抑制边缘对 | 形状匹配聚能 | 说明书相关段落＋权利要求 1–20 | A |
 | B1-1 | BH 1995 | B | FDR | z | 不处理 | 门限约 5σ | 有 | A |
 | B1-2 | Genovese 2002 | B | FDR 相关性 | z | 不处理 | — | 有 | A |
 | B1-3 | Grosjean 2009 | B | a contrario 斑点 | z | 环减偏置 | 1 px 最难（式 22） | 有（预印本） | A |
-| B1-4 | Rousseeuw 1993 | B | 鲁棒尺度 | S | — | — | 首页 | A |
-| B3-1 | Huttenlocher 1993 | B | Hausdorff | 二值 | 容忍 | — | 首页 | A |
+| B1-4 | Rousseeuw 1993 | B | 鲁棒尺度 | S | — | — | 首页 | C（仅首页） |
+| B3-1 | Huttenlocher 1993 | B | Hausdorff | 二值 | 容忍 | — | 首页 | C（仅首页） |
 | B4-1 | Foroosh 2002 | B | 相位相关 | G 预处理 | 改善 | 中性 | 有 | A |
 | B4-2 | Guizar 2008 | B | 亚像素 DFT | G 预处理 | 改善 | 中性 | 有 | A |
 | B5-1 | Farnebäck 2003 | B | 稠密位移 | G 预处理 | 改善 | 可能被吸收 | 有 | A |
-| B6-1 | Deshpande 1999 | B | max-median | z 后处理 | — | 小目标 | 仅摘要 | B |
-| B6-2 | Chen 2014 LCM | B | 局部对比 | z 后处理 | — | 小目标 | 仅摘要 | B |
-| B7-1 | Dai 1998 | B | 错位影响 | — | 定量要求 | — | 仅摘要 | B |
+| B6-1 | Deshpande 1999 | B | max-median | z 后处理 | — | 小目标 | 仅摘要 | C |
+| B6-2 | Chen 2014 LCM | B | 局部对比 | z 后处理 | — | 小目标 | 仅摘要 | C |
+| B7-1 | Dai 1998 | B | 错位影响 | — | 定量要求 | — | 仅摘要 | C |
 | B7-2 | Bovolo 2009 | B | 配准噪声 | 分层依据 | 边缘集中 | 多尺度法不适用 | 有 | A |
 | B7-3 | Bruzzone 2000 | B | EM + MRF | d | 不处理 | MRF 删孤点 | 有 | A |
 
@@ -554,18 +564,14 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - A 向前 7；
   - A 横向 6 条记录入 bib（LCRA、Maeda、Matsuyama 1988、Matsuyama 1990、2 件专利）；
   - B 线 13（B1 4、B3 1、B4 2、B5 1、B6 2、B7 3）。
-- 按等级（入 bib 的 40 条）：A 23（含锚点、2 件专利和 v1.2 新增的 Matsuyama 1988），B 17，C 0。`sources/refs_check.log`：PASS 40 / FAIL 0。
+- 按等级（入 bib 的 41 条，GROUP_RULE 第 3 节现行定义）：A 22（含锚点、2 件专利、v1.2 新增的 Matsuyama 1988 和 2026-11-30 新增的 Hamamatsu 2006；其中 US10043265B2 限 Table 1–3），B 0，C 19（仅摘要 17，仅首页 2：Rousseeuw 1993、Huttenlocher 1993）。更正（2026-11-30）：v1.2 按旧定义记为 40 条「A 23，B 17，C 0」，旧 B 即现行 C；本次新增 Hamamatsu 2006，并把仅首页的 2 条改 C。`sources/refs_check.log` 记的是 40 条时的结果（PASS 40 / FAIL 0），Hamamatsu 无 DOI，未进该脚本。
 
 ---
 
 ## 6. 未覆盖与未核实
 
-### 未核实（等级 C，不入 bib）
+### 题录未核实（不评等级，不入 bib）
 - Onishi 等 2003，IEICE Trans. Inf. & Syst. E86-D(11):1531–1545：出版方页面有验证码，题录未能核实。
-
-### 无 DOI、未入 bib（全文已读）
-- Matsuyama 1988 MVA'88 pp. 401–404。
-- R8 Hamamatsu 2006 APCNDT。
 
 ### 书目已核 Crossref，但未读到摘要或全文，未入 bib、未作方法分析
 
@@ -577,7 +583,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 | Kelly 1986（自适应检测，*IEEE TAES*） | 10.1109/TAES.1986.310745 | 未读 |
 | Horn & Schunck 1981（光流，*Artificial Intelligence*） | 10.1016/0004-3702(81)90024-2 | 无摘要或全文，删去 |
 
-### 仅摘要（等级 B，均已在上文标明）
+### 仅摘要（等级 C，均已在上文标明）
 - A 向后：Hiroi 1994、Hiroi 2002、Xie 2000、Guan 2003、Onishi 2002、Buades AVSS 2005、Rosin 2002（期刊版）、Reed & Yu 1990、Dom 1995。
 - A 向前：Tsai 2012、Kim & Yoo 2014、Mishne 2013、Cai 2025。
 - A 横向：Matsuyama 1990。
@@ -585,8 +591,9 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 
 ### 全文只部分阅读
 - Rousseeuw & Croux 1993、Huttenlocher 1993：扫描版，只看首页。
-- US11688055B2：未通读权利要求。
-- Maeda 2013：看图阅读，无 OCR。
+- US11688055B2：说明书只读相关段落（Summary、FIG. 2–4E，以及含 registration 的段落）；权利要求 1–20 已读（更正 2026-11-30，原写「未通读权利要求」，依据 R-002 literature-log 第 992、1652 行）。
+- US10043265B2：摘要加说明书 Table 1–3，权利要求未读（更正 2026-11-30）。
+- Maeda 2013：看图阅读，无 OCR；2026-11-30 重读 pp. 325–331，全部页面已读。
 
 ### 未覆盖方向
 - 光学 PSF 建模的严格匹配滤波（需要本任务的成像参数，留给 S3）。
@@ -640,3 +647,14 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - E11：A-L2 补注 Maeda p.330 正文（59/94 = 0.63 → 36/31 = 1.16）与 Fig. 12(f) 图注（35/28）不一致。论文研究员看 p.330 页面图像核实。
   - `refs.bib` 新增 `matsuyama1988precise`（无 DOI，URL 指向 MVA 官方 PDF）；`refs_check.py` 增加无 DOI 条目的 URL 检查（下载 PDF、首页含题名即 PASS）。
   - 勘误 E18（v1.2 文字修正，技术文档工程师 S4 报告，论文研究员确认）：A-L3 的“全文”行原写 1988“不入 bib”，与同节题录行和 refs.bib 矛盾，已改为入 bib、等级 A。
+- v1.3（2026-11-30，论文研究员，按 Waffle 对 `reviews-bib/r001-bib-check-v1.md` 的裁定）：
+  - §0 证据等级改用 GROUP_RULE 第 3 节现行定义，旧定义原文删去，注明已被第 3 节取代；仅摘要文献（17 条）由旧 B 改记 C，§5 汇总表与计数同步。
+  - A-B2 Hiroi 2002 等级改为 C（裁定 1）。
+  - A-L2 Maeda 2013：重新打开原文，2026-11-30 本次阅读 pp. 325–331（裁定 2）。
+  - A-L5 US11688055B2：阅读范围按 R-002 记录更新为说明书相关段落加权利要求 1–20（裁定 3）。
+  - A-L4 US10043265B2：阅读范围写为摘要加 Table 1–3，权利要求未读；Table 以外的转述标为未核实（裁定 4）。
+  - 全文版本：记录中查得到的补上（Theiler 作者版、Zontak 2009 SigPro 作者 PDF、Ehret arXiv v2），查不到的写「版本未记录」（裁定 5）。
+  - §6 删除「Matsuyama 1988 无 DOI、未入 bib」一条，A-L3 补 1988 阅读范围（裁定 6）。
+  - Huttenlocher 1993 只看首页，按 Waffle 2026-11-30 裁定改 C；Rousseeuw 1993 阅读范围相同，按同一理由改 C，待 Waffle 确认。
+  - A-L6 Hamamatsu 2006：按 Waffle 2026-11-30 新裁定补入两个 bib（键 `hamamatsu2006statistical`，无 DOI），2026-11-30 重读本地全文 8 页文字层；删去 §6「无 DOI、未入 bib」一条。
+  - 计数改为 41 条：A 22，B 0，C 19。

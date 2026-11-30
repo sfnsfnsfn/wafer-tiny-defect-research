@@ -1,10 +1,10 @@
 # R-001 · S1 基准文献（anchor）
 
 - 需求编号：R-001；阶段 S1；负责人：论文研究员
-- 版本：v1.1，2026-11-29（北京时间 UTC+8）。v1.1 按 assessment.md §8 勘误 E1–E3 修订，修订记录见 §8。
+- 版本：v1.2，2026-11-30（北京时间 UTC+8）。v1.1 按 assessment.md §8 勘误 E1–E3 修订；v1.2 按 2026-11-30 Waffle 裁定改用现行等级定义并更正阅读范围。修订记录见 §8。
 - 依据：`requests/R-001/requirement.md`、`anchor-candidates.md`、`source-review.md`（commit 87a5d66）
 - 核实方式：Crossref REST API 查 DOI 元数据，Google Patents 查专利号和法律状态，下载全文后用 pdftotext 抽取并对照原文。下载的全文和查询记录在 `research/R-001/sources/`。
-- 证据等级：**A** 表示 DOI 或专利号已查到且全文已读到相关段落；**B** 表示书目已核实，但全文未获取或未审读相关段落；**C** 表示只有资料转述，本轮没有核实。
+- 证据等级：以 GROUP_RULE 第 3 节为准。**A** 为全文中的原句或实验；**B** 为由全文作出的机制推理；**C** 为仅摘要或仅引文，未验证。更正（2026-11-30）：v1.1 及以前的等级定义已被 GROUP_RULE 第 3 节取代，原文已删去（见 git 历史）；§4 表中的等级已按现行定义改记，改动处注明。
 
 ## 1. 选定的基准文献
 
@@ -99,14 +99,14 @@ D(s)=\sum_{s'\in N_s}W(s,s').
 | 候选 | 核实到的书目 / 号码 | 和资料是否一致 | 全文 | 等级 | 与本任务的贴合度 |
 |---|---|---|---|---|---|
 | **1 R2** Zontak & Cohen | 见 §1 | 一致（补期号 2） | 作者 PDF | A | 高：参考比较 + 容忍错位；缺 Sigma、SEM 模态 |
-| **2 R8** Hamamatsu 等 2006 | 12th A-PCNDT, Auckland, 2006-11；**无 DOI**（CiteSeerX 10.1.1.216.4606 不是 DOI）；PDF https://www.ndt.net/article/apcndt2006/papers/28.pdf | 题名、作者一致。前田俊二的业绩表注明为“Short Abstract 査読”，即只评审了短摘要 | 已获取（4 页） | B（无 DOI） | 中高：暗场光学，逐像素 μ ± kσ；原文确认要用 swath 中多 Die 的差分，去掉最大和最小值，取 3×3 邻域（见 `sources/hamamatsu2006_apcndt.txt` 第 327–338 行）。只有一张 G 时只能借用思想 |
-| **3 PAT-14** US10043265B2 | 题名 *System, method and computer program product for identifying fabricated component defects using a local adaptive threshold*；KLA-Tencor Corp；发明人 Tong Huang、Xuguang Jiang、Yong Zhang；申请 2016-07-27，**授权 2018-08-07**，Google Patents 显示 Active，预计 2036-07-27 到期；同族 WO2017161132A1 存在 | 号码、申请人一致；资料里的题名是意译 | 说明书 HTML | A（号码与状态）/ 方法细节未逐段复核 | 中高：差分 → 候选 → 局部窗口阈值。摘要确认“阈值由候选点周围局部区域决定”，双参考图融合的细节未复核 |
+| **2 R8** Hamamatsu 等 2006 | 12th A-PCNDT, Auckland, 2006-11；**无 DOI**（CiteSeerX 10.1.1.216.4606 不是 DOI）；PDF https://www.ndt.net/article/apcndt2006/papers/28.pdf | 题名、作者一致。前田俊二的业绩表注明为“Short Abstract 査読”，即只评审了短摘要 | 已获取（4 页） | A（全文，无 DOI；旧记 B（无 DOI），2026-11-30 按现行定义改记。更正（2026-11-30）：「已获取（4 页）」与本地 `sources/hamamatsu2006_apcndt.pdf` 共 8 页不符，以本地文件为准；2026-11-30 重读全部 8 页文字层；按 Waffle 2026-11-30 裁定入两个 bib，键 `hamamatsu2006statistical`） | 中高：暗场光学，逐像素 μ ± kσ；原文确认要用 swath 中多 Die 的差分，去掉最大和最小值，取 3×3 邻域（见 `sources/hamamatsu2006_apcndt.txt` 第 327–338 行）。只有一张 G 时只能借用思想 |
+| **3 PAT-14** US10043265B2 | 题名 *System, method and computer program product for identifying fabricated component defects using a local adaptive threshold*；KLA-Tencor Corp；发明人 Tong Huang、Xuguang Jiang、Yong Zhang；申请 2016-07-27，**授权 2018-08-07**，Google Patents 显示 Active，预计 2036-07-27 到期；同族 WO2017161132A1 存在 | 号码、申请人一致；资料里的题名是意译 | 说明书 HTML | S1 阶段只读摘要，按现行定义为 C。更正（2026-11-30）：S2 起阅读范围为摘要加说明书 Table 1–3，权利要求未读，等级 A（限 Table 1–3），见 `routes.md` A-L4 | 中高：差分 → 候选 → 局部窗口阈值。摘要确认“阈值由候选点周围局部区域决定”，双参考图融合的细节未复核 |
 | **4 LCRA** Theiler & Wohlberg 2012 | IEEE TGRS 50(8):3107–3116, 2012-08, doi:10.1109/TGRS.2011.2179942 | 一致（Crossref 题名写作 *Coregistration*） | 作者版 PDF（brendt.wohlberg.net） | A | 中高：式 (2) 在半径 r 窗口内取最小异常度，确认为 \((2r+1)^2\) 个候选；非晶圆 |
-| **5 L14** Xie & Guan 2000 | MVA 12(3):149–156, doi:10.1007/s001380050133 | **作者写错**：应为 **Pin Xie、Sheng-Uei Guan**，资料写作“Xie, X., Guan, L.” | Springer 付费墙，未获取 | B | 中：只适合周期阵列 |
-| 备选 L03 Matsuyama 等 | 会议版：**Yukio** Matsuyama, H. Iwata, H. Kubota, Y. Nakagawa, *Precise Visual Inspection Algorithm for LSI Wafer Patterns Using Grayscale Image Comparison*, IAPR MVA'88, Tokyo, pp. 401–404（MVA 官方 PDF）。**另有期刊版**：*Precise Visual Inspection of LSI Wafer Patterns by Local Perturbation Pattern Matching Algorithm*, Systems and Computers in Japan 21(9):99–112, 1990, doi:10.1002/scj.4690210910 | **题名错**：资料写的 *Optical Wafer Inspection with Local Perturbation Tolerance* 查不到；作者名首字母也不对 | 会议版已获取；期刊版未获取 | 会议版 A，期刊版 B | 高（光学、局部扰动比较、0.3 μm @ 0.24 μm/px）。但原文针对 **<1 px** 错位，只做 ±1 px 的 8 方向平移加灰度平移，共 10 幅差图，正负号混合时输出 0，否则取最小绝对值。和 1–3 px 的残余差距较大 |
-| 备选 L10 Maeda 等 2013 | 精密工学会誌 79(4):325–331, doi:10.2493/jjspe.79.325；原题名 **背景別しきい値設定による Die-to-Golden Die 比較と画像内自己参照比較に基づく高感度複合欠陥検査**，英文题名 *Highly-Sensitive Combined Inspection Method for LSI Patterns Based on Die-to-Golden Die Comparison with Stratified Thresholding and Self-reference Comparison*；作者 前田俊二、酒井薫、浦野隆浩 | 资料里的英文题名是意译，已按 DOI 更正 | J-STAGE PDF 已获取，但正文是扫描图像，未做文字审读 | B | 待 S2：Die-to-Golden + 背景分层阈值，与本任务口径直接相关 |
+| **5 L14** Xie & Guan 2000 | MVA 12(3):149–156, doi:10.1007/s001380050133 | **作者写错**：应为 **Pin Xie、Sheng-Uei Guan**，资料写作“Xie, X., Guan, L.” | Springer 付费墙，未获取，仅摘要 | C（旧记 B） | 中：只适合周期阵列 |
+| 备选 L03 Matsuyama 等 | 会议版：**Yukio** Matsuyama, H. Iwata, H. Kubota, Y. Nakagawa, *Precise Visual Inspection Algorithm for LSI Wafer Patterns Using Grayscale Image Comparison*, IAPR MVA'88, Tokyo, pp. 401–404（MVA 官方 PDF）。**另有期刊版**：*Precise Visual Inspection of LSI Wafer Patterns by Local Perturbation Pattern Matching Algorithm*, Systems and Computers in Japan 21(9):99–112, 1990, doi:10.1002/scj.4690210910 | **题名错**：资料写的 *Optical Wafer Inspection with Local Perturbation Tolerance* 查不到；作者名首字母也不对 | 会议版已获取；期刊版未获取，仅摘要 | 会议版 A，期刊版 C（旧记 B） | 高（光学、局部扰动比较、0.3 μm @ 0.24 μm/px）。但原文针对 **<1 px** 错位，只做 ±1 px 的 8 方向平移加灰度平移，共 10 幅差图，正负号混合时输出 0，否则取最小绝对值。和 1–3 px 的残余差距较大 |
+| 备选 L10 Maeda 等 2013 | 精密工学会誌 79(4):325–331, doi:10.2493/jjspe.79.325；原题名 **背景別しきい値設定による Die-to-Golden Die 比較と画像内自己参照比較に基づく高感度複合欠陥検査**，英文题名 *Highly-Sensitive Combined Inspection Method for LSI Patterns Based on Die-to-Golden Die Comparison with Stratified Thresholding and Self-reference Comparison*；作者 前田俊二、酒井薫、浦野隆浩 | 资料里的英文题名是意译，已按 DOI 更正 | J-STAGE PDF 已获取，但正文是扫描图像，S1 未做文字审读 | S1 阶段按现行定义为 C（旧记 B）。更正（2026-11-30）：本次重读 pp. 325–331 页面图像，等级 A，见 `routes.md` A-L2 | 待 S2：Die-to-Golden + 背景分层阈值，与本任务口径直接相关 |
 | 备选 R3 Zontak & Cohen 2009 | Signal Processing 89(8):1511–1520, doi:10.1016/j.sigpro.2009.02.010 | 一致 | 作者 PDF（technion） | A（书目、全文） | 中：多通道 SEM 扩展，本任务是单通道 |
-| 备选 PAT-17 | US20220237758A1（公开 2022-07-28）与 US11688055B2（**授权 2023-06-27**，Active，预计 2041-09-17 到期）；Applied Materials Israel；发明人 Guy Shwartz、Ido Almog；题名 *Methods and systems for analysis of wafer scan data* | 一致 | 说明书 HTML | A（号码与状态） | 中：摘要确认是协方差 K 白化 + 缺陷核 s 的似然比近似；需要逐像素协方差，可能和 Sigma 语义对接，S2 再看 |
+| 备选 PAT-17 | US20220237758A1（公开 2022-07-28）与 US11688055B2（**授权 2023-06-27**，Active，预计 2041-09-17 到期）；Applied Materials Israel；发明人 Guy Shwartz、Ido Almog；题名 *Methods and systems for analysis of wafer scan data* | 一致 | 说明书 HTML | S1 阶段只读摘要，按现行定义为 C。更正（2026-11-30）：阅读范围现为说明书相关段落加权利要求 1–20，等级 A，见 `routes.md` A-L5 | 中：摘要确认是协方差 K 白化 + 缺陷核 s 的似然比近似；需要逐像素协方差，可能和 Sigma 语义对接，S2 再看 |
 
 ## 5. 为什么不选其他候选当基准
 
@@ -127,13 +127,14 @@ D(s)=\sum_{s'\in N_s}W(s,s').
 ## 7. 未核实与未完成
 
 - Xie & Guan 2000 和 Matsuyama 1990 期刊版的全文没有拿到（付费墙），只核实了书目。
-- Maeda 2013 的 PDF 是扫描件，没有 OCR；v1.1 按页面图像核对了 pp. 327–330 的勘误相关段落，其余页没有逐段审读。
-- 两件专利只核对了号码、权利人、日期、法律状态和摘要，说明书技术流程没有逐段复核，D2 的转述仍按资料原样对待。
+- Maeda 2013 的 PDF 是扫描件，没有 OCR；v1.1 按页面图像核对了 pp. 327–330 的勘误相关段落，其余页没有逐段审读。更正（2026-11-30）：论文研究员已重新打开本地 PDF，按页面图像逐页阅读 pp. 325–331，p.326 式 (1) 已核对，见 `routes.md` A-L2。
+- 两件专利只核对了号码、权利人、日期、法律状态和摘要，说明书技术流程没有逐段复核，D2 的转述仍按资料原样对待。更正（2026-11-30）：此条只反映 S1 阶段。现行阅读范围为：US10043265B2 摘要加说明书 Table 1–3，权利要求未读；US11688055B2 说明书相关段落加权利要求 1–20（依据 `research/R-002/literature-log.md` 第 992、1652 行）。见 `routes.md` A-L4、A-L5。
 - §3.3 的 0.86 权重是论文研究员的粗估，只用来说明量级，不是实验结果。
 - 法律状态是 Google Patents 2026-11-29 页面的显示，不构成法律意见。
 
 ## 8. 修订记录
 
+- v1.2（2026-11-30）：论文研究员按 Waffle 对 `reviews-bib/r001-bib-check-v1.md` 的裁定修订：证据等级改用 GROUP_RULE 第 3 节定义，§4 表等级按现行定义改记；§7 Maeda 2013 与两件专利的阅读范围加更正说明。旧等级定义原文删去，注明已被第 3 节取代。Hamamatsu 2006 按 Waffle 2026-11-30 新裁定入 bib，页数更正为 8 页。
 - v1.1（2026-11-29）：按数学专家 `assessment.md` §8 勘误，论文研究员对照 `sources/zontak2010_mva` 原文核对后修订。
   - E1：实验参数改为“图 8：ε=0.04、81×81；图 9：ε=0.03、151×151”，两组 patch 都是 13×13（p.139 图注）。
   - E2：§3.3 注明 [0,1] 灰度范围是假设，原文未说明。
