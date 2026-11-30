@@ -3,7 +3,7 @@
 分工：「位置误差处理」由论文研究员负责，「不变特征」由算法工程师负责，「检测与阈值」由数学专家负责，「机制核对」由数学专家负责。
 约束：只做文献调研；不编造 DOI、专利号或数字；没读到全文的标「仅摘要」，未核实的标「未验证」；不考虑深度学习；方法要能只用 I、G、S 各一张图成立。
 
-- 日志版本：v0.18，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
+- 日志版本：v0.19，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
 - 修订记录：
   - v0.1（2026-11-29）：论文研究员 写入「位置误差处理」第 1 批（LCRA 系列、共位移、Tangent Distance/LK、配准不确定性；提交 `1141611`）。
   - v0.2（2026-11-29）：数学专家 补写「位置误差处理」批次 1 的机制核对（提交 `cf98523`）。
@@ -23,6 +23,7 @@
   - v0.16（2026-11-30）：算法工程师 在 US 2006/0222233 A1 授权关系核读之后、数学专家机制核对之前，追加「两条美国公开文本著录补记」（US 2006/0222233 A1 与 US 2012/0155740 A1 的题名、发明人全名、申请人/受让人、公开日、申请号与可打开链接，供 bib 键 sugihara2006us20060222233、samsung2012us20120155740 同步）。只追加，不改他人原文与对照表 v1.9。已有编号只引用、不重录。
   - v0.17（2026-11-30）：论文研究员 补读 US 6,587,581 B1（P10-e）权利要求 21、44 与说明书 FIG. 6b 相关段（Google Patents），P10-e 本发明做法改为「校正量不超过预设上限（封顶校正）」并逐字摘录原文，阅读范围同步补全；总表底稿 P10-e 行同步。证据等级仍为 B，结论不变。
   - v0.18（2026-11-30）：论文研究员 按 Waffle 裁定，把 US 6,587,581 B1（P10-e）的阅读范围收为本次逐字核过的部分，并在题录表阅读栏、本发明做法段、总表底稿行三处统一为同一写法；本次逐字重读了摘要、权利要求 1–5、21、22、27、44、45、背景段全文、发明内容中关于校正上限的一句、说明书 FIG. 6a/6b 相关段。背景段只有已有技术（简单差分「large differential value is regarded as a defect」、差分极性比较、LPPM）的判定与亮度容忍，没有本发明的判定规则或校正上限。R-002 bib `matsuyama2003visual` note 同步为同一写法。证据等级仍为 B，结论不变。
+  - v0.19（2026-11-30）：论文研究员 按 Waffle 裁定，P3-d、P3-f 题录表阅读栏写明所据版本：P3-d 据 arXiv v3（arXiv:1401.2529v3），P3-f 据 CMU RI 存档版（首页标“To Appear in the International Journal of Computer Vision”的预印本，PDF 上未见技术报告编号），两篇期刊版均未对读。R-002 bib `vural2014analysis`、`baker2004lucas` 的 note 同步为同一写法。数学专家维护的机制对照表 P3 行等级栏「P3-a/d/e/f 全文」未改。结论与等级不变。
 
 
 ## 位置误差处理（论文研究员）
@@ -77,9 +78,9 @@
 | P3-a | Simard, P., LeCun, Y., Denker, J. S. (1993). Efficient Pattern Recognition Using a New Transformation Distance. *Advances in Neural Information Processing Systems 5 (NIPS 1992)*, pp. 50–58. 无 DOI；NeurIPS 官方 PDF 首页题名与作者已核 | 全文 |
 | P3-b | Simard, P. Y., LeCun, Y. A., Denker, J. S., Victorri, B. (1998). Transformation Invariance in Pattern Recognition — Tangent Distance and Tangent Propagation. *LNCS* 1524 (Neural Networks: Tricks of the Trade), pp. 239–274. DOI 10.1007/3-540-49430-8_13（Crossref 已核；2012 年第二版重印为 DOI 10.1007/978-3-642-35289-8_17，pp. 235–269） | 仅题录 |
 | P3-c | Simard, P. Y., Le Cun, Y. A., Denker, J. S., Victorri, B. (2000). Transformation invariance in pattern recognition: Tangent distance and propagation. *Int. J. Imaging Syst. Technol.* 11(3), 181–197. DOI 10.1002/1098-1098(2000)11:3<181::AID-IMA1003>3.0.CO;2-E（Crossref 已核） | 仅题录（作者主页 PDF 连接失败） |
-| P3-d | Vural, E., Frossard, P. (2014). Analysis of Image Registration with Tangent Distance. *SIAM J. Imaging Sci.* 7(4), 2860–2915. DOI 10.1137/140974559（Crossref 已核） | 全文（arXiv:1401.2529v3，预印本题名为 *A Study of Image Analysis with Tangent Distance*，与期刊版题名不同） |
+| P3-d | Vural, E., Frossard, P. (2014). Analysis of Image Registration with Tangent Distance. *SIAM J. Imaging Sci.* 7(4), 2860–2915. DOI 10.1137/140974559（Crossref 已核） | 全文，据 arXiv v3（arXiv:1401.2529v3，预印本题名为 A Study of Image Analysis with Tangent Distance，与期刊版题名不同）；期刊版未对读 |
 | P3-e | Lucas, B. D., Kanade, T. (1981). An Iterative Image Registration Technique with an Application to Stereo Vision. *Proc. IJCAI-81*, pp. 674–679. 无 DOI；IJCAI 官方 PDF | 全文 |
-| P3-f | Baker, S., Matthews, I. (2004). Lucas-Kanade 20 Years On: A Unifying Framework. *IJCV* 56(3), 221–255. DOI 10.1023/B:VISI.0000011205.11775.FD（Crossref 已核） | 全文（CMU RI 存档版） |
+| P3-f | Baker, S., Matthews, I. (2004). Lucas-Kanade 20 Years On: A Unifying Framework. *IJCV* 56(3), 221–255. DOI 10.1023/B:VISI.0000011205.11775.FD（Crossref 已核） | 全文，据 CMU RI 存档版（首页标“To Appear in the International Journal of Computer Vision”的预印本，54 页；PDF 上未见技术报告编号）；期刊版未对读 |
 
 更正：用户资料残余配准稿 [7] 只写“SIAM Journal on Imaging Sciences”，缺卷期页。已补为 7(4), 2860–2915。
 
