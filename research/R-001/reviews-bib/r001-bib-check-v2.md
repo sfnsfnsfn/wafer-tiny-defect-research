@@ -180,7 +180,7 @@ Hamamatsu 2006 在正文中没有出现，正文不需要因它改动；第 9 �
 6. `make_refs_bib.py` 仍按旧格式生成 note，重新运行会覆盖两份 bib 的本次改动；不在本次授权范围，未改。`impl_review.md` 未排查。
 7. Hamamatsu 2006：记录「4 页」与本地 8 页不符的原因查不到；ndt.net 链接本次返回 403，未复查在线版本是否与本地文件相同。
 8. Onishi 等 2003 IEICE 扩展版（归类总表第 13 种名称栏）：出版方页面有验证码，题录仍未核实，未入 bib。
-9. `sources/refs_check.log` 只覆盖原 40 条（PASS 40），Hamamatsu 无 DOI，没有进该脚本，也没有重跑。
+9. `sources/refs_check.log` 只覆盖原 40 条（PASS 40），Hamamatsu 无 DOI，没有进该脚本，也没有重跑。按 Waffle 2026-11-30 裁定不重跑：**这份日志反映的是 v1 报告（`40fbd75`）时的状态**，不反映 `70ca011` 及以后 bib 的改动。
 
 ## 4. 自查（GROUP_RULE 第 3、6、7 节）
 
@@ -260,3 +260,11 @@ Hamamatsu 2006 在正文中没有出现，正文不需要因它改动；第 9 �
 4. Rousseeuw 1993 按同理改 C，请确认（见补充裁定 C 一节）。
 5. Hamamatsu 2006 页数记录「4 页」与本地 8 页不符，已按本地文件更正，请确认。
 
+### Waffle 裁定结果（2026-11-30）
+
+1. 第 29 种不进 bib，出处栏和正文写「评估中提出，无文献出处」，归入未验证甲。其余 39 行仍须有 bib 条目。
+2. 第 13 种删去 Onishi 2003，只保留 2002 版（`onishi2002pattern`）。
+3. Keys 1981 和 Ponomarenko 不进 bib，确认。
+4. Rousseeuw 1993 改为 C，同意。
+5. Hamamatsu 2006 按本地 PDF 更正为 8 页，同意；原「4 页」作废。
+6. `make_refs_bib.py` 不保留（由算法工程师查引用后处理），bib 今后手工维护。
