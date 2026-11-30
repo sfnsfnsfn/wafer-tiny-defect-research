@@ -1,0 +1,10 @@
+# 提交: ef12a7575528b4eb25ee660cf6e9a3b0d46acbe5
+# 时间: 2026-11-30 11:47:24 +0800
+# Python 3.13.5 | numpy 2.5.5 | scipy 1.18.1
+# 平台: Linux x86_64；CPU 数: 8
+# 工作目录（临时）: 输出写入临时目录，脚本按仓库内路径调用
+# 命令: (cd <临时目录> && python3 research/R-001/assessment_calc/calc_05_s_floor.py)
+## 脚本标准输出与标准错误
+## 退出码: 0；用时 25 s
+## 与仓库内已有输出逐字节比较
+calc_05_s_floor.out.txt: 逐字节相同（重跑 sha256 4d347b1e3454eef9cfe99b55d86d03610fc405e4b2f3107056fab493e2b6f277；仓库 sha256 4d347b1e3454eef9cfe99b55d86d03610fc405e4b2f3107056fab493e2b6f277；重跑 3309 字节）
