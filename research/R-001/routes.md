@@ -212,7 +212,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - 注：脚注 1 的「above 0.95」与 Algorithm 1 的「log(J_s) < τ」方向如何对应，原文未写（全文 normaliz 1 处、0.95 1 处，均在此脚注）。
 - **映射**：多通道 SEM 联合核权重。若本任务只有单通道 I，可只取其单通道形式。
 - **影响 [推断]**：Fig. 3 是"最小值包络邻域 r 与 1–4 px 缺陷检出"之间权衡的直接实证，支持 §0 的"吞缺陷"判断。
-- **全文**：有（作者 PDF，technion，见 `anchor.md` §4）。**等级 A**。
+- **全文**：有（Elsevier ARTICLE IN PRESS 版，本地 `sources/zontak2009_sigpro.pdf`，首页印「ARTICLE IN PRESS」，PDF Creator 为 Elsevier）。**等级 A**。
 
 ### A-F2 Zontak & Cohen 2009（MLSP）
 - **题录**：Kernel-based detection of defects on semiconductor wafers，*IEEE MLSP 2009*，pp. 1–6，doi:10.1109/MLSP.2009.5306256。
@@ -503,7 +503,7 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
   - p.2666 §V（式 (9) 后）：T “can be retrieved either manually or in an automatic way through one of the algorithms proposed in the literature [21], [22]”；p.2666 §VI：“a proper threshold value T on the magnitude variable was retrieved according to a trial-and-error procedure.”
   - p.2667 §VI：“such a distribution was thresholded, and the direction intervals in Ac, where p̂RN(ϑ|ρ ≥ T) was higher than a given threshold, were recognized as dominated from RN. Then, the RN maps were derived on the basis of the results obtained by thresholding p̂RN(ϑ|ρ ≥ T)”。
 - **影响 [推断]**：1–4 px 缺陷在粗尺度上同样消失，所以多尺度区分法**不适用**于本任务。只取"配准噪声集中在边缘"这一结论，可用来支持按梯度或 S 分层的门限（A-L2）。
-- **全文**：有（版本未记录）。**等级 A**。
+- **全文**：有（IEEE Xplore 版，本地 `sources/bovolo2009_tgrs.pdf`，页脚印「Downloaded … from IEEE Xplore」）。**等级 A**。
 
 **B7-3 Bruzzone & Prieto 2000**
 - **题录**：Automatic analysis of the difference image for unsupervised change detection，*IEEE TGRS* 38(3):1171–1182，doi:10.1109/36.843009。
@@ -682,3 +682,4 @@ Zontak 2009 SigPro 的 Fig. 3（p.1513）给出了这个权衡的直接图示，
 - 2026-11-30（论文研究员，按 Waffle 11:46 裁定第 5 项）：A-B12 Reed & Yu 1990「全文」行补「Academia.edu 有第三方上传的 PDF，来源不合规，未使用」。等级不变。
 - 2026-11-30（论文研究员，按 Waffle 11:46 裁定第 1 项）：A-B12 映射行「可做多通道 RX」改为「可做多通道 CFAR 检验」，[事实] 行删去「RX 检测器」名称一句，摘要里没有的名称不再使用；同一行「单通道退化为局部 z 检验」待 Waffle 与数学专家定，未动。
 - 2026-11-30（论文研究员）：A-F1 注中检索计数 normaliz 由 2 处改为 1 处（pdftotext 全文复核：normalized 1 处）。
+- 2026-11-30（论文研究员，按 Waffle 11:52 裁定第 4 项）：A-F1 Zontak 2009 SigPro 全文版本由「作者 PDF，technion」改为「Elsevier ARTICLE IN PRESS 版」，B7-2 Bovolo 2009 由「版本未记录」改为「IEEE Xplore 版」，均按本地文件首页与页脚确认；两份 R-001 bib 的 note 同步。
