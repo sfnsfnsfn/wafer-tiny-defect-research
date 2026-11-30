@@ -30,7 +30,7 @@ abstract: |
 | 2 | [局部摄动图案匹配（LPPM，本田等 2011 年文式 (10)）](#sec-lppm) | 计算检测图像素到参考图 $\Delta$ 邻域内灰度区间 $[\min I_2,\max I_2]$ 的有符号距离，落在区间内就不出差分 | 先做亚像素对齐和亮度匹配；容忍 $\Delta$ 以内的错位 | 到邻域灰度区间的距离作为差分 | 有条件可用：加大 $\Delta$ 与保住缺陷冲突 | A；推到本任务尺寸的判断未验证 |
 | 3 | [局部摄动匹配（Matsuyama 等 1988 年会议论文；1989 年日文期刊版、1990 年英文期刊版）](#sec-matsuyama) | 把存储图像沿 8 个方向各平移 ±1 px 得到多幅差图像，按差图像极性随平移方向变化、缺陷处符号不变的规则消去未匹配区；另加有范围的 ±α 灰度摄动 | 「小于 1 像素」的错位 | 多幅差图像的极性规则 | 有条件可用：按原设计（8 个方向各 ±1 px）不能当作覆盖 1–3 px 残余的方案 | A |
 | 4 | [亮度、畸变校正后比较（US 6,587,581 B1）](#sec-pos-bright-distort) | 先作亮度校正（校正量不超过预设上限（封顶校正）），再作畸变校正，然后比较 | 用于比较前先做亮度校正和畸变校正的场合。亮度方面是校正量不超过预设上限的封顶校正，不是亮度不变；平移方面不是平移不变，而是显式做畸变校正 | 校正后比较；比较的具体判定在阅读范围（摘要；权利要求 1–5、21、22、27、44、45；背景段（Background of the Invention，含 Field of the Invention 与 Description of Related Art）；发明内容（Summary of the Invention）中关于校正上限的一句；说明书 FIG. 6a/6b 相关段（Google Patents，2026-11-30 逐字核对））内未见 | 有条件可用：作 LPPM 使用条件的背景 | B（摘要；权利要求 1–5、21、22、27、44、45；背景段（Background of the Invention，含 Field of the Invention 与 Description of Related Art）；发明内容（Summary of the Invention）中关于校正上限的一句；说明书 FIG. 6a/6b 相关段（Google Patents，2026-11-30 逐字核对）） |
-| 5 | [对向斜向 SEM 图（斜方图）差和后作局部摄动差分（US 7,181,060 B2）](#sec-pos-diag-lppm) | 把两幅对向斜向（日文称「斜方」）SEM 图先做差和与和，提高信噪比，再分别做局部摄动差分 | 用于在对向斜向 SEM 图（斜方图）差和之后再做局部摄动差分的场合。亮度方面需另行校正；平移方面由局部摄动差分容忍局部错位 | 比较步骤即局部摄动差分；局部摄动差分之后的判定未验证 | 有条件可用：LPPM 变体，主要贡献在信噪比 | B（摘要、权利要求 1、FIG. 3–5 相关段落） |
+| 5 | [对向斜向 SEM 图（斜方图）做差与和后作局部摄动差分（US 7,181,060 B2）](#sec-pos-diag-lppm) | 把两幅对向斜向（日文称「斜方」）SEM 图先做差与和，提高信噪比，再分别做局部摄动差分 | 用于在对向斜向 SEM 图（斜方图）做差与和后作局部摄动差分的场合。亮度方面需另行校正；平移方面由局部摄动差分容忍局部错位 | 比较步骤即局部摄动差分；比较结果不同的区域判为缺陷 [@honda2007defect]；具体阈值在阅读范围（摘要、权利要求 1、说明书 FIG. 3–5 相关段落（Google Patents））内未见 | 有条件可用：LPPM 变体，主要贡献在信噪比 | B（摘要、权利要求 1、FIG. 3–5 相关段落） |
 | 6 | [块级局部最小差异（US 4,579,455 A）](#sec-kla-block) | 以 $3\times 3$ 块为比较单元，在固定 $\pm 2$ px 整数平移上取误差平方和最小 | 残余错位在 $\pm 2$ px 以内 | 块的最小误差平方和与判据比较 | 有条件可用：$\pm 2$ px 以内 | A / B |
 | 7 | [视场内找同色像素（Levy，US 4,247,203 A）](#sec-pos-levy) | 跟踪对位，加 $8\times 8$ 视场内找同色像素 | 用于在跟踪对位之后、在 $8\times 8$ 视场内寻找同色像素的场合。亮度方面依赖三值化阈值；三值化不适用于约 20 DN 的灰度缺陷 | 视场内「某处有同色像素 / 同方向过渡」 | 有条件可用：与 US 4,579,455 A 同类的早期出处 | B（已读说明书） |
 | 8 | [对位后亚像素局部最小误差（Specht，US 4,805,123 A）](#sec-pos-specht) | 对位后再做亚像素局部最小误差 | 用于对位之后再做亚像素局部最小误差的场合。亮度方面不是不变的（采用 SSD）；作用范围为亚像素 | $15\times 15$ SSD 加抛物面；检测器窗口为 $5\times 5$，在 25 个亚像素位移（$\pm 2/3$ px）上取最小误差 | 有条件可用：与 US 4,579,455 A 同类，范围为亚像素 | B（说明书相关段落；1998-10-13 再审 B1 的权利要求未读） |
@@ -216,19 +216,19 @@ SLCRA 的不对称可以用更短的合成序列说明。设 $r=1$，$G=(0,0,80,
 
 结论为有条件可用：作 LPPM 使用条件的背景。亮度校正为校正量不超过预设上限（封顶校正）。权利要求 21 原文为 “wherein a limit value for an amount of correcting brightness levels is furnished in advance, and said correcting brightness levels step is performed not to exceed said limit value.”；权利要求 44 原文为 “wherein a limit value for an amount of brightness correction is furnished in advance, and said brightness correction is performed not to exceed said limit value.”。证据等级为 B（摘要；权利要求 1–5、21、22、27、44、45；背景段（Background of the Invention，含 Field of the Invention 与 Description of Related Art）；发明内容（Summary of the Invention）中关于校正上限的一句；说明书 FIG. 6a/6b 相关段（Google Patents，2026-11-30 逐字核对））。
 
-### 对向斜向 SEM 图（斜方图）差和后作局部摄动差分（US 7,181,060 B2） {#sec-pos-diag-lppm}
+### 对向斜向 SEM 图（斜方图）做差与和后作局部摄动差分（US 7,181,060 B2） {#sec-pos-diag-lppm}
 
 #### 原理 {.unnumbered}
 
-把两幅对向斜向（日文称「斜方」）SEM 图先做差和与和，提高信噪比，再分别做局部摄动差分 [@honda2007defect]。
+把两幅对向斜向（日文称「斜方」）SEM 图先做差与和，提高信噪比，再分别做局部摄动差分 [@honda2007defect]。
 
 #### 适用场景 {.unnumbered}
 
-用于在对向斜向 SEM 图（斜方图）差和之后再做局部摄动差分的场合。亮度方面需另行校正；平移方面由局部摄动差分容忍局部错位。
+用于在对向斜向 SEM 图（斜方图）做差与和后作局部摄动差分的场合。亮度方面需另行校正；平移方面由局部摄动差分容忍局部错位。
 
 #### 检测逻辑 {.unnumbered}
 
-比较步骤即局部摄动差分，局部摄动差分之后的判定未验证。原文称噪声使摄动差分信号下降。
+比较步骤即局部摄动差分。比较结果不同的区域判为缺陷 [@honda2007defect]；具体阈值在阅读范围（摘要、权利要求 1、说明书 FIG. 3–5 相关段落（Google Patents））内未见。原文称噪声使摄动差分信号下降。
 
 #### 可行性与证据 {.unnumbered}
 
