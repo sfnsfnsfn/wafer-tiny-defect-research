@@ -11,7 +11,7 @@
 
 正式文档在 html 目录。每次推送到 main 后，GitHub Actions 会把这个目录发布为 [资料网站](https://sfnsfnsfn.github.io/wafer-tiny-defect-research/)。
 
-- [超小晶圆缺陷的参考图比较检测](https://sfnsfnsfn.github.io/wafer-tiny-defect-research/r001-reference-comparison-detection.html)：由一张待测图、一张 Golden 图和一张 Sigma 图生成缺陷掩膜，并用统计检验容忍配准错位。已通过审稿，资料日期 2026-11-29，仓库文件为 [r001-reference-comparison-detection.html](html/r001-reference-comparison-detection.html)。
+- [超小晶圆缺陷的参考图比较检测：算法可行性总览](https://sfnsfnsfn.github.io/wafer-tiny-defect-research/r001-reference-comparison-detection.html)：由一张待测图、一张 Golden 图和一张 Sigma 图生成缺陷掩膜，并用统计检验容忍配准错位。v5，审稿结论为「通过」（[review-v7.md](../../blob/research-workspace/reviews/R-001/review-v7.md)）。资料日期 2026-11-30，仓库文件为 [r001-reference-comparison-detection.html](html/r001-reference-comparison-detection.html)。
 - [超小晶圆缺陷参考比对检测：算法可行性总览](https://sfnsfnsfn.github.io/wafer-tiny-defect-research/r002-feasibility-overview.html)：v7，审稿结论为「通过」（[review-v7.md](../../blob/research-workspace/reviews/R-002/review-v7.md)）。资料日期 2026-11-30，仓库文件为 [r002-feasibility-overview.html](html/r002-feasibility-overview.html)。
 
 ## 用户提供的资料
