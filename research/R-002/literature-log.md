@@ -3,7 +3,7 @@
 分工：「位置误差处理」由论文研究员负责，「不变特征」由算法工程师负责，「检测与阈值」由数学专家负责，「机制核对」由数学专家负责。
 约束：只做文献调研；不编造 DOI、专利号或数字；没读到全文的标「仅摘要」，未核实的标「未验证」；不考虑深度学习；方法要能只用 I、G、S 各一张图成立。
 
-- 日志版本：v0.19，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
+- 日志版本：v0.20，2026-11-30（北京时间 UTC+8）。各节由对应负责人追加，不改他人已写内容。
 - 修订记录：
   - v0.1（2026-11-29）：论文研究员 写入「位置误差处理」第 1 批（LCRA 系列、共位移、Tangent Distance/LK、配准不确定性；提交 `1141611`）。
   - v0.2（2026-11-29）：数学专家 补写「位置误差处理」批次 1 的机制核对（提交 `cf98523`）。
@@ -24,6 +24,7 @@
   - v0.17（2026-11-30）：论文研究员 补读 US 6,587,581 B1（P10-e）权利要求 21、44 与说明书 FIG. 6b 相关段（Google Patents），P10-e 本发明做法改为「校正量不超过预设上限（封顶校正）」并逐字摘录原文，阅读范围同步补全；总表底稿 P10-e 行同步。证据等级仍为 B，结论不变。
   - v0.18（2026-11-30）：论文研究员 按 Waffle 裁定，把 US 6,587,581 B1（P10-e）的阅读范围收为本次逐字核过的部分，并在题录表阅读栏、本发明做法段、总表底稿行三处统一为同一写法；本次逐字重读了摘要、权利要求 1–5、21、22、27、44、45、背景段全文、发明内容中关于校正上限的一句、说明书 FIG. 6a/6b 相关段。背景段只有已有技术（简单差分「large differential value is regarded as a defect」、差分极性比较、LPPM）的判定与亮度容忍，没有本发明的判定规则或校正上限。R-002 bib `matsuyama2003visual` note 同步为同一写法。证据等级仍为 B，结论不变。
   - v0.19（2026-11-30）：论文研究员 按 Waffle 裁定，P3-d、P3-f 题录表阅读栏写明所据版本：P3-d 据 arXiv v3（arXiv:1401.2529v3），P3-f 据 CMU RI 存档版（首页标“To Appear in the International Journal of Computer Vision”的预印本，PDF 上未见技术报告编号），两篇期刊版均未对读。R-002 bib `vural2014analysis`、`baker2004lucas` 的 note 同步为同一写法。数学专家维护的机制对照表 P3 行等级栏「P3-a/d/e/f 全文」未改。结论与等级不变。
+  - v0.20（2026-11-30）：论文研究员 按 Waffle 裁定，P10-f（US 7,181,060 B2）本发明做法补摘录 Google Patents 摘要中的判定原句（“Regions differing in comparison results are detected as defects.”，2026-11-30 逐字核对），并把「先做差和与和」改为「先做差与和」（摘要原文为 subtraction and addition）。摘要原本就在阅读范围内，阅读范围不变，bib note 不动。结论与等级不变。
 
 
 ## 位置误差处理（论文研究员）
@@ -671,7 +672,8 @@
   - 说明书对 LPPM 的操作性定义：以检测像素为中心取一个固定区域作为局部摂動区域，**区域内与检测像素灰度最接近的参考像素**，被定为该检测像素的对应参考像素（FIG. 5）。这与 P9-b 式 (10) 的“到 [min, max] 区间的距离”在单通道下是一回事（机制推理）。
   - 局限（FIG. 5 段落）：区域内噪声的最大值与最小值之差变大时，局部摂動差分信号 ΔA−ΔB 变小。原文结论是，噪声对局部摂動差分的影响通常表现为信号强度下降。
   - 本发明的做法：
-    - 把两幅对向斜方（perspective）SEM 图先做差和与和，提高信噪比，再分别做局部摂動差分（FIG. 3 的 310–316）；
+    - 把两幅对向斜方（perspective）SEM 图先做差与和（摘要原文 “The images are subject to subtraction and addition.”），提高信噪比，再分别做局部摂動差分（FIG. 3 的 310–316）；
+    - 判定（Google Patents 摘要，2026-11-30 逐字核对）：比较结果不同的区域判为缺陷。摘要原文：“The images calculated and improved in signal-to-noise ratio respectively of a defect portion and a reference portion are compared with each other. Regions differing in comparison results are detected as defects.” 摘要、权利要求 1 与说明书 FIG. 3–5 相关段落均未给出具体阈值数值。
     - 错配校正用斜方图与非方向性电子图的混合图来求（权利要求 1）。
 - **P10-g（日立ハイテク，2021）**：
   - 背景（Google 机译）：
