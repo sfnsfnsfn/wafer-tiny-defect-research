@@ -1,10 +1,11 @@
 # R-002 原文摘录（复审对照）
 
-- 版本：v0.1（2026-11-30，北京时间 UTC+8）
+- 版本：v0.2（2026-11-30，北京时间 UTC+8）
 - 文件：`reviews/R-002/source-excerpts.md`
 
 ## 变更记录
 
+- v0.2（2026-11-30）：按裁定，将按旧方案总表或旧正文行号做的定位一律改为 bib 键加原文页码（或式号、图号）；正文位置改用现行 QMD 小节标签。摘录原文和判断不改。
 - v0.1（2026-11-30）：新增「Scharf–Friedlander 1994（算法工程师整理）」一节。
 
 ## Scharf–Friedlander 1994（算法工程师整理）
@@ -13,13 +14,13 @@
 
 所用文本为 IEEE Xplore PDF，期刊页 2146–2157，共 12 页。摘录按页面图面逐字照录，不只依赖文本抽取。向量、矩阵在原文中为粗斜体，这里用加粗表示；子空间用 ⟨ ⟩，与原文一致。
 
-正文行号依据 `research/R-002/drafts/r002-feasibility-overview.qmd` 在提交 `6a44709`（完整 `6a447090faeabc30b7450d499d8a2951d651d4c1`）中的文本。该提交已含审查意见 v1 的符号与措辞修改；与 Scharf 与 Friedlander 1994 年文有关的段落，行号与送审稿 `34a9a83` 相同。
+正文位置用现行稿 `research/R-002/drafts/r002-feasibility-overview.qmd` 的小节标签。原文位置用 bib 键 `scharf1994matched` 加原文页码、式号或图号。摘录所对照的正文版本为提交 `6a44709`（完整 `6a447090faeabc30b7450d499d8a2951d651d4c1`）；该提交已含审查意见 v1 的符号与措辞修改，与 Scharf 与 Friedlander 1994 年文有关的段落与送审稿 `34a9a83` 相同。
 
 本节只核这一篇。Kraut 与 Scharf 1999 年文、Kraut 等 2001 年文是另外的文献，正文已分别标「仅摘要」或按那两篇的全文引用，不在本节对照。
 
 判断用语：转写与原文一致 / 有差异 / 未核实。正文对晶圆场景的应用与外推，若不构成对原文的转写，另行说明，不记成「未核实」。本节所引公式和原句均已对照页面图面，没有需要标「未核实」的条目。
 
-### 1. 方案总表中的方法一行（第 35 行）
+### 1. 总表中的方法一行（@sec-summary 第 61 种，@sec-detect-msd；`scharf1994matched`，无对应原文页码）
 
 正文原句：
 
@@ -27,7 +28,7 @@
 
 判断：这是 @sec-detect-msd 的结论摘录，不是对某一条原文公式或原句的转写。机制判断见第 2–8 条。
 
-### 2. 方法概述、GLRT、CFAR 与 UMP-invariant（第 347 行）
+### 2. 方法概述、GLRT、CFAR 与 UMP-invariant（@sec-detect-msd；`scharf1994matched` 第 2146 页摘要与 §I，第 2154–2155 页）
 
 正文原句（@sec-detect-msd）：
 
@@ -51,7 +52,7 @@
 
 判断：转写与原文一致。「先投影掉干扰、再看剩余空间里落在信号方向上的能量」对应「null steering or interference rejecting processor followed by a matched subspace detector」；噪声方差未知时的比统计量即 §VIII 的 \(L_2\)（及 \(L_2-1\)）。「不变」所指的是原文的变换群（对 \(L_2\) 为 \(\mathcal{T}_4\)：在 ⟨G⟩ 中旋转，并对 \(\mathbf{y}\) 作非负尺度变换），原文没有把这种不变性说成图像的空间平移不变。正文在此处的限定与原文相符。
 
-### 3. 检测假设，式 (2.4)（第 349–354 行，{#eq-msd-hyp}）
+### 3. 检测假设，式 (2.4)（@eq-msd-hyp，@sec-detect-msd；`scharf1994matched` 第 2147 页式 (2.4)）
 
 正文写「原文式 (2.4)（第 2147 页）把检测问题写成」：
 
@@ -68,7 +69,7 @@ H_1:\ \mathbf{y}\sim\mathcal{N}[\mu\mathbf{H}\theta+\mathbf{S}\phi,\ \sigma^2 I]
 
 判断：有差异（仅记法）。页码、式号和假设内容与原文一致。原文用冒号记法 \(\mathbf{y}:\mathcal{N}[\cdot]\)，正文用 \(\mathbf{y}\sim\mathcal{N}[\cdot]\)；数学含义相同。
 
-### 4. 符号、投影与式 (4.3)、(4.4)、噪声估计的出处（第 356 行）
+### 4. 符号、投影与式 (4.3)、(4.4)、噪声估计的出处（@sec-detect-msd；`scharf1994matched` 式 (3.1) 第 2147 页，式 (3.4)–(3.6) 第 2148 页，式 (4.3)–(4.4) 第 2149 页，式 (7.2) 第 2153 页）
 
 正文原句（分段核对）：
 
@@ -129,7 +130,7 @@ H_1:\ \mathbf{y}\sim\mathcal{N}[\mu\mathbf{H}\theta+\mathbf{S}\phi,\ \sigma^2 I]
 
 其余关于满秩、线性无关但不正交、投影定义、式 (4.4) 再转入 §VIII 的子空间形式，均与原文一致。正文注明此处的 \(\mathbf{S}\) 不是 Sigma 图，是为避免与任务符号混淆，不是原文语句。
 
-### 5. CFAR 形式，式 (8.2)–(8.3)（第 358–364 行，{#eq-msd-cfar}）
+### 5. CFAR 形式，式 (8.2)–(8.3)（@eq-msd-cfar，@sec-detect-msd；`scharf1994matched` 第 2154 页式 (8.2)–(8.3)）
 
 正文公式：
 
@@ -163,7 +164,7 @@ L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\b
 - 「落在信号方向上的能量」是转述：原文更精确的对象是消掉 ⟨S⟩ 之后落在 ⟨G⟩=⟨\(P_{S}^{\perp}H\)⟩ 上的能量，不是未经投影的 ⟨H⟩。
 - 「正尺度变换」对应原文 「non-negatively scale \(\mathbf{y}\)」。尺度为零时 \(L_2\) 无定义，两种说法在可定义的范围内一致。
 
-### 6. 增益、偏置、平移和只用 \(I\)、\(G\)、\(S\)（第 366–368 行）
+### 6. 增益、偏置、平移和只用 \(I\)、\(G\)、\(S\)（@sec-detect-msd；`scharf1994matched` 尺度见第 2154–2155 页，偏置见第 2147 页 Example 1）
 
 正文原句：
 
@@ -182,7 +183,7 @@ L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\b
 
 判断：尺度不变与干扰子空间的写法与原文一致（正文自标为 A，可从上述原句直接读出）。「偏置只有把常数向量放进干扰子空间时才被吸收」与 Example 1 的机制相符。把图像平移（或其线性近似）写入 ⟨S⟩、以及只用 \(I\)、\(G\)、\(S\) 的构造、晶圆边缘错位残差，都不是原文中的现成命题；正文已把后一项标为 B，并把平移构造转到下一小节。这些应用句不是对原文的转写，不记「未核实」。
 
-### 7. 平移的一阶干扰子空间（第 370–383 行，@sec-detect-tangent）
+### 7. 平移的一阶干扰子空间（@sec-detect-tangent；`scharf1994matched`，原文无此图像构造）
 
 正文写：这一构造「是从 MSD 原文和 Tangent Distance / Lucas–Kanade 一类一阶模型外推出来的，构造本身未验证」；「本文没有找到把这一构造作为晶圆或光学缺陷检测方案写出的一手论文」。
 
@@ -190,7 +191,7 @@ L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\b
 
 判断：正文没有把该构造写成原文转写，并已标明未验证。与原文相符的是：若将某一分量写入 ⟨S⟩，GLRT 会先把它投影掉（见第 2 条所引「null steering or interference rejecting processor」）。构造本身不在本文对照范围内。
 
-### 8. 「只有一张 \(S\) 时的 CFAR」（第 450–452 行，@sec-detect-cfar）
+### 8. 「只有一张 \(S\) 时的 CFAR」（@sec-detect-msd；`scharf1994matched` 第 2146、2149、2156 页）
 
 正文原句（与本篇有关的部分）：
 
@@ -209,7 +210,7 @@ L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\b
 
 判断：转写与原文一致。原文的 CFAR 是恒虚警率，依托未知噪声水平下统计量对尺度的不变性（见 \(L_2\) 的 \(\mathcal{T}_4\)），不是空间平移不变。正文这一区分与原文相符。把给定的 Sigma 图当作已知尺度、从而只用各一张 \(I\)、\(G\)、\(S\)，是任务条件下的用法，不是原文命题。
 
-### 9. 「已按原文逐符号转写」（第 612 行）
+### 9. 「已按原文逐符号转写」（@sec-limits；无对应原文页码）
 
 正文原句：
 
@@ -219,35 +220,35 @@ L_2(\mathbf{y})-1=\frac{\mathbf{y}^{\mathsf T}\bigl(P_S^{\perp}-P_{HS}^{\perp}\b
 
 ### 小结
 
-| 正文位置（`6a44709`） | 原文位置 | 判断 |
+| 正文位置 | 原文位置 | 判断 |
 | :--- | :--- | :--- |
-| 第 35 行，方案总表 | 无对应原句，是小节结论 | 非转写 |
-| 第 347 行，GLRT / CFAR / UMP-invariant | 第 2146 页摘要与 §I；第 2154–2155 页 \(\mathcal{T}_4\) | 转写与原文一致 |
-| 第 349–354 行，式 (2.4) | 第 2147 页式 (2.4) | 有差异（仅记法：\(\sim\) 对原文的冒号） |
-| 第 356 行，投影与 \(L_1\)、\(L_2\) 出处 | 式 (3.1) 在第 2147 页；式 (3.4)–(3.6) 在第 2148 页；式 (4.3)–(4.4) 在第 2149 页；MLE 为第 2153 页式 (7.2) | 有差异：式 (3.1) 被写成第 2148 页；MLE 被写成式 (7.1)–(7.3)；\(L_1\) 略去 \(2\ln\hat{l}(\mathbf{y})\) 和范数下标。公式本身一致 |
-| 第 358–364 行，式 (8.2)–(8.3) | 第 2154 页式 (8.2)–(8.3)，不变性见第 2154–2155 页 | 转写与原文一致（略写范数下标；「信号方向」对应 ⟨G⟩；「正尺度」对应 non-negatively scale） |
-| 第 366–368 行，增益 / 偏置 / 平移 | 尺度见上；偏置见第 2147 页 Example 1 | 尺度与干扰子空间与原文一致；平移写入 ⟨S⟩、只用三张图、边缘残差是应用推理，正文已标 B 或转到下节 |
-| 第 370–383 行，一阶干扰子空间 | 原文无此图像构造 | 正文已标明外推、未验证，不是转写 |
-| 第 450–452 行，CFAR 含义 | 第 2146、2149、2156 页 | 转写与原文一致 |
-| 第 612 行 | 工作说明 | 非转写 |
+| @sec-summary 第 61 种 / @sec-detect-msd；`scharf1994matched`（无对应原文页码） | 无对应原句，是小节结论 | 非转写 |
+| @sec-detect-msd；`scharf1994matched` 第 2146 页摘要与 §I，第 2154–2155 页 \(\mathcal{T}_4\) | 第 2146 页摘要与 §I；第 2154–2155 页 \(\mathcal{T}_4\) | 转写与原文一致 |
+| @eq-msd-hyp，@sec-detect-msd；`scharf1994matched` 第 2147 页式 (2.4) | 第 2147 页式 (2.4) | 有差异（仅记法：\(\sim\) 对原文的冒号） |
+| @sec-detect-msd；`scharf1994matched` 式 (3.1) 第 2147 页，式 (3.4)–(3.6) 第 2148 页，式 (4.3)–(4.4) 第 2149 页，式 (7.2) 第 2153 页 | 式 (3.1) 在第 2147 页；式 (3.4)–(3.6) 在第 2148 页；式 (4.3)–(4.4) 在第 2149 页；MLE 为第 2153 页式 (7.2) | 有差异：式 (3.1) 被写成第 2148 页；MLE 被写成式 (7.1)–(7.3)；\(L_1\) 略去 \(2\ln\hat{l}(\mathbf{y})\) 和范数下标。公式本身一致 |
+| @eq-msd-cfar，@sec-detect-msd；`scharf1994matched` 第 2154 页式 (8.2)–(8.3) | 第 2154 页式 (8.2)–(8.3)，不变性见第 2154–2155 页 | 转写与原文一致（略写范数下标；「信号方向」对应 ⟨G⟩；「正尺度」对应 non-negatively scale） |
+| @sec-detect-msd；`scharf1994matched` 尺度见第 2154–2155 页，偏置见第 2147 页 Example 1 | 尺度见上；偏置见第 2147 页 Example 1 | 尺度与干扰子空间与原文一致；平移写入 ⟨S⟩、只用三张图、边缘残差是应用推理，正文已标 B 或转到下节 |
+| @sec-detect-tangent；`scharf1994matched`（原文无此图像构造） | 原文无此图像构造 | 正文已标明外推、未验证，不是转写 |
+| @sec-detect-msd；`scharf1994matched` 第 2146、2149、2156 页 | 第 2146、2149、2156 页 | 转写与原文一致 |
+| @sec-limits（无对应原文页码） | 工作说明 | 非转写 |
 
 没有「未核实」的条目：上表各条所引原句和原式均已对照该 PDF 的页面图面。
 
 ## Simoncelli / Selesnick / Huttenlocher / Kybic（论文研究员整理）
 
-本小节版本：v0.1（2026-11-30，北京时间 UTC+8）。只整理独立审稿专家未对照原文的四处。行号按 `8b33877`（与 `6a44709` 相同）：四处正文行号和原句与 `6a44709` 逐行一致，`8b33877` 只改了第 356 行（不在本节范围内）。完整提交号分别为 `8b33877fc7730aafe77a3aeb9bbf06f2deafde9f`、`6a447090faeabc30b7450d499d8a2951d651d4c1`。
+本小节版本：v0.1（2026-11-30，北京时间 UTC+8）。只整理独立审稿专家未对照原文的四处。摘录所对照的正文版本为 `8b33877`（与 `6a44709` 相同：四处正文原句与 `6a44709` 逐行一致，`8b33877` 只改了 @sec-detect-msd 中投影与出处句，不在本节范围内）。完整提交号分别为 `8b33877fc7730aafe77a3aeb9bbf06f2deafde9f`、`6a447090faeabc30b7450d499d8a2951d651d4c1`。正文位置用现行稿小节标签，原文位置用 bib 键加原文页码、式号或图号。
 
 摘录均来自本次打开的原文，英文原句逐字照录；省略处用 […] 。判断用语：转写与原文一致 / 有差异 / 未核实。正文对晶圆场景的应用与外推，若不构成对原文的转写，另行说明，不记成「未核实」。本节所引原句、原式和图注均已对照页面图面，没有需要标「未核实」的条目。不改草稿、bib、literature-log，也不改本文件中「Scharf–Friedlander 1994（算法工程师整理）」一节及文件头。
 
-### 1. Simoncelli 1992 年文的引文（第 193、195 行）
+### 1. Simoncelli 1992 年文的引文（@sec-inv-pyramid-coord；`simoncelli1992shiftable` 第 587 页右栏）
 
 bib key：`simoncelli1992shiftable`。
 
-正文原句（第 193 行摘录）：
+正文原句（@sec-inv-pyramid-coord 摘录）：
 
 > 1992 年文第 588 页写道（扫描件 OCR，逐字未核）：「We cannot literally expect translation invariance in a system based on convolution and subsampling: translation of the input signal cannot produce simple translations of the transform coefficients, unless the translation is a multiple of each of the subsampling factors in the system.」 原文随后说能得到的只是较弱的性质：输入平移时，子带内的信息留在该子带内，充要条件是 Nyquist 准则。
 
-第 195 行证据等级处再次写「Simoncelli 等第 588 页」。
+@sec-inv-pyramid-coord 证据等级处再次写「Simoncelli 等第 588 页」。
 
 原文出处：E. P. Simoncelli, W. T. Freeman, E. H. Adelson, and D. J. Heeger, “Shiftable Multiscale Transforms,” *IEEE Transactions on Information Theory*, vol. 38, no. 2, pp. 587–607, Mar. 1992, DOI `10.1109/18.119725`。本次打开的是仓库中的 IEEE 扫描件 `research/R-002/sources/simoncelli1992-shiftable.pdf`（21 页，无文字层）。第 1 页页眉为 587，第 2 页页眉为 588。引文在**第 587 页右栏**，第 I 节 Introduction，紧接对 Fig. 1 平移例子的讨论之后。
 
@@ -257,20 +258,20 @@ bib key：`simoncelli1992shiftable`。
 
 出处对照：
 
-- 正文写法：第 193、195 行均作「第 588 页」。
+- 正文写法：@sec-inv-pyramid-coord 均作「第 588 页」。
 - 原文实际位置：上述引句及随后关于 weaker form / Nyquist criterion 的三句，均在第 587 页右栏。第 588 页左栏是 Fig. 1（Effect of translation on the wavelet representation）及续写讨论，右栏转入第 II 节 Background；该页没有上述引句。
 
 判断：**有差异。** 所引英文第一句与原文逐字一致；「随后较弱性质 / 信息留在该子带 / 充要条件是 Nyquist 准则」与紧随其后的三句一致。差异只在页码：正文写第 588 页，原文在第 587 页右栏。正文已自注「扫描件 OCR，逐字未核」；本次按页眉核对后，句文无误，页码应改为 587。
 
-### 2. Selesnick 等 2005 年文的 Fig. 2（第 270、273 行）
+### 2. Selesnick 等 2005 年文的 Fig. 2（@sec-inv-dtcwt；`selesnick2005dual` 第 125 页 Fig. 2，第 144 页）
 
 bib key：`selesnick2005dual`。
 
-正文原句（第 270 行摘录）：
+正文原句（@sec-inv-dtcwt 摘录）：
 
 > 原文 Fig. 2 用两个相距 4 个样本的一维冲激，在固定尺度上，双树变换系数幅度的能量为 0.12365 与 0.12377，实小波变换为 0.046226 与 0.084775。这说明的是能量对平移不敏感，不是同一坐标上的系数不变：[…] 原文第 144 页说近似平移不变可以量化，但所用度量出自 Kingsbury 2001 年文，该文仅题录，这一定量结论为 C。
 
-第 273 行把 Fig. 2 列为 A 级证据。
+@sec-inv-dtcwt 把 Fig. 2 列为 A 级证据。
 
 原文出处：I. W. Selesnick, R. G. Baraniuk, and N. C. Kingsbury, “The Dual-Tree Complex Wavelet Transform,” *IEEE Signal Processing Magazine*, vol. 22, no. 6, pp. 123–151, Nov. 2005, DOI `10.1109/MSP.2005.1550194`。本次打开的是仓库中的 PDF `research/R-002/sources/selesnick2005-dtcwt.pdf`（29 页，页脚印作 123–151）。Fig. 2 在第 125 页（标作 [FIG2]）；近似平移不变可量化的论述在第 144 页。
 
@@ -292,15 +293,15 @@ bib key：`selesnick2005dual`。
 
 判断：**转写与原文一致。** 四个能量数字、两个冲激相距 4 个样本、固定尺度，以及「双树在该尺度上总能量近乎不变、实小波则否」，均与 Fig. 2 及图注相符。正文据此说明「这是能量对平移不敏感，不是同一坐标上的系数不变」，与图注强调 translations 会改变系数、但 dual-tree CWT 的 total energy at scale j is nearly constant 相符，没有把 Fig. 2 说成同坐标系数不变。第 144 页「可以量化」及度量出自 Kingsbury 2001（即 [57]）也与原文一致。图号（Fig. 2）和页码（第 144 页）与原文一致。
 
-### 3. Huttenlocher 等 1993 年文的式 (5)（第 249–255、257 行）
+### 3. Huttenlocher 等 1993 年文的式 (5)（@sec-inv-partial-pose；`huttenlocher1993comparing` 第 853 页式 (4)、(5)）
 
 bib key：`huttenlocher1993comparing`。
 
-正文原句（第 249、255 行摘录）：
+正文原句（@sec-inv-partial-pose 摘录）：
 
 > 部分 / 秩 Hausdorff（Huttenlocher 等 §III，第 852–854 页，扫描件）：原文动机是遮挡或部分可见。记 \(A\) 为图像点集，\(B\) 为模型点集，\(q=|B|\)。有向部分距离（第 853 页式 (4)）为 \(h_K(B,A)=K^{\mathrm{th}}_{b\in B}\min_{a\in A}\lVert a-b\rVert\)，[…] 实际按分数 \(0\le f_1\le 1\) 取 \(K=\lfloor f_1 q\rfloor\)，[…] 双向部分距离为第 853 页式 (5)：\(H_{LK}(A,B)=\max\bigl(h_L(A,B),\ h_K(B,A)\bigr)\) […] 原文写明它一般不满足度量的全部性质，只在 \(A\)、\(B\) 中大小分别为 \(L\)、\(K\) 的子集之间成立。[…] 原文第 853 页写明该距离「automatically selects the \(K\) “best matching” points of \(B\)」[…]
 
-第 257 行证据等级写「部分 / 秩定义、式 (5) 与自动选出 \(K\) 个最佳匹配点 A（第 852–854 页）」。
+@sec-inv-partial-pose 证据等级写「部分 / 秩定义、式 (5) 与自动选出 \(K\) 个最佳匹配点 A（第 852–854 页）」。
 
 原文出处：D. P. Huttenlocher, G. A. Klanderman, and W. J. Rucklidge, “Comparing Images Using the Hausdorff Distance,” *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 15, no. 9, pp. 850–863, Sept. 1993, DOI `10.1109/34.232073`。本次打开的是仓库中的 IEEE 扫描件 `research/R-002/sources/huttenlocher1993-hausdorff.pdf`（14 页，无文字层）。式 (4)、式 (5) 及 “best matching” 定义句均在第 853 页左栏，§III.A。
 
@@ -341,25 +342,25 @@ bib key：`huttenlocher1993comparing`。
 
 判断：**式 (4)、式 (5) 及所引原句与原文一致；节的页码范围有差异。** 公式符号、下标顺序 \(H_{LK}\)（中间无逗号）、\(K=\lfloor f_1 q\rfloor\)，以及 “best matching” 原句、度量性质只在大小为 \(L\)、\(K\) 的子集之间成立，均与第 853 页原图一致。差异只在：正文把 §III 写成「第 852–854 页」，原文 §III 为第 852 页右栏末至第 853 页，第 854 页已是第 IV 节。正文把「推到 1–4 px 缺陷上的被吞」标为 B、未验证，并写明原文例子是遮挡、没有缺陷实验，那是应用外推，不是转写。
 
-### 4. Kybic 2010 年文的引述（第 320、322、324、434 行）
+### 4. Kybic 2010 年文的引述（@sec-kybic、@sec-detect-sigma；`kybic2010bootstrap` 第 64 页引言，第 65 页式 (5)–(7)，第 71 页 §III-D）
 
 bib key：`kybic2010bootstrap`。
 
 正文原句（摘录）：
 
-第 320 行：
+@sec-kybic（引言与无偏前提）：
 
 > 原文引言写明：「只能估计所返回变换的变差，不能估计偏差。」位移均方 \(\varepsilon^2=\operatorname{tr} C_{\hat\theta}\) 等于几何均方误差，前提是估计量无偏。
 
-第 322 行：
+@sec-kybic（窗口大小与推论）：
 
 > 原文还指出，\(9\times 9\) 窗口的结果很噪，\(41\times 41\) 窗口空间分辨率下降，因此把局部 \(C_\delta\) 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计 [@kybic2010bootstrap]。
 
-第 324 行：
+@sec-kybic（偏差的实验观察）：
 
 > 原文实验写过偏差在其实验中均可忽略，那是原文实验观察，不能当作本任务锐利边缘、1–3 px 错位上偏差可忽略的保证。
 
-第 434 行：
+@sec-detect-sigma：
 
 > 按已核对的 Kybic 2010 年文结论，不能把块级、只含方差的 \(C^{\mathrm{boot}}\) 直接当作逐点 \(C_\delta\) 代入 [@kybic2010bootstrap]。
 
@@ -393,15 +394,15 @@ bib key：`kybic2010bootstrap`。
 
 > Window size is an important parameter: for too small windows the results are noisy [results with \(9\times 9\) window are shown in Fig. 5(c)], for large windows the spatial resolution is decreased [\(41\times 41\) window in Fig. 5(d)].
 
-判断：**所引原句与原文一致；有一处推论外延需标明，不是出处错误。** 「只能估计所返回变换的变差，不能估计偏差」对应第 64 页原句 (i)，用「变差」对译 variability，意思一致。\(\varepsilon^{2}=\operatorname{tr} C_{\hat\theta}\) 等于几何均方误差须以估计量无偏为前提，与第 65 页式 (7) 后的原句一致（原文无偏条件写为 \(\bar{\theta}=\theta^{*}\)）。\(9\times 9\) 窗口结果很噪、\(41\times 41\) 窗口空间分辨率下降，与第 71 页原句一致。「偏差在其实验中均可忽略」对应第 64 页 “often quite small, as can be seen experimentally (Section III-A)”，正文已标明这是原文实验观察。第 322 行后半「因此把局部 \(C_\delta\) 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计」，以及第 434 行「不能把块级、只含方差的 \(C^{\mathrm{boot}}\) 直接当作逐点 \(C_\delta\) 代入」，是正文据此作出的推论；原文只讨论窗口过小则 “the results are noisy”、过大则 “the spatial resolution is decreased”，并写 bootstrap 能标出 a range of usable window sizes，**没有出现「1–4 px」或「宜按块估计」这两句。** 第 320 行对方法的概述（对窗口像素有放回地重采样并重复配准、用样本协方差作为 \(C^{\mathrm{boot}}\)）与原文 §II-A 的做法相符，不是对某一句的逐字转写。
+判断：**所引原句与原文一致；有一处推论外延需标明，不是出处错误。** 「只能估计所返回变换的变差，不能估计偏差」对应第 64 页原句 (i)，用「变差」对译 variability，意思一致。\(\varepsilon^{2}=\operatorname{tr} C_{\hat\theta}\) 等于几何均方误差须以估计量无偏为前提，与第 65 页式 (7) 后的原句一致（原文无偏条件写为 \(\bar{\theta}=\theta^{*}\)）。\(9\times 9\) 窗口结果很噪、\(41\times 41\) 窗口空间分辨率下降，与第 71 页原句一致。「偏差在其实验中均可忽略」对应第 64 页 “often quite small, as can be seen experimentally (Section III-A)”，正文已标明这是原文实验观察。@sec-kybic 中「因此把局部 \(C_\delta\) 精细到 1–4 px 缺陷尺度，与可用窗口大小是矛盾的，宜按块估计」，以及 @sec-detect-sigma 中「不能把块级、只含方差的 \(C^{\mathrm{boot}}\) 直接当作逐点 \(C_\delta\) 代入」，是正文据此作出的推论；原文只讨论窗口过小则 “the results are noisy”、过大则 “the spatial resolution is decreased”，并写 bootstrap 能标出 a range of usable window sizes，**没有出现「1–4 px」或「宜按块估计」这两句。** @sec-kybic 对方法的概述（对窗口像素有放回地重采样并重复配准、用样本协方差作为 \(C^{\mathrm{boot}}\)）与原文 §II-A 的做法相符，不是对某一句的逐字转写。
 
 ### 小结（本小节）
 
-| 正文位置（`8b33877`，与 `6a44709` 相同） | 原文位置 | 判断 |
+| 正文位置 | 原文位置 | 判断 |
 | :--- | :--- | :--- |
-| 第 193、195 行，Simoncelli 1992 年文引句 | 第 587 页右栏（正文写第 588 页） | 有差异：句文一致，页码应为 587 |
-| 第 270、273 行，Selesnick 等 Fig. 2 与第 144 页 | 第 125 页 Fig. 2；第 144 页；[57] 为 Kingsbury 2001 | 转写与原文一致 |
-| 第 249–255、257 行，Huttenlocher 等式 (4)、(5) | 式 (4)、(5) 在第 853 页左栏；§III 始于第 852 页右栏末、终于第 853 页；第 854 页已是第 IV 节 | 式 (4)、(5) 与所引原句一致；§III 写成「第 852–854 页」范围略宽 |
-| 第 320、322、324、434 行，Kybic 2010 年文引述 | 第 64 页引言；第 65 页式 (5)–(7)；第 71 页 §III-D | 所引原句一致；「1–4 px / 宜按块估计」和「不能当作逐点 \(C_\delta\)」是正文推论，不是原句 |
+| @sec-inv-pyramid-coord；`simoncelli1992shiftable` 第 587 页右栏（正文写第 588 页） | 第 587 页右栏（正文写第 588 页） | 有差异：句文一致，页码应为 587 |
+| @sec-inv-dtcwt；`selesnick2005dual` 第 125 页 Fig. 2，第 144 页 | 第 125 页 Fig. 2；第 144 页；[57] 为 Kingsbury 2001 | 转写与原文一致 |
+| @sec-inv-partial-pose；`huttenlocher1993comparing` 第 853 页式 (4)、(5) | 式 (4)、(5) 在第 853 页左栏；§III 始于第 852 页右栏末、终于第 853 页；第 854 页已是第 IV 节 | 式 (4)、(5) 与所引原句一致；§III 写成「第 852–854 页」范围略宽 |
+| @sec-kybic、@sec-detect-sigma；`kybic2010bootstrap` 第 64 页引言，第 65 页式 (5)–(7)，第 71 页 §III-D | 第 64 页引言；第 65 页式 (5)–(7)；第 71 页 §III-D | 所引原句一致；「1–4 px / 宜按块估计」和「不能当作逐点 \(C_\delta\)」是正文推论，不是原句 |
 
 没有「未核实」的条目：上表各条所引原句、原式和图注均已对照本次打开的 PDF 页面图面。
