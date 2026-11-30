@@ -7,7 +7,7 @@
 - bib：`research/R-001/drafts/references.bib`，37 条，sha256 `409a763fa2a1b3f86556064871545d7a19c6e404acf7376af79af89e50b7e41a`（与 `70ca011` 的 `docs/R-001/references.bib` 逐字节相同，note 未改）
 - 对照旧稿：`docs/R-001/r001-reference-comparison-detection.qmd`（`40fbd75` 以来未改，634 行）
 - 分类依据：`research/R-001/reviews-mech/sec9-classification-math.md` v1.1 小修（`adf42eb`，归类、计数、行号与 `034d2d2` 相同），摘录核对 `research/R-001/reviews-mech/excerpt-check-v1.md`（10 条均为公式写法误报，摘录不改），加 Waffle 对 v1 第八节的 10 条裁定与对 `70ca011` 的五条裁定；第 22 种 Maeda 横幅引文与 Fig. 12(f) 图注按 `5fee88a` 的 `r001-bib-check-v2.md` 第 300、327 行与 Waffle 裁定
-- 构建文件：`_quarto.yml`、`styles.css`、csl、`images/` 已单独入库（`1c89eb5`），从只含仓库内容的新工作树 render 通过
+- 构建文件：`_quarto.yml`、`styles.css`、csl、`images/` 已单独入库（`8490a84`），从只含仓库内容的新工作树 render 通过
 - 通读记录：`research/R-001/reviews-mech/readthrough-sec5-6.md`
 
 ## 第 9 节
