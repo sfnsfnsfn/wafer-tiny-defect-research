@@ -1,0 +1,61 @@
+# Scientific HTML Document — 项目配置模板（已在 Quarto 1.11.9 上实际编译验证）
+# 与规范 10.1 参考配置的差异：
+#   lang 用 zh-Hans 而不是 zh-CN（Quarto 1.11.9 自带 Pandoc 对 zh-CN 报 "Could not load translations" 警告）；
+#   output-dir 用 html-output 而不是 dist（部分环境会清空名为 dist/build/out 的目录）；
+#   project.render 只编译 *.qmd；
+#   增加 grid.body-width 控制正文宽度、lightbox 点击放大、GB/T 7714 数字制引文样式、
+#   mermaid 中性主题、中文交叉引用前缀。
+project:
+  type: default
+  output-dir: html-output
+  render:
+    - "*.qmd"        # 只编译 QMD；README、审查记录等 .md 不输出为 HTML
+
+lang: zh-Hans
+bibliography: references.bib
+csl: gb-t-7714-2025-numeric.csl
+link-citations: true
+
+crossref:
+  eq-prefix: 式
+  fig-prefix: 图
+  tbl-prefix: 表
+  sec-prefix: 节
+  lst-prefix: 算法
+  lst-title: 算法
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    toc-title: 目录
+    number-sections: true
+    html-math-method: katex
+    embed-resources: true
+    self-contained-math: true
+    code-copy: true
+    code-fold: false
+    code-overflow: scroll
+    highlight-style: github
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    fig-align: center
+    fontsize: 17px
+    linestretch: 1.75
+    lightbox: true
+    anchor-sections: true
+    smooth-scroll: false
+    reference-location: document
+    citations-hover: true
+    grid:
+      body-width: 860px
+      sidebar-width: 260px
+      margin-width: 220px
+    mermaid:
+      theme: neutral
+
+execute:
+  enabled: false
